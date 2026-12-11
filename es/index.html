@@ -670,7 +670,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section id="cennik"><div class="wrap">
   <h2>Precios <span class="blue">claros</span></h2>
-  <p class="sub">Sin costes ocultos. Antes de decidir, recibes una muestra gratuita de tu página.</p>
+  <p class="sub">Precios finales, sin costes ocultos. Antes de decidir, recibes una muestra gratuita de tu página.</p>
   <div class="prices">
     <div class="card"><h3>Web de una página</h3><p class="amt">desde 1&nbsp;490&nbsp;zł</p><p>Una sola página con scroll: servicios, lista de precios, galería, opiniones, mapa para llegar, botones «Llamar» y WhatsApp, formulario de contacto y versión para móvil. Te ayudo con los textos y las fotos.</p><div class="meta"><p class="for">Plazo: hasta 7 días</p></div></div>
     <div class="card"><h3>Web de empresa</h3><p class="amt">desde 2&nbsp;990&nbsp;zł</p><p>Hasta 5 subpáginas (p. ej. servicios, precios, galería, sobre nosotros, contacto), todo lo del paquete Web de una página, Google Maps y perfil de empresa en Google, política de privacidad.</p><div class="meta"><p class="for">Plazo: hasta 14 días</p><p class="note">Cada versión en otro idioma: +490&nbsp;zł</p></div></div>
@@ -738,7 +738,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </label>
     <label>Breve descripción de tu negocio<textarea id="m" name="opis" placeholder="Ej.: tengo una peluquería y no tengo página web"></textarea></label>
     <button class="btn" type="submit">Enviar mensaje</button>
-    <p class="consent">Al enviar el mensaje, aceptas que use tus datos solo para responderte. Detalles: <a href="privacidad.html">política de privacidad</a>.</p>
+    <p class="consent">Al enviar el mensaje, aceptas que use tus datos solo para responderte. Detalles: <a href="/es/privacidad">política de privacidad</a>.</p>
   </form>
 </div></section>
 </main>
@@ -750,7 +750,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="ai-log" id="aiLog" aria-live="polite"></div>
   <div class="ai-quick" id="aiQuick"><button>¿Cuánto cuesta una página?</button><button>¿Cómo es la colaboración?</button><button>¿Qué sabe hacer el asistente de IA?</button></div>
   <form class="ai-form" id="aiForm"><input id="aiIn" maxlength="600" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Tu mensaje"><button id="aiSend" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
-  <div class="ai-note">Respuestas rápidas a las preguntas más frecuentes. No compartas datos sensibles. <a href="privacidad.html">Privacidad</a></div>
+  <div class="ai-note">Respuestas rápidas a las preguntas más frecuentes. No compartas datos sensibles. <a href="/es/privacidad">Privacidad</a></div>
 </div>
 <script>
 (function(){
@@ -763,12 +763,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var hist=[],busy=false,started=false;
   var CONTACT='Lo más fácil: llámame o escríbeme por WhatsApp (+48 669 947 339), envía un e-mail a kontakt@jdstudio.pl o usa el formulario al final de la página. La primera conversación es gratuita.';
   var FAQ=[
-    [/preci|cuest|caro|barat|pagar|pago|presupuest|tarifa/i,'Los precios empiezan en: web de una página desde 1 490 zł, web de empresa (hasta 5 subpáginas) desde 2 990 zł, asistente de IA desde 990 zł + 79 zł/mes, mantenimiento 49 zł/mes. Mis 6 primeros clientes tienen −20%. La lista completa está en la sección «Precios», y el presupuesto exacto tras una breve conversación es gratuito. '+CONTACT],
+    [/preci|cuest|caro|barat|pagar|pago|presupuest|tarifa/i,'Precios (finales): web de una página desde 1 490 zł, plazo hasta 7 días; web de empresa (hasta 5 subpáginas) desde 2 990 zł, hasta 14 días; asistente de IA en tu web desde 990 zł + 79 zł/mes; mantenimiento de la web 49 zł/mes. Mis 6 primeros clientes tienen −20%. Los detalles están en la sección «Precios», y el presupuesto exacto tras una conversación es gratuito. '+CONTACT],
     [/colabor|cómo funciona|como funciona|paso|proceso|empez|trabaj/i,'Funciona así: 1) una conversación gratuita sobre tu negocio, 2) una muestra gratuita de tu página, 3) puesta en marcha: dominio, hosting y formulario, 4) las consultas de tus clientes llegan directamente a tu e-mail y teléfono.'],
     [/asistente|chat|\bia\b|inteligencia|bot/i,'El asistente de IA responde a tus clientes en tu página a cualquier hora: conoce tus precios, horarios y cómo llegar, recoge datos de contacto y ayuda a reservar citas. Te enseño encantado cómo funciona en una llamada gratuita.'],
     [/automati|agente|e-?mail|correo|recordat/i,'Los agentes de IA y las automatizaciones se encargan de las tareas repetitivas: responden mensajes, envían recordatorios de citas y ordenan las consultas. Cuéntame sobre tu negocio y te diré qué se puede automatizar.'],
-    [/tiempo|tarda|plazo|cuándo|cuando|rápid|rapid/i,'Depende del alcance, pero la muestra de la página suelo prepararla rápido, después de una breve conversación. La fecha concreta la acordamos al hablar.'],
-    [/ejemplo|portfolio|portafolio|plantilla|modelo/i,'Mi portfolio todavía está creciendo: pronto mostraré aquí mis primeros trabajos terminados, por eso los primeros proyectos tienen precios atractivos. También puedo prepararte una muestra gratuita de tu página.'],
+    [/tiempo|tarda|plazo|cuándo|cuando|rápid|rapid/i,'Una web de una página la hago en hasta 7 días y una web de empresa en hasta 14 días (alcance básico, contando desde que recibo los textos y las fotos). La muestra gratuita de tu página suelo prepararla rápido, después de una breve conversación.'],
+    [/ejemplo|portfolio|portafolio|plantilla|modelo/i,'Mi portfolio todavía está creciendo: pronto mostraré aquí mis primeros trabajos terminados. Por eso mis 6 primeros clientes tienen −20% a cambio de una opinión y permiso para mostrar su página. También puedo prepararte una muestra gratuita de tu página.'],
     [/dominio|hosting|servidor|alojamiento/i,'Del dominio y el hosting me encargo yo, tú no tienes que preocuparte.'],
     [/foto|texto|contenido/i,'Te ayudo con los textos y las fotos, así que no necesitas tenerlo todo listo para empezar.'],
     [/taller|salón|salon|peluquer|estétic|estetic|clínica|clinica|consulta|restaurante|cafeter|bar\b|construc|tienda|negocio|empresa/i,'¡Sí! Hago páginas web y asistentes de IA justo para negocios locales: salones, consultas, talleres, empresas de construcción, restaurantes y cafeterías. La página puede tener lista de precios, fotos, mapa para llegar, botón «Llamar» y formulario. Te preparo encantado una muestra gratuita para tu negocio. '+CONTACT],
@@ -806,7 +806,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
-<footer><div class="wrap">© 2026 JDStudio.pl. Páginas web y soluciones de IA para empresas. · <a href="privacidad.html">Política de privacidad</a></div></footer>
+<footer><div class="wrap">© 2026 JDStudio.pl. Páginas web y soluciones de IA para empresas. · <a href="/es/privacidad">Política de privacidad</a></div></footer>
 
 <script>
 document.getElementById('f').addEventListener('submit',function(ev){

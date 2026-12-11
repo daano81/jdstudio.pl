@@ -670,7 +670,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section id="cennik"><div class="wrap">
   <h2>Przejrzysty <span class="blue">cennik</span></h2>
-  <p class="sub">Bez ukrytych kosztów. Zanim zdecydujesz, dostajesz bezpłatną próbkę strony.</p>
+  <p class="sub">Ceny końcowe, bez ukrytych kosztów. Zanim zdecydujesz, dostajesz bezpłatną próbkę strony.</p>
   <div class="prices">
     <div class="card"><h3>Wizytówka</h3><p class="amt">od 1&nbsp;490&nbsp;zł</p><p>Jedna przewijana strona: oferta, cennik usług, galeria, opinie, mapa dojazdu, przycisk „Zadzwoń” i WhatsApp, formularz kontaktowy, wersja na telefon. Pomagam z tekstami i zdjęciami.</p><div class="meta"><p class="for">Realizacja: do 7 dni</p></div></div>
     <div class="card"><h3>Strona firmowa</h3><p class="amt">od 2&nbsp;990&nbsp;zł</p><p>Do 5 podstron (np. oferta, cennik, galeria, o nas, kontakt), wszystko z pakietu Wizytówka, Google Maps i wizytówka Google, polityka prywatności.</p><div class="meta"><p class="for">Realizacja: do 14 dni</p><p class="note">Każda dodatkowa wersja językowa: +490&nbsp;zł</p></div></div>
@@ -738,7 +738,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </label>
     <label>Krótki opis firmy<textarea id="m" name="opis" placeholder="Np. prowadzę salon fryzjerski i nie mam strony"></textarea></label>
     <button class="btn" type="submit">Wyślij wiadomość</button>
-    <p class="consent">Wysyłając wiadomość, zgadzasz się, że użyję Twoich danych tylko po to, żeby odpowiedzieć. Szczegóły: <a href="polityka-prywatnosci.html">polityka prywatności</a>.</p>
+    <p class="consent">Wysyłając wiadomość, zgadzasz się, że użyję Twoich danych tylko po to, żeby odpowiedzieć. Szczegóły: <a href="/polityka-prywatnosci">polityka prywatności</a>.</p>
   </form>
 </div></section>
 </main>
@@ -750,7 +750,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="ai-log" id="aiLog" aria-live="polite"></div>
   <div class="ai-quick" id="aiQuick"><button>Ile kosztuje strona?</button><button>Jak wygląda współpraca?</button><button>Co potrafi asystent AI?</button></div>
   <form class="ai-form" id="aiForm"><input id="aiIn" maxlength="600" placeholder="Napisz pytanie…" autocomplete="off" aria-label="Twoja wiadomość"><button id="aiSend" type="submit" aria-label="Wyślij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
-  <div class="ai-note">Szybkie odpowiedzi na najczęstsze pytania. Nie podawaj danych wrażliwych. <a href="polityka-prywatnosci.html">Prywatność</a></div>
+  <div class="ai-note">Szybkie odpowiedzi na najczęstsze pytania. Nie podawaj danych wrażliwych. <a href="/polityka-prywatnosci">Prywatność</a></div>
 </div>
 <script>
 (function(){
@@ -763,12 +763,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var hist=[],busy=false,started=false;
   var CONTACT='Najprościej: zadzwoń lub napisz na WhatsAppie (+48 669 947 339), wyślij e-mail na kontakt@jdstudio.pl albo użyj formularza na dole strony. Pierwsza rozmowa jest bezpłatna.';
   var FAQ=[
-    [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Ceny zaczynają się od: wizytówka (jedna strona) od 1 490 zł, strona firmowa (do 5 podstron) od 2 990 zł, asystent AI od 990 zł + 79 zł/mies., opieka nad stroną 49 zł/mies. Pierwszym 6 klientom daję −20%. Pełny cennik jest w sekcji „Cennik”, a dokładna wycena po krótkiej rozmowie jest bezpłatna. '+CONTACT],
+    [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Cennik (ceny końcowe): wizytówka (jedna strona) od 1 490 zł, realizacja do 7 dni; strona firmowa (do 5 podstron) od 2 990 zł, do 14 dni; asystent AI na stronie od 990 zł + 79 zł/mies.; opieka nad stroną 49 zł/mies. Pierwszym 6 klientom daję −20%. Szczegóły są w sekcji „Cennik”, a dokładna wycena po rozmowie jest bezpłatna. '+CONTACT],
     [/wsp[oó]łprac|jak to wygl|etap|krok|proces|jak zacz/i,'Wygląda to tak: 1) bezpłatna rozmowa o Twojej firmie, 2) bezpłatna próbka strony, 3) uruchomienie, czyli domena, hosting i formularz, 4) zapytania od klientów trafiają prosto na Twój e-mail i telefon.'],
     [/asystent|czat|chat|ai|sztuczn|bot/i,'Asystent AI odpowiada Twoim klientom na stronie o każdej porze: zna cennik, godziny i dojazd, zbiera dane kontaktowe i pomaga umówić wizytę. Chętnie pokażę, jak to działa, na bezpłatnej rozmowie.'],
     [/automaty|agent|e-?mail|przypomn/i,'Agenci AI i automatyzacje przejmują powtarzalne zadania: odpowiadają na wiadomości, wysyłają przypomnienia o wizytach i porządkują zapytania. Opowiedz mi o swojej firmie, a podpowiem, co da się zautomatyzować.'],
-    [/czas|ile trwa|termin|kiedy|szybko/i,'Termin zależy od zakresu, ale próbkę strony zwykle przygotowuję szybko, po krótkiej rozmowie. Konkretny termin ustalimy na rozmowie.'],
-    [/przyk[lł]ad|portfolio|wzor|realizac/i,'Portfolio dopiero rośnie: pierwsze gotowe realizacje pokażę tu wkrótce, dlatego pierwsze projekty są w atrakcyjnych cenach. Mogę też przygotować bezpłatną próbkę Twojej strony.'],
+    [/czas|ile trwa|termin|kiedy|szybko/i,'Wizytówkę robię do 7 dni, a stronę firmową do 14 dni (podstawowy zakres, liczone od otrzymania tekstów i zdjęć). Bezpłatną próbkę strony przygotowuję zwykle szybko, po krótkiej rozmowie.'],
+    [/przyk[lł]ad|portfolio|wzor|realizac/i,'Portfolio dopiero rośnie: pierwsze gotowe realizacje pokażę tu wkrótce. Dlatego pierwszym 6 klientom daję −20% w zamian za opinię i zgodę na pokazanie strony. Mogę też przygotować bezpłatną próbkę Twojej strony.'],
     [/domen|hosting|serwer/i,'Domenę i hosting załatwiam za Ciebie, nie musisz się tym zajmować.'],
     [/zdj|tekst|tre[sś]/i,'Pomagam z tekstami i zdjęciami, więc nie musisz mieć wszystkiego gotowe na start.'],
     [/warszt|salon|fryzj|kosmet|gabinet|restaur|kawiar|budowl|sklep|firm/i,'Tak! Robię strony i asystentów AI właśnie dla lokalnych firm: salonów, gabinetów, warsztatów, firm budowlanych, restauracji i kawiarni. Strona może mieć cennik, zdjęcia, mapę dojazdu, przycisk „Zadzwoń” i formularz. Chętnie przygotuję bezpłatną próbkę dla Twojej firmy. '+CONTACT],
@@ -806,7 +806,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
-<footer><div class="wrap">© 2026 JDStudio.pl. Strony internetowe i rozwiązania AI dla firm. · <a href="polityka-prywatnosci.html">Polityka prywatności</a></div></footer>
+<footer><div class="wrap">© 2026 JDStudio.pl. Strony internetowe i rozwiązania AI dla firm. · <a href="/polityka-prywatnosci">Polityka prywatności</a></div></footer>
 
 <script>
 document.getElementById('f').addEventListener('submit',function(ev){
