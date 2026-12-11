@@ -453,6 +453,9 @@ header .wrap nav{margin-left:auto}
 .lang a[aria-current]{color:var(--gold-hi);border-color:var(--line);background:var(--surface)}
 header nav a{white-space:nowrap}
 @media (min-width:861px) and (max-width:1240px){header .wrap nav{gap:18px}header .wrap nav a{font-size:14px}.lang{margin-left:12px;font-size:12px}.lang a{padding:3px 6px}}
+/* 2026-12-11: compact header 861-1100px so the menu + PL/EN/ES switcher never overflow */
+@media (min-width:861px) and (max-width:1100px){header .wrap{padding-left:24px;padding-right:24px}header .logo{gap:10px}header .logo .mark{width:64px;height:64px}header .wrap nav{gap:12px}header .wrap nav a{font-size:13px}header nav a.btn.sm{padding:9px 16px}.lang{margin-left:8px}.lang a{padding:3px 4px}}
+@media (min-width:861px) and (max-width:960px){header .logo .mark{width:56px;height:56px}header .wrap nav{gap:10px}header nav a.btn.sm{padding:8px 14px;font-size:14px}}
 @media (max-width:860px){header .wrap{position:relative}.lang{position:absolute;top:6px;right:16px;margin:0;font-size:11px}.lang a{padding:2px 6px}header.scrolled .lang{display:none}header:not(.scrolled) .wrap nav{margin-top:22px}}
 </style>
 <script>
@@ -567,7 +570,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div></section>
 
 <section id="cennik"><div class="wrap">
-  <h2><span class="gold">Precios</span></h2>
+  <h2>Precios <span class="blue">claros</span></h2>
   <p class="sub">Precios claros y sin costes ocultos. Antes de decidir, recibes una muestra gratuita de tu página.</p>
   <div class="prices">
     <div class="card"><h3>Web de una página</h3><p class="amt">1&nbsp;490&nbsp;zł</p><p>Una sola página con scroll: servicios, lista de precios, galería, opiniones, mapa para llegar, botones «Llamar» y WhatsApp, formulario de contacto y versión para móvil. Te ayudo con los textos y las fotos.</p><div class="meta"><p class="for">Plazo: 7–14 días</p></div></div>
