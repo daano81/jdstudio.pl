@@ -27,10 +27,22 @@
   "@type": "Person",
   "name": "Jakub Danek"
  },
- "areaServed": {
-  "@type": "Country",
-  "name": "Polonia"
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Leszno",
+  "addressRegion": "wielkopolskie",
+  "addressCountry": "PL"
  },
+ "areaServed": [
+  {
+   "@type": "Country",
+   "name": "Polonia"
+  },
+  {
+   "@type": "City",
+   "name": "Leszno"
+  }
+ ],
  "knowsLanguage": [
   "pl",
   "en",
@@ -762,12 +774,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       form=document.getElementById('aiForm'),inp=document.getElementById('aiIn'),send=document.getElementById('aiSend'),quick=document.getElementById('aiQuick');
   var hist=[],busy=false,started=false;
   var CONTACT='Lo más fácil: llámame o escríbeme por WhatsApp (+48 669 947 339), envía un e-mail a kontakt@jdstudio.pl o usa el formulario al final de la página. La primera conversación es gratuita.';
+  var TIME='Una web de una página la hago en hasta 7 días y una web de empresa en hasta 14 días (alcance básico, contando desde que recibo los textos y las fotos). La muestra gratuita de tu página suelo prepararla rápido, después de una breve conversación.';
   var FAQ=[
+    [/cu[aá]nto\s+(tiempo|se\s+tarda|tarda|dura)|cu[aá]ntos\s+d[ií]as|en\s+cu[aá]nto\s+tiempo|qu[eé]\s+tan\s+r[aá]pido/i,TIME],
     [/preci|cuest|caro|barat|pagar|pago|presupuest|tarifa/i,'Precios (finales): web de una página desde 1 490 zł, plazo hasta 7 días; web de empresa (hasta 5 subpáginas) desde 2 990 zł, hasta 14 días; asistente de IA en tu web desde 990 zł + 79 zł/mes; mantenimiento de la web 49 zł/mes. Mis 6 primeros clientes tienen −20%. Los detalles están en la sección «Precios», y el presupuesto exacto tras una conversación es gratuito. '+CONTACT],
     [/colabor|cómo funciona|como funciona|paso|proceso|empez|trabaj/i,'Funciona así: 1) una conversación gratuita sobre tu negocio, 2) una muestra gratuita de tu página, 3) puesta en marcha: dominio, hosting y formulario, 4) las consultas de tus clientes llegan directamente a tu e-mail y teléfono.'],
     [/asistente|chat|\bia\b|inteligencia|bot/i,'El asistente de IA responde a tus clientes en tu página a cualquier hora: conoce tus precios, horarios y cómo llegar, recoge datos de contacto y ayuda a reservar citas. Te enseño encantado cómo funciona en una llamada gratuita.'],
     [/automati|agente|e-?mail|correo|recordat/i,'Los agentes de IA y las automatizaciones se encargan de las tareas repetitivas: responden mensajes, envían recordatorios de citas y ordenan las consultas. Cuéntame sobre tu negocio y te diré qué se puede automatizar.'],
-    [/tiempo|tarda|plazo|cuándo|cuando|rápid|rapid/i,'Una web de una página la hago en hasta 7 días y una web de empresa en hasta 14 días (alcance básico, contando desde que recibo los textos y las fotos). La muestra gratuita de tu página suelo prepararla rápido, después de una breve conversación.'],
+    [/tiempo|tarda|plazo|cuándo|cuando|rápid|rapid/i,TIME],
     [/ejemplo|portfolio|portafolio|plantilla|modelo/i,'Mi portfolio todavía está creciendo: pronto mostraré aquí mis primeros trabajos terminados. Por eso mis 6 primeros clientes tienen −20% a cambio de una opinión y permiso para mostrar su página. También puedo prepararte una muestra gratuita de tu página.'],
     [/dominio|hosting|servidor|alojamiento/i,'Del dominio y el hosting me encargo yo, tú no tienes que preocuparte.'],
     [/foto|texto|contenido/i,'Te ayudo con los textos y las fotos, así que no necesitas tenerlo todo listo para empezar.'],

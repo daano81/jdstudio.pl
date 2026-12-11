@@ -27,10 +27,22 @@
   "@type": "Person",
   "name": "Jakub Danek"
  },
- "areaServed": {
-  "@type": "Country",
-  "name": "Poland"
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Leszno",
+  "addressRegion": "wielkopolskie",
+  "addressCountry": "PL"
  },
+ "areaServed": [
+  {
+   "@type": "Country",
+   "name": "Poland"
+  },
+  {
+   "@type": "City",
+   "name": "Leszno"
+  }
+ ],
  "knowsLanguage": [
   "pl",
   "en",
@@ -762,12 +774,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       form=document.getElementById('aiForm'),inp=document.getElementById('aiIn'),send=document.getElementById('aiSend'),quick=document.getElementById('aiQuick');
   var hist=[],busy=false,started=false;
   var CONTACT='The easiest way: call me or message me on WhatsApp (+48 669 947 339), send an e-mail to kontakt@jdstudio.pl or use the form at the bottom of the page. The first conversation is free.';
+  var TIME='A one-page website takes up to 7 days and a business website up to 14 days (basic scope, counted from when I receive your texts and photos). I usually prepare a free website sample quickly, after a short conversation.';
   var FAQ=[
+    [/how\s+long|how\s+much\s+time|how\s+many\s+(days|weeks)|how\s+(fast|quickly)|turnaround/i,TIME],
     [/price|cost|how much|expens|cheap|pay|budget/i,'Prices (final prices): one-page website from 1 490 zł, delivery up to 7 days; business website (up to 5 subpages) from 2 990 zł, up to 14 days; AI assistant on your website from 990 zł + 79 zł/month; website care 49 zł/month. My first 6 clients get −20%. Details are in the “Pricing” section, and an exact quote after a conversation is free. '+CONTACT],
     [/work together|cooperat|process|step|how does it work|get started/i,'It works like this: 1) a free conversation about your business, 2) a free sample of your website, 3) launch: domain, hosting and contact form, 4) enquiries from customers go straight to your e-mail and phone.'],
     [/assistant|chat|\bai\b|artificial|bot/i,'The AI assistant answers your customers on your website at any time: it knows your prices, opening hours and directions, collects contact details and helps book appointments. I am happy to show you how it works in a free call.'],
     [/automat|agent|e-?mail|remind/i,'AI agents and automation take over repetitive tasks: they answer messages, send appointment reminders and organise enquiries. Tell me about your business and I will suggest what can be automated.'],
-    [/time|how long|deadline|when|fast|quick/i,'A one-page website takes up to 7 days and a business website up to 14 days (basic scope, counted from when I receive your texts and photos). I usually prepare a free website sample quickly, after a short conversation.'],
+    [/time|deadline|when|fast|quick/i,TIME],
     [/example|portfolio|template|previous/i,'My portfolio is still growing: I will show my first finished work here soon. That is why my first 6 clients get −20% in exchange for a review and permission to show their website. I can also prepare a free sample of your website.'],
     [/domain|hosting|server/i,'I take care of the domain and hosting for you, so you do not have to deal with it.'],
     [/photo|picture|text|content|copy/i,'I help with the copy and photos, so you do not need to have everything ready at the start.'],

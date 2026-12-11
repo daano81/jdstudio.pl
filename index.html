@@ -27,10 +27,22 @@
   "@type": "Person",
   "name": "Jakub Danek"
  },
- "areaServed": {
-  "@type": "Country",
-  "name": "Polska"
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Leszno",
+  "addressRegion": "wielkopolskie",
+  "addressCountry": "PL"
  },
+ "areaServed": [
+  {
+   "@type": "Country",
+   "name": "Polska"
+  },
+  {
+   "@type": "City",
+   "name": "Leszno"
+  }
+ ],
  "knowsLanguage": [
   "pl",
   "en",
@@ -762,12 +774,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       form=document.getElementById('aiForm'),inp=document.getElementById('aiIn'),send=document.getElementById('aiSend'),quick=document.getElementById('aiQuick');
   var hist=[],busy=false,started=false;
   var CONTACT='Najprościej: zadzwoń lub napisz na WhatsAppie (+48 669 947 339), wyślij e-mail na kontakt@jdstudio.pl albo użyj formularza na dole strony. Pierwsza rozmowa jest bezpłatna.';
+  var TIME='Wizytówkę robię do 7 dni, a stronę firmową do 14 dni (podstawowy zakres, liczone od otrzymania tekstów i zdjęć). Bezpłatną próbkę strony przygotowuję zwykle szybko, po krótkiej rozmowie.';
   var FAQ=[
+    [/ile\s+(to\s+)?(trwa|potrwa|zajmie|zajmuje|czasu|dni|tygodni)|jak\s+d[lł]ugo|w\s+jakim\s+czasie|jak\s+szybko/i,TIME],
     [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Cennik (ceny końcowe): wizytówka (jedna strona) od 1 490 zł, realizacja do 7 dni; strona firmowa (do 5 podstron) od 2 990 zł, do 14 dni; asystent AI na stronie od 990 zł + 79 zł/mies.; opieka nad stroną 49 zł/mies. Pierwszym 6 klientom daję −20%. Szczegóły są w sekcji „Cennik”, a dokładna wycena po rozmowie jest bezpłatna. '+CONTACT],
     [/wsp[oó]łprac|jak to wygl|etap|krok|proces|jak zacz/i,'Wygląda to tak: 1) bezpłatna rozmowa o Twojej firmie, 2) bezpłatna próbka strony, 3) uruchomienie, czyli domena, hosting i formularz, 4) zapytania od klientów trafiają prosto na Twój e-mail i telefon.'],
     [/asystent|czat|chat|ai|sztuczn|bot/i,'Asystent AI odpowiada Twoim klientom na stronie o każdej porze: zna cennik, godziny i dojazd, zbiera dane kontaktowe i pomaga umówić wizytę. Chętnie pokażę, jak to działa, na bezpłatnej rozmowie.'],
     [/automaty|agent|e-?mail|przypomn/i,'Agenci AI i automatyzacje przejmują powtarzalne zadania: odpowiadają na wiadomości, wysyłają przypomnienia o wizytach i porządkują zapytania. Opowiedz mi o swojej firmie, a podpowiem, co da się zautomatyzować.'],
-    [/czas|ile trwa|termin|kiedy|szybko/i,'Wizytówkę robię do 7 dni, a stronę firmową do 14 dni (podstawowy zakres, liczone od otrzymania tekstów i zdjęć). Bezpłatną próbkę strony przygotowuję zwykle szybko, po krótkiej rozmowie.'],
+    [/czas|termin|kiedy|szybko/i,TIME],
     [/przyk[lł]ad|portfolio|wzor|realizac/i,'Portfolio dopiero rośnie: pierwsze gotowe realizacje pokażę tu wkrótce. Dlatego pierwszym 6 klientom daję −20% w zamian za opinię i zgodę na pokazanie strony. Mogę też przygotować bezpłatną próbkę Twojej strony.'],
     [/domen|hosting|serwer/i,'Domenę i hosting załatwiam za Ciebie, nie musisz się tym zajmować.'],
     [/zdj|tekst|tre[sś]/i,'Pomagam z tekstami i zdjęciami, więc nie musisz mieć wszystkiego gotowe na start.'],
