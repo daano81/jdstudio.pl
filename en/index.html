@@ -701,25 +701,31 @@ document.getElementById('f').addEventListener('submit',function(ev){
  var fs=11,lh=16,pad=16;
  function size(){W=cv.clientWidth;H=cv.clientHeight;fs=W>600?13:11;lh=fs+5;pad=W>600?24:16;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font=fs+'px ui-monospace,Menlo,Consolas,monospace'}
  size();
- var done=[],li=0,ci=0,sweep=-1,hold=0,prog=0,prev=0,acc=0;
+ /* 2026-12-11: start z kilkoma gotowymi linijkami; tekst tylko na lewym pasie zdjęcia (ściana), nie na twarzy */
+ var L0=5,done=[],li=0,ci=0,sweep=-1,hold=0,prog=0,prev=0,acc=0;
+ function reset(){done=S.slice(0,L0).map(function(s){return [s[0],s[1]]});li=L0;ci=0;prog=li/S.length;sweep=-1}
+ reset();
  function draw(){
   ctx.clearRect(0,0,W,H);
+  var x0=Math.max(pad,Math.round(W*.07));
   var all=done.slice();
   if(li<S.length)all.push([S[li][0].slice(0,ci),S[li][1],true]);
   var rows=Math.max(4,Math.floor((H-20)/lh)),start=Math.max(0,all.length-rows);
   for(var i=start;i<all.length;i++){
    var y=pad+(i-start+1)*lh,l=all[i],isLast=(i===all.length-1&&l[2]===true);
    ctx.fillStyle='rgba('+col[l[1]]+','+(isLast?.8:.4)+')';
-   ctx.fillText(l[0],pad,y);
-   if(isLast&&Math.floor(Date.now()/400)%2===0){var w=ctx.measureText(l[0]).width;ctx.fillRect(pad+w+1,y-fs+2,6,fs)}
+   ctx.fillText(l[0],x0,y);
+   if(isLast&&Math.floor(Date.now()/400)%2===0){var w=ctx.measureText(l[0]).width;ctx.fillRect(x0+w+1,y-fs+2,6,fs)}
   }
   if(sweep>=0){var g=ctx.createLinearGradient(sweep-80,0,sweep+80,0);g.addColorStop(0,'rgba(62,139,255,0)');g.addColorStop(.5,'rgba(232,237,244,.28)');g.addColorStop(1,'rgba(62,139,255,0)');ctx.fillStyle=g;ctx.fillRect(sweep-80,0,160,H)}
+  var m=ctx.createLinearGradient(W*.24,0,W*.32,0);m.addColorStop(0,'#000');m.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.globalCompositeOperation='destination-in';ctx.fillStyle=m;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
  }
  function tick(t){
   var dt=Math.min(64,t-prev);prev=t;
   if(hold>0){
    hold-=dt;if(sweep>=0){sweep+=dt*.9;if(sweep>W+80)sweep=-1}
-   if(hold<=0){done=[];li=0;ci=0;prog=0;sweep=-1}
+   if(hold<=0)reset()
   }else{
    acc+=dt;
    while(acc>=32){acc-=32;
@@ -731,7 +737,7 @@ document.getElementById('f').addEventListener('submit',function(ev){
  }
  window.addEventListener('resize',function(){size();if(reduce)draw()});
  if(reduce){done=S.map(function(s){return [s[0],s[1]]});li=S.length;prog=1;draw();return}
- requestAnimationFrame(tick);
+ draw();requestAnimationFrame(tick);
 })();
 (function(){
   var ids=['oferta','ai','wspolpraca','o-mnie','kontakt'],links=document.querySelectorAll('header nav a[href^="#"]:not(.btn)'),tabs=document.querySelector('.tabs');
