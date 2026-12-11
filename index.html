@@ -21,6 +21,7 @@
  "image": "https://jdstudio.pl/podglad.jpg",
  "description": "Strony internetowe i asystenci AI dla lokalnych firm usługowych: salonów, gabinetów, warsztatów i restauracji. Bezpłatna rozmowa i próbka strony.",
  "telephone": "+48669947339",
+ "priceRange": "od 1490 zł",
  "email": "kontakt@jdstudio.pl",
  "founder": {
   "@type": "Person",
@@ -44,6 +45,11 @@
     "itemOffered": {
      "@type": "Service",
      "name": "Strona internetowa"
+    },
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 1490,
+     "priceCurrency": "PLN"
     }
    },
    {
@@ -51,6 +57,11 @@
     "itemOffered": {
      "@type": "Service",
      "name": "Asystent AI na stronie"
+    },
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 990,
+     "priceCurrency": "PLN"
     }
    },
    {
@@ -65,6 +76,12 @@
     "itemOffered": {
      "@type": "Service",
      "name": "Opieka nad stroną"
+    },
+    "priceSpecification": {
+     "@type": "UnitPriceSpecification",
+     "price": 49,
+     "priceCurrency": "PLN",
+     "unitCode": "MON"
     }
    }
   ]
@@ -604,6 +621,9 @@ function init(){try{
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 <header><div class="wrap">
@@ -650,7 +670,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section id="cennik"><div class="wrap">
   <h2>Przejrzysty <span class="blue">cennik</span></h2>
-  <p class="sub">Przejrzyste ceny bez ukrytych kosztów. Zanim zdecydujesz, dostajesz bezpłatną próbkę strony.</p>
+  <p class="sub">Bez ukrytych kosztów. Zanim zdecydujesz, dostajesz bezpłatną próbkę strony.</p>
   <div class="prices">
     <div class="card"><h3>Wizytówka</h3><p class="amt">od 1&nbsp;490&nbsp;zł</p><p>Jedna przewijana strona: oferta, cennik usług, galeria, opinie, mapa dojazdu, przycisk „Zadzwoń” i WhatsApp, formularz kontaktowy, wersja na telefon. Pomagam z tekstami i zdjęciami.</p><div class="meta"><p class="for">Realizacja: do 7 dni</p></div></div>
     <div class="card"><h3>Strona firmowa</h3><p class="amt">od 2&nbsp;990&nbsp;zł</p><p>Do 5 podstron (np. oferta, cennik, galeria, o nas, kontakt), wszystko z pakietu Wizytówka, Google Maps i wizytówka Google, polityka prywatności.</p><div class="meta"><p class="for">Realizacja: do 14 dni</p><p class="note">Każda dodatkowa wersja językowa: +490&nbsp;zł</p></div></div>
