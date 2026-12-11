@@ -238,12 +238,12 @@ footer{padding:30px 0 52px;border-top:1px solid var(--line);color:var(--muted);f
 .tabs{display:none}
 section{scroll-margin-top:90px}
 @media (max-width:860px){
- .tabs{display:flex;gap:8px;overflow-x:auto;padding:0 24px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
- .tabs::-webkit-scrollbar{display:none}
+ .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 24px 12px}
  header nav.tabs a{display:block;flex:none;padding:8px 18px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;background:var(--surface)}
  .tabs a:active{border-color:var(--gold);color:var(--gold-hi)}
  section{scroll-margin-top:130px}
 }
+@media (max-width:640px){.tabs{gap:6px;padding:0 10px 10px}header nav.tabs a{padding:6px 12px;font-size:13.5px}section{scroll-margin-top:170px}}
 .about{gap:40px}.about h2{margin-bottom:0}
 @media (max-width:860px){.about{gap:14px}}
 @keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
@@ -766,9 +766,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 <script>
 (function(){
-  /* Adres Workera z czat-worker.js, np. "https://jdstudio-czat.twoja-nazwa.workers.dev".
-     Dopóki jest pusty, asystent odpowiada z gotowych odpowiedzi poniżej. */
-  var CHAT_URL = "https://jdstudio-czat.daano81.workers.dev";
+  /* Asystent odpowiada z gotowych odpowiedzi poniżej (w przeglądarce, bez serwera). */
 
   var btn=document.getElementById('aiBtn'),panel=document.getElementById('aiPanel'),log=document.getElementById('aiLog'),
       form=document.getElementById('aiForm'),inp=document.getElementById('aiIn'),send=document.getElementById('aiSend'),quick=document.getElementById('aiQuick');
@@ -810,12 +808,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     busy=true;send.disabled=true;
     var t=document.createElement('div');t.className='ai-m bot';t.innerHTML='<span class="ai-typing"><i></i><i></i><i></i></span>';log.appendChild(t);log.scrollTop=log.scrollHeight;
     var done=function(ans){t.remove();add('assistant',ans);hist.push({role:'assistant',content:ans});busy=false;send.disabled=false;inp.focus();};
-    if(!CHAT_URL){setTimeout(function(){done(local(q))},600);return;}
-    var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},20000);
-    fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)}),signal:ctl.signal})
-      .then(function(r){return r.ok?r.json():Promise.reject(r.status)})
-      .then(function(d){clearTimeout(to);done(d&&d.reply?d.reply:local(q))})
-      .catch(function(){clearTimeout(to);done(local(q))});
+    setTimeout(function(){done(local(q))},600);
   }
 })();
 </script>
