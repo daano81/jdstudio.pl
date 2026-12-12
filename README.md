@@ -7,4 +7,4 @@ Strona [jdstudio.pl](https://jdstudio.pl) — JD Studio (Jakub).
 - `es/` — wersja hiszpańska
 - `wzory.html`, `dom.html` — wzory i realizacje
 
-Hosting: własny serwer VPS (Caddy), od 12.12.2026. Publikacja: commit + push do GitHuba — serwer pobiera zmiany i publikuje je w ciągu 5 minut. Pliki z `.assetsignore` nie trafiają na stronę.
+Hosting: Cloudflare Pages (projekt `jdstudio`, darmowy) + kopia zapasowa na własnym serwerze VPS. Publikacja: commit + push do GitHuba — serwer w ciągu 5 minut publikuje zmiany w obu miejscach. Pliki z `.assetsignore` nie trafiają na stronę.
