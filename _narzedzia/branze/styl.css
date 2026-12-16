@@ -54,3 +54,7 @@
 @media (max-width:640px){.bz-cmp{grid-template-columns:1fr}.bz-in-col,.bz-out{padding:22px}.bz-row{padding:18px}.bz-nums{grid-template-columns:1fr}.bz-bottom .btn{width:100%;text-align:center}}
 @media (prefers-reduced-motion:reduce){.bz-row,.bz-bar i{transition:none}}
 @media (max-width:640px){.bz-pills{gap:8px}.bz-pill{font-size:14px;padding:8px 14px}}
+.bz-calc{scroll-margin-top:130px}
+header .wrap nav a:nth-child(7){animation-delay:.63s}header .wrap nav a:nth-child(8){animation-delay:.71s}header nav.tabs a:nth-child(6){animation-delay:.7s}header nav.tabs a:nth-child(7){animation-delay:.78s}
+@media (max-width:640px){header nav.tabs{gap:5px}header nav.tabs a{padding:5px 10px;font-size:13px}}
+@media (max-width:860px){.bz-calc{scroll-margin-top:200px}}
