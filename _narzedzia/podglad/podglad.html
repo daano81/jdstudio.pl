@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Szablon obrazka podglądu (og:image) 1200x630. Generuj: node _narzedzia/podglad/zrob.js (z katalogu repo, serwer lokalny uruchamia sam). Język: podglad.html?lang=pl|en|es -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Manrope';font-weight:200 800;src:url(/fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-weight:200 800;src:url(/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Cormorant Garamond';font-weight:300 700;src:url(/fonts/cormorant-garamond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-weight:300 700;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--bg:#070707;--ink:#F5F1E8;--muted:#BDBAB2;--line:#262628;--gold:#B9C3D1;--gold-hi:#E8EDF4;--gold-lo:#7C8798;--blue:#3E8BFF;--blue-hi:#8FBCFF}
+*{box-sizing:border-box}html,body{margin:0}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:radial-gradient(70% 80% at 20% 40%,#0E1218,transparent),var(--bg);color:var(--ink);font-family:Manrope,sans-serif}
+.photo{position:absolute;right:-170px;bottom:0;height:630px;width:auto;opacity:.9;filter:sepia(.28) saturate(1.15) hue-rotate(-6deg) brightness(1.05) contrast(1.03);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 38%);mask-image:linear-gradient(to right,transparent 0,#000 38%)}
+.fade{position:absolute;inset:0;background:linear-gradient(to right,rgba(7,7,7,.94) 0,rgba(7,7,7,.75) 45%,transparent 66%),linear-gradient(to top,rgba(7,7,7,.7),transparent 25%)}
+.box{position:absolute;left:70px;top:58px;width:640px}
+.logo{display:flex;align-items:center;gap:18px}
+.mark{position:relative;width:92px;height:92px}.mark img{position:absolute;inset:0;width:100%;height:100%}
+.nm{font-weight:600;font-size:24px;letter-spacing:.16em}.nm small{display:block;font-weight:500;font-size:13px;letter-spacing:.22em;color:var(--gold);margin-top:9px}
+h1{font-family:"Cormorant Garamond",serif;font-weight:700;text-transform:uppercase;letter-spacing:.015em;line-height:1.02;font-size:58px;margin:42px 0 22px}
+h1 span{display:block}
+.blue{background:linear-gradient(95deg,var(--blue-hi),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold{background:linear-gradient(95deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:23px;color:#C9C5BA;margin:0 0 26px}
+.pill{display:inline-flex;gap:12px;align-items:center;border:1px solid #33363c;border-radius:999px;padding:11px 24px;font-size:19px;color:var(--ink);background:rgba(17,17,18,.75)}
+.pill::before{content:"✓";color:var(--blue-hi);font-weight:800}
+</style></head><body>
+<img class="photo" src="/img/jakub-hero.007bd554.webp" alt="">
+<div class="fade"></div>
+<div class="box">
+  <div class="logo"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" alt=""><img src="/img/logo-pierscien.e6ea4f39.webp" alt=""></span><div class="nm">JDSTUDIO.PL<small>WEB &amp; AI DESIGNER</small></div></div>
+  <h1 id="h"></h1>
+  <p class="sub" id="s"></p>
+  <span class="pill" id="p"></span>
+</div>
+<script>
+var T={
+ pl:{h:['Strony internetowe','<b class="blue">i automatyzacje AI</b>','<b class="gold">dla Twojej firmy</b>'],s:'Dla salonów, gabinetów, warsztatów i restauracji',p:'Bezpłatna rozmowa i próbka strony'},
+ en:{h:['Websites','<b class="blue">and AI automation</b>','<b class="gold">for your business</b>'],s:'For salons, clinics, workshops and restaurants',p:'Free consultation and website sample'},
+ es:{h:['Páginas web','<b class="blue">y automatización con IA</b>','<b class="gold">para tu negocio</b>'],s:'Para salones, consultas, talleres y restaurantes',p:'Conversación y muestra de página gratuitas'}};
+var L=T[new URLSearchParams(location.search).get('lang')||'pl'];
+document.getElementById('h').innerHTML=L.h.map(function(x){return '<span>'+x.replace(/<b /g,'<i style="font-style:normal" ').replace(/<\/b>/g,'</i>')+'</span>'}).join('');
+document.getElementById('s').textContent=L.s;document.getElementById('p').textContent=L.p;
+</script>
+</body></html>
