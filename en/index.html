@@ -585,6 +585,15 @@ header nav a{white-space:nowrap}
 @media (min-width:1241px){header .wrap nav{gap:16px}}
 @media (min-width:861px) and (max-width:1000px){header .wrap nav a:not(.btn){display:none}header .wrap nav{gap:12px}.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 24px 12px}header nav.tabs a{display:block;flex:none;padding:7px 15px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;background:var(--surface)}section{scroll-margin-top:150px}
 }
+/* Realizacja wyróżniona (pierwsza): cała szerokość, zdjęcie obok opisu; status zamiast linku, gdy strona jeszcze nie działa */
+.work-main{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr}
+.work-main .work-img{border-bottom:0;border-right:1px solid var(--line)}
+.work-main .work-body{justify-content:center;padding:34px 38px}
+.work-main h3{font-size:clamp(26px,2.6vw,34px)}
+.work-soon{margin:0;margin-top:auto;align-self:flex-start;font-size:14px;font-weight:800;color:var(--gold-hi);border:1px solid var(--gold-lo);border-radius:999px;padding:7px 16px}
+.work-main .work-soon{margin-top:6px}
+.work-soon::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f5c518;margin-right:9px;vertical-align:1px}
+@media (max-width:860px){.work-main{grid-template-columns:1fr}.work-main .work-img{border-right:0;border-bottom:1px solid var(--line)}.work-main .work-body{padding:24px 26px 28px}}
 header .wrap nav a:nth-child(9){animation-delay:.79s}header nav.tabs a:nth-child(8){animation-delay:.86s}
 </style>
 <script>
@@ -1072,9 +1081,13 @@ es: {
 
 <section id="realizacje"><div class="wrap">
   <h2>My <span class="gold">work</span></h2>
-  <p class="sub">Websites that are already live. Click and see them for yourself.</p>
+  <p class="sub">Websites I have built for local businesses.</p>
   <div class="works">
     <!-- Nowa realizacja: skopiuj cały blok <article class="card work">…</article> i podmień obraz, teksty i link -->
+    <article class="card work work-main">
+      <div class="work-img"><img src="/img/realizacja-prosport-leszno.d2b9d22c.webp" width="960" height="600" alt="ProSport Leszno website: functional and strength training, desktop view" loading="lazy" decoding="async"></div>
+      <div class="work-body"><p class="work-tag">Sport · functional and strength training</p><h3>ProSport Leszno</h3><p>A strength and conditioning studio needed a website that explains its VALD testing and invites people to a first session. I built it with services, a gallery, videos and booking for an INTRO session.</p><p class="work-soon">Website launching soon</p></div>
+    </article>
     <article class="card work">
       <a class="work-img" href="https://lemon.jdstudio.pl" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/realizacja-lemon-pizza.8089cf58.webp" width="960" height="600" alt="Lemon Pizza website: a mobile pizzeria from Leszno, desktop view" loading="lazy" decoding="async"></a>
       <div class="work-body"><p class="work-tag">Food · mobile pizzeria</p><h3>Lemon Pizza</h3><p>A pizzeria that caters events needed a website where clients can ask for a date right away. I built it in 3 languages: packages, menu, gallery and an enquiry form.</p><a class="work-link" href="https://lemon.jdstudio.pl" target="_blank" rel="noopener">See the website →</a></div>
