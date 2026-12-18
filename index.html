@@ -565,6 +565,27 @@ header nav a{white-space:nowrap}
 @media (min-width:861px) and (max-width:1100px){header .wrap{padding-left:24px;padding-right:24px}header .logo{gap:10px}header .logo .mark{width:64px;height:64px}header .wrap nav{gap:12px}header .wrap nav a{font-size:13px}header nav a.btn.sm{padding:9px 16px}.lang{margin-left:8px}.lang a{padding:3px 4px}}
 @media (min-width:861px) and (max-width:960px){header .logo .mark{width:56px;height:56px}header .wrap nav{gap:10px}header nav a.btn.sm{padding:8px 14px;font-size:14px}}
 @media (max-width:860px){header .wrap{position:relative}.lang{position:absolute;top:6px;right:16px;margin:0;font-size:11px}.lang a{padding:2px 6px}header.scrolled .lang{display:none}header:not(.scrolled) .wrap nav{margin-top:22px}}
+/* Realizacje: siatka kart; kolejna realizacja = kolejny <article class="card work"> */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.work-img{display:block;aspect-ratio:16/10;background:var(--raise);border-bottom:1px solid var(--line)}
+.work-img img{display:block;width:100%;height:100%;object-fit:cover}
+.work-body{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
+.work .work-tag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-hi);margin:0 0 8px}
+.work h3{margin-bottom:10px}
+.work-link{margin-top:auto;align-self:flex-start;color:var(--gold-hi);font-weight:800;text-decoration:none;border-bottom:1px solid var(--gold-lo);padding-bottom:2px}
+.work-link:hover{color:var(--blue-hi);border-color:var(--blue-hi)}
+.work-next{border-style:dashed;background:transparent}
+.work-next .work-body{justify-content:center}
+.work-next .btn{align-self:flex-start;margin-top:8px}
+@media (max-width:1180px){.works{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.works{grid-template-columns:1fr}.work-next .btn{width:100%;text-align:center}}
+/* 2026-12-18: menu z 9 pozycjami: 861-1360px bez napisu przy logo, 861-1000px linki w drugim wierszu (jak na telefonie) */
+@media (min-width:861px) and (max-width:1360px){header .logo .lt{display:none}}
+@media (min-width:1241px){header .wrap nav{gap:16px}}
+@media (min-width:861px) and (max-width:1000px){header .wrap nav a:not(.btn){display:none}header .wrap nav{gap:12px}.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 24px 12px}header nav.tabs a{display:block;flex:none;padding:7px 15px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;background:var(--surface)}section{scroll-margin-top:150px}
+}
+header .wrap nav a:nth-child(9){animation-delay:.79s}header nav.tabs a:nth-child(8){animation-delay:.86s}
 </style>
 <script>
 (function(){
@@ -640,10 +661,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="JDStudio.pl, web and AI designer"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="Logo JDStudio.pl"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Pierścień wokół logo JD"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Designer</small></div></a>
-  <nav><a href="#branze">Twoja branża</a><a href="#kalkulator">Kalkulator</a><a href="#oferta">Oferta</a><a href="#cennik">Cennik</a><a href="#ai">Asystent AI</a><a href="#wspolpraca">Współpraca</a><a href="#o-mnie">O mnie</a><a class="btn sm" href="#kontakt">Umów rozmowę</a></nav>
+  <nav><a href="#branze">Twoja branża</a><a href="#kalkulator">Kalkulator</a><a href="#oferta">Oferta</a><a href="#realizacje">Realizacje</a><a href="#cennik">Cennik</a><a href="#ai">Asystent AI</a><a href="#wspolpraca">Współpraca</a><a href="#o-mnie">O mnie</a><a class="btn sm" href="#kontakt">Umów rozmowę</a></nav>
   <div class="lang" aria-label="Język"><a href="/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></div>
 </div>
-<nav class="tabs" aria-label="Menu"><a href="#branze">Twoja branża</a><a href="#kalkulator">Kalkulator</a><a href="#oferta">Oferta</a><a href="#cennik">Cennik</a><a href="#ai">Asystent AI</a><a href="#wspolpraca">Współpraca</a><a href="#o-mnie">O mnie</a></nav></header>
+<nav class="tabs" aria-label="Menu"><a href="#branze">Twoja branża</a><a href="#kalkulator">Kalkulator</a><a href="#oferta">Oferta</a><a href="#realizacje">Realizacje</a><a href="#cennik">Cennik</a><a href="#ai">Asystent AI</a><a href="#wspolpraca">Współpraca</a><a href="#o-mnie">O mnie</a></nav></header>
 
 <main id="top">
 <div class="herobg">
@@ -1004,7 +1025,9 @@ es: {
     var b=list[i];rows.innerHTML=b.items.map(function(it,k){return '<button type="button" class="bz-row" aria-pressed="false" data-k="'+k+'">'+
       '<span class="bz-head"><span class="bz-tag bz-'+it.tag+'">'+esc(D.tags[it.tag])+'</span><strong>'+esc(it.t)+'</strong><span class="bz-h">−'+fmt(it.h,1)+' '+esc(D.perWeek)+'</span><span class="bz-check" aria-hidden="true"></span></span>'+
       '<span class="bz-cmp"><span class="bz-now"><em>'+esc(D.now)+'</em>'+esc(it.now)+'</span><span class="bz-aft"><em>'+esc(D.after)+'</em>'+esc(it.aft)+'</span></span></button>'}).join('');
-    [].forEach.call(rows.children,function(r){r.addEventListener('click',function(){var k=+r.dataset.k;sel[k]=!sel[k];r.setAttribute('aria-pressed',sel[k]?'true':'false');sum()})});
+    /* na start zaznaczone 3 pierwsze rozwiązania, żeby od razu było widać przykładowy zysk */
+    [].forEach.call(rows.children,function(r){var k=+r.dataset.k;if(k<3){sel[k]=true;r.setAttribute('aria-pressed','true')}
+      r.addEventListener('click',function(){sel[k]=!sel[k];r.setAttribute('aria-pressed',sel[k]?'true':'false');sum()})});
     sum();setCalc(b.calc);}
   function sum(){var b=list[cur],h=0;b.items.forEach(function(it,k){if(sel[k])h+=it.h});sumH.textContent='~'+fmt(h,1)+' '+C.h;hint.hidden=true}
   /* kalkulator */
@@ -1044,6 +1067,19 @@ es: {
     <div class="card"><h3>Strona internetowa</h3><p>Czytelna, szybka i dobrze wyglądająca na telefonie. Cennik, zdjęcia, mapa dojazdu, przycisk „Zadzwoń” i formularz.</p><p class="for">Dla firm, które nie mają strony lub mają przestarzałą.</p></div>
     <div class="card"><h3>Asystent AI na stronie</h3><p>Odpowiada klientom na pytania o ceny, godziny i usługi, nawet gdy zamykasz salon, i zbiera ich dane do kontaktu.</p><p class="for">Dla firm, które ciągle odpowiadają na te same pytania.</p></div>
     <div class="card"><h3>Agenci AI i automatyzacje</h3><p>Agent, który sam przyjmuje zapytania, odpowiada na maile i przypomina o wizytach. Mniej ręcznej pracy dla Ciebie.</p><p class="for">Dla firm, którym brakuje czasu na papierologię.</p></div>
+  </div>
+</div></section>
+
+<section id="realizacje"><div class="wrap">
+  <h2>Moje <span class="gold">realizacje</span></h2>
+  <p class="sub">Strony, które już działają. Kliknij i zobacz je na żywo.</p>
+  <div class="works">
+    <!-- Nowa realizacja: skopiuj cały blok <article class="card work">…</article> i podmień obraz, teksty i link -->
+    <article class="card work">
+      <a class="work-img" href="https://lemon.jdstudio.pl" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/realizacja-lemon-pizza.8089cf58.webp" width="960" height="600" alt="Strona Lemon Pizza: mobilna pizzeria z Leszna, widok na komputerze" loading="lazy" decoding="async"></a>
+      <div class="work-body"><p class="work-tag">Gastronomia · mobilna pizzeria</p><h3>Lemon Pizza</h3><p>Pizzeria dojeżdżająca na imprezy potrzebowała strony, z której klient od razu zapyta o termin. Zrobiłem ją w 3 językach: pakiety, menu, galeria i formularz zapytania.</p><a class="work-link" href="https://lemon.jdstudio.pl" target="_blank" rel="noopener">Zobacz stronę →</a></div>
+    </article>
+    <article class="card work work-next"><div class="work-body"><h3>Twoja firma może być następna</h3><p>Przygotuję bezpłatną próbkę Twojej strony. Decyzję podejmiesz, gdy ją zobaczysz.</p><a class="btn" href="#kontakt">Chcę bezpłatną próbkę</a></div></article>
   </div>
 </div></section>
 
@@ -1095,7 +1131,7 @@ es: {
     <p>Tworzę strony internetowe i rozwiązania oparte na sztucznej inteligencji dla małych i średnich firm.</p>
     <p>Przez 11 lat mieszkałem w Hiszpanii, w Maladze. Dzięki temu mam bardzo pozytywne podejście do życia, które przenoszę też do pracy. Jednocześnie robię wszystko starannie i dokładnie, a każdy projekt jest zawsze dobrze przemyślany.</p>
     <p>Wierzę, że dobra strona nie musi być skomplikowana. Ma jasno pokazać, co robisz, i ułatwić klientowi kontakt. Dlatego zaczynam od rozmowy o Twojej firmie, a dopiero potem wybieram narzędzia.</p>
-    <p>Dopiero zaczynam budować portfolio, więc pierwsze projekty wykonuję z dużym zaangażowaniem i w atrakcyjnych cenach.</p>
+    <p>Każdym projektem zajmuję się osobiście, od pierwszej rozmowy do uruchomienia strony. Gotowe strony zobaczysz w sekcji <a href="#realizacje">Realizacje</a>.</p>
   </div>
 </div></section>
 
@@ -1147,7 +1183,7 @@ es: {
     [/asystent|czat|chat|ai|sztuczn|bot/i,'Asystent AI odpowiada Twoim klientom na stronie o każdej porze: zna cennik, godziny i dojazd, zbiera dane kontaktowe i pomaga umówić wizytę. Chętnie pokażę, jak to działa, na bezpłatnej rozmowie.'],
     [/automaty|agent|e-?mail|przypomn/i,'Agenci AI i automatyzacje przejmują powtarzalne zadania: odpowiadają na wiadomości, wysyłają przypomnienia o wizytach i porządkują zapytania. Opowiedz mi o swojej firmie, a podpowiem, co da się zautomatyzować.'],
     [/czas|termin|kiedy|szybko/i,TIME],
-    [/przyk[lł]ad|portfolio|wzor|realizac/i,'Portfolio dopiero rośnie: pierwsze gotowe realizacje pokażę tu wkrótce. Dlatego pierwszym 6 klientom daję −20% w zamian za opinię i zgodę na pokazanie strony. Mogę też przygotować bezpłatną próbkę Twojej strony.'],
+    [/przyk[lł]ad|portfolio|wzor|realizac/i,'Moje realizacje zobaczysz na tej stronie w sekcji „Realizacje”, np. stronę Lemon Pizza: lemon.jdstudio.pl. Pierwszym 6 klientom daję −20% w zamian za opinię i zgodę na pokazanie strony. Mogę też przygotować bezpłatną próbkę Twojej strony.'],
     [/domen|hosting|serwer/i,'Domenę i hosting załatwiam za Ciebie, nie musisz się tym zajmować.'],
     [/zdj|tekst|tre[sś]/i,'Pomagam z tekstami i zdjęciami, więc nie musisz mieć wszystkiego gotowe na start.'],
     [/warszt|salon|fryzj|kosmet|gabinet|restaur|kawiar|budowl|sklep|firm/i,'Tak! Robię strony i asystentów AI właśnie dla lokalnych firm: salonów, gabinetów, warsztatów, firm budowlanych, restauracji i kawiarni. Strona może mieć cennik, zdjęcia, mapę dojazdu, przycisk „Zadzwoń” i formularz. Chętnie przygotuję bezpłatną próbkę dla Twojej firmy. '+CONTACT],
@@ -1210,7 +1246,7 @@ document.getElementById('f').addEventListener('submit',function(ev){
  var ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0;
  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  var S=[
-  ['<!DOCTYPE html>','t'],['<html lang="pl">','t'],['  <head>','t'],['    <title>JDStudio.pl</title>','t'],['  </head>','t'],['  <body>','t'],['    <header class="nav">','t'],['      <a class="logo">JD</a>','t'],['    </header>','t'],['    <section class="hero">','t'],['      <h1>Twoja nowa strona</h1>','t'],['      <button>Umów rozmowę</button>','t'],['    </section>','t'],
+  ['<!DOCTYPE html>','t'],['<html lang="pl">','t'],['  <head>','t'],['    <title>JDStudio.pl</title>','t'],['  </head>','t'],['  <body>','t'],['    <header class="nav">','t'],['      <a class="logo">JD</a>','t'],['    </header>','t'],['    <section class="hero">','t'],['      <h'+'1>Twoja nowa strona</h'+'1>','t'],['      <button>Umów rozmowę</button>','t'],['    </section>','t'],
   ['.hero { display: grid; gap: 24px; }','c'],['.btn { background: gold; border-radius: 999px; }','c'],
   ['const agent = new AI({ firma });','j'],['agent.train(dane, faq);','j'],['agent.reply("Cześć! W czym pomóc?");','j'],['deploy("twoja-strona.pl");','j']
  ];
@@ -1263,7 +1299,7 @@ document.getElementById('f').addEventListener('submit',function(ev){
  draw();requestAnimationFrame(tick);
 })();
 (function(){
-  var ids=['oferta','cennik','ai','wspolpraca','o-mnie','kontakt'],links=document.querySelectorAll('header nav a[href^="#"]:not(.btn)'),tabs=document.querySelector('.tabs');
+  var ids=['oferta','realizacje','cennik','ai','wspolpraca','o-mnie','kontakt'],links=document.querySelectorAll('header nav a[href^="#"]:not(.btn)'),tabs=document.querySelector('.tabs');
   if(!('IntersectionObserver' in window))return;
   function setActive(id){
     links.forEach(function(a){

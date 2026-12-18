@@ -13,7 +13,9 @@
     var b=list[i];rows.innerHTML=b.items.map(function(it,k){return '<button type="button" class="bz-row" aria-pressed="false" data-k="'+k+'">'+
       '<span class="bz-head"><span class="bz-tag bz-'+it.tag+'">'+esc(D.tags[it.tag])+'</span><strong>'+esc(it.t)+'</strong><span class="bz-h">−'+fmt(it.h,1)+' '+esc(D.perWeek)+'</span><span class="bz-check" aria-hidden="true"></span></span>'+
       '<span class="bz-cmp"><span class="bz-now"><em>'+esc(D.now)+'</em>'+esc(it.now)+'</span><span class="bz-aft"><em>'+esc(D.after)+'</em>'+esc(it.aft)+'</span></span></button>'}).join('');
-    [].forEach.call(rows.children,function(r){r.addEventListener('click',function(){var k=+r.dataset.k;sel[k]=!sel[k];r.setAttribute('aria-pressed',sel[k]?'true':'false');sum()})});
+    /* na start zaznaczone 3 pierwsze rozwiązania, żeby od razu było widać przykładowy zysk */
+    [].forEach.call(rows.children,function(r){var k=+r.dataset.k;if(k<3){sel[k]=true;r.setAttribute('aria-pressed','true')}
+      r.addEventListener('click',function(){sel[k]=!sel[k];r.setAttribute('aria-pressed',sel[k]?'true':'false');sum()})});
     sum();setCalc(b.calc);}
   function sum(){var b=list[cur],h=0;b.items.forEach(function(it,k){if(sel[k])h+=it.h});sumH.textContent='~'+fmt(h,1)+' '+C.h;hint.hidden=true}
   /* kalkulator */

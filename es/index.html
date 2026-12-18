@@ -565,6 +565,27 @@ header nav a{white-space:nowrap}
 @media (min-width:861px) and (max-width:1100px){header .wrap{padding-left:24px;padding-right:24px}header .logo{gap:10px}header .logo .mark{width:64px;height:64px}header .wrap nav{gap:12px}header .wrap nav a{font-size:13px}header nav a.btn.sm{padding:9px 16px}.lang{margin-left:8px}.lang a{padding:3px 4px}}
 @media (min-width:861px) and (max-width:960px){header .logo .mark{width:56px;height:56px}header .wrap nav{gap:10px}header nav a.btn.sm{padding:8px 14px;font-size:14px}}
 @media (max-width:860px){header .wrap{position:relative}.lang{position:absolute;top:6px;right:16px;margin:0;font-size:11px}.lang a{padding:2px 6px}header.scrolled .lang{display:none}header:not(.scrolled) .wrap nav{margin-top:22px}}
+/* Realizacje: siatka kart; kolejna realizacja = kolejny <article class="card work"> */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.work-img{display:block;aspect-ratio:16/10;background:var(--raise);border-bottom:1px solid var(--line)}
+.work-img img{display:block;width:100%;height:100%;object-fit:cover}
+.work-body{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
+.work .work-tag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-hi);margin:0 0 8px}
+.work h3{margin-bottom:10px}
+.work-link{margin-top:auto;align-self:flex-start;color:var(--gold-hi);font-weight:800;text-decoration:none;border-bottom:1px solid var(--gold-lo);padding-bottom:2px}
+.work-link:hover{color:var(--blue-hi);border-color:var(--blue-hi)}
+.work-next{border-style:dashed;background:transparent}
+.work-next .work-body{justify-content:center}
+.work-next .btn{align-self:flex-start;margin-top:8px}
+@media (max-width:1180px){.works{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.works{grid-template-columns:1fr}.work-next .btn{width:100%;text-align:center}}
+/* 2026-12-18: menu z 9 pozycjami: 861-1360px bez napisu przy logo, 861-1000px linki w drugim wierszu (jak na telefonie) */
+@media (min-width:861px) and (max-width:1360px){header .logo .lt{display:none}}
+@media (min-width:1241px){header .wrap nav{gap:16px}}
+@media (min-width:861px) and (max-width:1000px){header .wrap nav a:not(.btn){display:none}header .wrap nav{gap:12px}.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 24px 12px}header nav.tabs a{display:block;flex:none;padding:7px 15px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;background:var(--surface)}section{scroll-margin-top:150px}
+}
+header .wrap nav a:nth-child(9){animation-delay:.79s}header nav.tabs a:nth-child(8){animation-delay:.86s}
 </style>
 <script>
 (function(){
@@ -640,10 +661,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="JDStudio.pl, diseñador web e IA"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="Logotipo de JDStudio.pl"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Anillo alrededor del logotipo JD"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Designer</small></div></a>
-  <nav><a href="#branze">Tu sector</a><a href="#kalkulator">Calculadora</a><a href="#oferta">Servicios</a><a href="#cennik">Precios</a><a href="#ai">Asistente IA</a><a href="#wspolpraca">Cómo trabajamos</a><a href="#o-mnie">Sobre mí</a><a class="btn sm" href="#kontakt">Hablemos</a></nav>
+  <nav><a href="#branze">Tu sector</a><a href="#kalkulator">Calculadora</a><a href="#oferta">Servicios</a><a href="#realizacje">Proyectos</a><a href="#cennik">Precios</a><a href="#ai">Asistente IA</a><a href="#wspolpraca">Cómo trabajamos</a><a href="#o-mnie">Sobre mí</a><a class="btn sm" href="#kontakt">Hablemos</a></nav>
   <div class="lang" aria-label="Idioma"><a href="/" hreflang="pl" lang="pl">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es" aria-current="page">ES</a></div>
 </div>
-<nav class="tabs" aria-label="Menú"><a href="#branze">Tu sector</a><a href="#kalkulator">Calculadora</a><a href="#oferta">Servicios</a><a href="#cennik">Precios</a><a href="#ai">Asistente IA</a><a href="#wspolpraca">Cómo trabajamos</a><a href="#o-mnie">Sobre mí</a></nav></header>
+<nav class="tabs" aria-label="Menú"><a href="#branze">Tu sector</a><a href="#kalkulator">Calculadora</a><a href="#oferta">Servicios</a><a href="#realizacje">Proyectos</a><a href="#cennik">Precios</a><a href="#ai">Asistente IA</a><a href="#wspolpraca">Cómo trabajamos</a><a href="#o-mnie">Sobre mí</a></nav></header>
 
 <main id="top">
 <div class="herobg">
@@ -1004,7 +1025,9 @@ es: {
     var b=list[i];rows.innerHTML=b.items.map(function(it,k){return '<button type="button" class="bz-row" aria-pressed="false" data-k="'+k+'">'+
       '<span class="bz-head"><span class="bz-tag bz-'+it.tag+'">'+esc(D.tags[it.tag])+'</span><strong>'+esc(it.t)+'</strong><span class="bz-h">−'+fmt(it.h,1)+' '+esc(D.perWeek)+'</span><span class="bz-check" aria-hidden="true"></span></span>'+
       '<span class="bz-cmp"><span class="bz-now"><em>'+esc(D.now)+'</em>'+esc(it.now)+'</span><span class="bz-aft"><em>'+esc(D.after)+'</em>'+esc(it.aft)+'</span></span></button>'}).join('');
-    [].forEach.call(rows.children,function(r){r.addEventListener('click',function(){var k=+r.dataset.k;sel[k]=!sel[k];r.setAttribute('aria-pressed',sel[k]?'true':'false');sum()})});
+    /* na start zaznaczone 3 pierwsze rozwiązania, żeby od razu było widać przykładowy zysk */
+    [].forEach.call(rows.children,function(r){var k=+r.dataset.k;if(k<3){sel[k]=true;r.setAttribute('aria-pressed','true')}
+      r.addEventListener('click',function(){sel[k]=!sel[k];r.setAttribute('aria-pressed',sel[k]?'true':'false');sum()})});
     sum();setCalc(b.calc);}
   function sum(){var b=list[cur],h=0;b.items.forEach(function(it,k){if(sel[k])h+=it.h});sumH.textContent='~'+fmt(h,1)+' '+C.h;hint.hidden=true}
   /* kalkulator */
@@ -1044,6 +1067,19 @@ es: {
     <div class="card"><h3>Página web</h3><p>Clara, rápida y con buen aspecto en el móvil. Lista de precios, fotos, mapa para llegar, botón «Llamar» y formulario.</p><p class="for">Para negocios que no tienen página o la tienen anticuada.</p></div>
     <div class="card"><h3>Asistente de IA en tu página</h3><p>Responde a tus clientes sobre precios, horarios y servicios, incluso cuando ya has cerrado, y recoge sus datos de contacto.</p><p class="for">Para negocios que responden una y otra vez a las mismas preguntas.</p></div>
     <div class="card"><h3>Agentes de IA y automatizaciones</h3><p>Un agente que recibe consultas, responde e-mails y recuerda las citas por sí solo. Menos trabajo manual para ti.</p><p class="for">Para negocios a los que les falta tiempo para el papeleo.</p></div>
+  </div>
+</div></section>
+
+<section id="realizacje"><div class="wrap">
+  <h2>Mis <span class="gold">proyectos</span></h2>
+  <p class="sub">Páginas que ya funcionan. Haz clic y míralas en directo.</p>
+  <div class="works">
+    <!-- Nowa realizacja: skopiuj cały blok <article class="card work">…</article> i podmień obraz, teksty i link -->
+    <article class="card work">
+      <a class="work-img" href="https://lemon.jdstudio.pl" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/realizacja-lemon-pizza.8089cf58.webp" width="960" height="600" alt="Página de Lemon Pizza: pizzería móvil de Leszno, vista de escritorio" loading="lazy" decoding="async"></a>
+      <div class="work-body"><p class="work-tag">Gastronomía · pizzería móvil</p><h3>Lemon Pizza</h3><p>Una pizzería que va a eventos necesitaba una web donde el cliente pida fecha al momento. La hice en 3 idiomas: paquetes, carta, galería y formulario de consulta.</p><a class="work-link" href="https://lemon.jdstudio.pl" target="_blank" rel="noopener">Ver la página →</a></div>
+    </article>
+    <article class="card work work-next"><div class="work-body"><h3>Tu negocio puede ser el siguiente</h3><p>Te preparo una muestra gratuita de tu página. Decides cuando la veas.</p><a class="btn" href="#kontakt">Quiero una muestra gratuita</a></div></article>
   </div>
 </div></section>
 
@@ -1095,7 +1131,7 @@ es: {
     <p>Creo páginas web y soluciones basadas en inteligencia artificial para pequeñas y medianas empresas.</p>
     <p>Viví 11 años en España, en Málaga. Gracias a eso tengo una actitud muy positiva ante la vida, que también llevo a mi trabajo. Al mismo tiempo, hago todo con cuidado y precisión, y cada proyecto está siempre bien pensado.</p>
     <p>Creo que una buena página web no tiene por qué ser complicada. Tiene que mostrar con claridad lo que haces y facilitar que el cliente contacte contigo. Por eso empiezo con una conversación sobre tu negocio, y solo después elijo las herramientas.</p>
-    <p>Estoy empezando a construir mi portfolio, así que hago mis primeros proyectos con mucha dedicación y a precios atractivos.</p>
+    <p>Me ocupo personalmente de cada proyecto, desde la primera llamada hasta el lanzamiento. Puedes ver páginas terminadas en la sección <a href="#realizacje">Proyectos</a>.</p>
   </div>
 </div></section>
 
@@ -1147,7 +1183,7 @@ es: {
     [/asistente|chat|\bia\b|inteligencia|bot/i,'El asistente de IA responde a tus clientes en tu página a cualquier hora: conoce tus precios, horarios y cómo llegar, recoge datos de contacto y ayuda a reservar citas. Te enseño encantado cómo funciona en una llamada gratuita.'],
     [/automati|agente|e-?mail|correo|recordat/i,'Los agentes de IA y las automatizaciones se encargan de las tareas repetitivas: responden mensajes, envían recordatorios de citas y ordenan las consultas. Cuéntame sobre tu negocio y te diré qué se puede automatizar.'],
     [/tiempo|tarda|plazo|cuándo|cuando|rápid|rapid/i,TIME],
-    [/ejemplo|portfolio|portafolio|plantilla|modelo/i,'Mi portfolio todavía está creciendo: pronto mostraré aquí mis primeros trabajos terminados. Por eso mis 6 primeros clientes tienen −20% a cambio de una opinión y permiso para mostrar su página. También puedo prepararte una muestra gratuita de tu página.'],
+    [/ejemplo|portfolio|portafolio|plantilla|modelo/i,'Puedes ver mis proyectos en esta página, en la sección «Proyectos», por ejemplo la web de Lemon Pizza: lemon.jdstudio.pl. Mis 6 primeros clientes tienen −20% a cambio de una opinión y permiso para mostrar su página. También puedo prepararte una muestra gratuita de tu página.'],
     [/dominio|hosting|servidor|alojamiento/i,'Del dominio y el hosting me encargo yo, tú no tienes que preocuparte.'],
     [/foto|texto|contenido/i,'Te ayudo con los textos y las fotos, así que no necesitas tenerlo todo listo para empezar.'],
     [/taller|salón|salon|peluquer|estétic|estetic|clínica|clinica|consulta|restaurante|cafeter|bar\b|construc|tienda|negocio|empresa/i,'¡Sí! Hago páginas web y asistentes de IA justo para negocios locales: salones, consultas, talleres, empresas de construcción, restaurantes y cafeterías. La página puede tener lista de precios, fotos, mapa para llegar, botón «Llamar» y formulario. Te preparo encantado una muestra gratuita para tu negocio. '+CONTACT],
@@ -1210,7 +1246,7 @@ document.getElementById('f').addEventListener('submit',function(ev){
  var ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0;
  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  var S=[
-  ['<!DOCTYPE html>','t'],['<html lang="es">','t'],['  <head>','t'],['    <title>JDStudio.pl</title>','t'],['  </head>','t'],['  <body>','t'],['    <header class="nav">','t'],['      <a class="logo">JD</a>','t'],['    </header>','t'],['    <section class="hero">','t'],['      <h1>Tu nueva página</h1>','t'],['      <button>Pide una llamada</button>','t'],['    </section>','t'],
+  ['<!DOCTYPE html>','t'],['<html lang="es">','t'],['  <head>','t'],['    <title>JDStudio.pl</title>','t'],['  </head>','t'],['  <body>','t'],['    <header class="nav">','t'],['      <a class="logo">JD</a>','t'],['    </header>','t'],['    <section class="hero">','t'],['      <h'+'1>Tu nueva página</h'+'1>','t'],['      <button>Pide una llamada</button>','t'],['    </section>','t'],
   ['.hero { display: grid; gap: 24px; }','c'],['.btn { background: gold; border-radius: 999px; }','c'],
   ['const agent = new AI({ firma });','j'],['agent.train(dane, faq);','j'],['agent.reply("¡Hola! ¿En qué te ayudo?");','j'],['deploy("tu-pagina.es");','j']
  ];
@@ -1263,7 +1299,7 @@ document.getElementById('f').addEventListener('submit',function(ev){
  draw();requestAnimationFrame(tick);
 })();
 (function(){
-  var ids=['oferta','cennik','ai','wspolpraca','o-mnie','kontakt'],links=document.querySelectorAll('header nav a[href^="#"]:not(.btn)'),tabs=document.querySelector('.tabs');
+  var ids=['oferta','realizacje','cennik','ai','wspolpraca','o-mnie','kontakt'],links=document.querySelectorAll('header nav a[href^="#"]:not(.btn)'),tabs=document.querySelector('.tabs');
   if(!('IntersectionObserver' in window))return;
   function setActive(id){
     links.forEach(function(a){
