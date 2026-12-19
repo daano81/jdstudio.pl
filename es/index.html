@@ -784,6 +784,16 @@ header nav a.btn.sm{padding:9px 21px;font-size:14px}
 @media (max-width:420px){header .wrap nav a.btn.sm{padding:0 12px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.menu-btn span{transition:none}}
 </style>
+<style>
+/* 2026-12-19: iPhone – nagłówek na telefonie jest "fixed", a miejsce pod nim ma stałą wysokość (--hh = pełny nagłówek).
+   Zmiana pełny/kompaktowy nie przesuwa już treści, więc zdjęcie w hero nigdy nie wchodzi pod nagłówek. */
+@media (max-width:860px){
+ header{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px)}
+ header+main{padding-top:var(--hh,85px)}
+ /* pływające WhatsApp/telefon nie zasłaniają przycisków branż przy prawej krawędzi */
+ #branze .bz-pills{padding-right:60px}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -1493,7 +1503,15 @@ document.getElementById('f').addEventListener('submit',function(ev){
   ids.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
   window.addEventListener('scroll',function(){if(window.scrollY<200)links.forEach(function(a){a.classList.remove('active')})},{passive:true});
 })();
-(function(){var h=document.querySelector('header');if(!h)return;function f(){var y=window.scrollY;if(y>90)h.classList.add('scrolled');else if(y<20)h.classList.remove('scrolled')}window.addEventListener('scroll',f,{passive:true});f()})();
+(function(){var h=document.querySelector('header');if(!h)return;var mq=window.matchMedia('(max-width:860px)'),de=document.documentElement;
+ /* telefon: zapamiętaj wysokość PEŁNEGO nagłówka (odstęp nad treścią), żeby stan kompaktowy niczego nie przesuwał */
+ function hh(){if(!mq.matches||h.classList.contains('menu-open'))return;var s=h.classList.contains('scrolled');if(s)h.classList.remove('scrolled');de.style.setProperty('--hh',h.offsetHeight+'px');if(s)h.classList.add('scrolled')}
+ /* iOS: przy "gumowym" przewijaniu scrollY bywa ujemne lub ułamkowe – na samej górze (<=10 px) zawsze pełny nagłówek */
+ function f(){var y=Math.max(0,window.scrollY||0);if(mq.matches){if(y<=10)h.classList.remove('scrolled');else if(y>60)h.classList.add('scrolled')}else{if(y>90)h.classList.add('scrolled');else if(y<20)h.classList.remove('scrolled')}}
+ function g(){f();setTimeout(f,150);setTimeout(f,500)}
+ window.addEventListener('scroll',f,{passive:true});window.addEventListener('scrollend',f,{passive:true});window.addEventListener('touchend',g,{passive:true});
+ window.addEventListener('resize',function(){hh();f()});window.addEventListener('orientationchange',function(){setTimeout(function(){hh();f()},300)});window.addEventListener('pageshow',function(){hh();f()});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hh);window.addEventListener('load',hh);hh();f()})();
 (function(){
   /* Współpraca: treść kroków jest zawsze widoczna; animacja to tylko podświetlenie ramek i paska postępu */
   var st=document.querySelector('.steps');if(!st)return;
