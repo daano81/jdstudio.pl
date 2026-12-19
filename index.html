@@ -845,6 +845,14 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
 /* O mnie: jeden krótki akapit – większy tekst; na komputerze wyśrodkowany w pionie obok zdjęcia (bez pustej kolumny) */
 #o-mnie .about p{font-size:19px;line-height:1.65}
 @media (min-width:861px){#o-mnie .about{align-items:center}#o-mnie .about p{font-size:clamp(20px,1.7vw,24px);margin:0}}
+/* 2026-12-19: komputer/tablet – nagłówek zawsze pełny (logo się nie zmniejsza); mniej pustego tła nad tytułami sekcji; przy skoku z menu tytuł ok. 28 px pod nagłówkiem,
+   a górna linia sekcji chowa się pod linią nagłówka (bez podwójnej linii) */
+@media (min-width:861px){
+ section{padding:56px 0 72px;scroll-margin-top:calc(var(--hc,76px) - 29px)}
+ section h2.fx-h{transform:none}
+ #ai .demo{align-items:start}
+ .bz-calc{scroll-margin-top:calc(var(--hc,76px) + 24px)}
+}
 @keyframes cmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cmenu a,.cmenu button{animation:none}}
 </style>
@@ -1555,9 +1563,10 @@ document.getElementById('f').addEventListener('submit',function(ev){
 })();
 (function(){var h=document.querySelector('header');if(!h)return;var mq=window.matchMedia('(max-width:860px)'),de=document.documentElement;
  /* telefon: zapamiętaj wysokość PEŁNEGO nagłówka (odstęp nad treścią), żeby stan kompaktowy niczego nie przesuwał */
- function hh(){if(!mq.matches||h.classList.contains('menu-open'))return;var s=h.classList.contains('scrolled');if(s)h.classList.remove('scrolled');de.style.setProperty('--hh',h.offsetHeight+'px');if(s)h.classList.add('scrolled')}
+ function hc(){if(mq.matches||h.classList.contains('menu-open'))return;de.style.setProperty('--hc',h.offsetHeight+'px')}
+ function hh(){hc();if(!mq.matches||h.classList.contains('menu-open'))return;var s=h.classList.contains('scrolled');if(s)h.classList.remove('scrolled');de.style.setProperty('--hh',h.offsetHeight+'px');if(s)h.classList.add('scrolled')}
  /* iOS: przy "gumowym" przewijaniu scrollY bywa ujemne lub ułamkowe – na samej górze (<=10 px) zawsze pełny nagłówek */
- function f(){var y=Math.max(0,window.scrollY||0);if(mq.matches){if(y<=10)h.classList.remove('scrolled');else if(y>60)h.classList.add('scrolled')}else{if(y>90)h.classList.add('scrolled');else if(y<20)h.classList.remove('scrolled')}}
+ function f(){var y=Math.max(0,window.scrollY||0);if(mq.matches){if(y<=10)h.classList.remove('scrolled');else if(y>60)h.classList.add('scrolled')}else{h.classList.remove('scrolled')}}
  function g(){f();setTimeout(f,150);setTimeout(f,500)}
  window.addEventListener('scroll',f,{passive:true});window.addEventListener('scrollend',f,{passive:true});window.addEventListener('touchend',g,{passive:true});
  window.addEventListener('resize',function(){hh();f()});window.addEventListener('orientationchange',function(){setTimeout(function(){hh();f()},300)});window.addEventListener('pageshow',function(){hh();f()});
@@ -1638,7 +1647,8 @@ document.getElementById('f').addEventListener('submit',function(ev){
  function toTop(){clean();top();requestAnimationFrame(top)}
  if(reload){toTop();document.addEventListener('DOMContentLoaded',toTop);window.addEventListener('load',function(){toTop();setTimeout(top,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(toTop)}
  window.addEventListener('pageshow',function(e){if(e.persisted)toTop()});
- document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented&&!a.getAttribute('href'))return;setTimeout(clean,0)});
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented&&!a.getAttribute('href'))return;
+  setTimeout(clean,0)});
 })();
 </script>
 </body>
