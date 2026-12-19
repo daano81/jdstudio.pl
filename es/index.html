@@ -855,6 +855,11 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
 }
 /* bez poziomych linii między sekcjami i nad stopką – oddziela je sam odstęp (linia pod nagłówkiem zostaje) */
 section,footer{border-top:0!important}
+/* kafelki: większe odstępy, żeby poświata/obwódka/pochylenie karty pod kursorem nigdy nie sięgały sąsiada */
+.grid,.works,.prices,.bz-calc{gap:32px}
+.bz-rows{gap:20px}
+.steps{gap:36px}
+.faq{gap:14px}
 @keyframes cmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cmenu a,.cmenu button{animation:none}}
 </style>
@@ -862,11 +867,11 @@ section,footer{border-top:0!important}
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="JDStudio.pl, diseñador web e IA"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="Logotipo de JDStudio.pl"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Anillo alrededor del logotipo JD"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Designer</small></div></a>
-  <nav><a href="#branze">Tu sector</a><a href="#oferta">Servicios</a><a href="#realizacje">Proyectos</a><a href="#cennik">Precios</a><a href="#o-mnie">Sobre mí</a><a class="btn sm" href="#kontakt">Hablemos</a></nav>
+  <nav><a href="#branze">Tu sector</a><a href="#oferta">Servicios</a><a href="#realizacje">Proyectos</a><a href="#cennik">Precios</a><a href="#o-mnie">Sobre mí</a><a href="#faq">FAQ</a><a class="btn sm" href="#kontakt">Hablemos</a></nav>
   <div class="lang" aria-label="Idioma"><a href="/" hreflang="pl" lang="pl">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es" aria-current="page">ES</a></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Menú"><span></span><span></span><span></span></button>
 </div>
-<nav class="tabs" id="menu-mob" aria-label="Menú"><a href="#branze">Tu sector</a><a href="#oferta">Servicios</a><a href="#realizacje">Proyectos</a><a href="#cennik">Precios</a><a href="#o-mnie">Sobre mí</a></nav></header>
+<nav class="tabs" id="menu-mob" aria-label="Menú"><a href="#branze">Tu sector</a><a href="#oferta">Servicios</a><a href="#realizacje">Proyectos</a><a href="#cennik">Precios</a><a href="#o-mnie">Sobre mí</a><a href="#faq">FAQ</a></nav></header>
 
 <main id="top">
 <div class="herobg">
@@ -875,7 +880,7 @@ section,footer{border-top:0!important}
     <path d="M330 0 C250 150 400 260 310 400 S210 620 250 700 L600 700 L600 0 Z" fill="url(#g)" opacity=".16"/>
     <path d="M365 0 C285 150 435 260 345 400 S245 620 285 700" fill="none" stroke="#E8EDF4" stroke-opacity=".18" stroke-width="3"/>
   </svg>
-  <img class="bgimg" alt="Jakub Danek con su portátil" src="/img/jakub-hero.44d6814d.webp" width="1100" height="825" fetchpriority="high">
+  <img class="bgimg" alt="Jakub Danek con su portátil" src="/img/jakub-hero.db289347.webp" width="1100" height="825" fetchpriority="high">
   <canvas id="codefx" aria-hidden="true"></canvas>
   <div class="hero">
     <h1>Páginas web y <span class="blue">automatización con IA</span> <span class="l2"><span class="gold">para tu negocio.</span></span></h1>
@@ -1364,7 +1369,7 @@ es: {
 </div></section>
 
 <section id="o-mnie"><div class="wrap about">
-  <div class="aboutl"><h2>Hola, soy <span class="gold">Jakub</span></h2><img class="aboutimg" alt="Jakub Danek" src="/img/jakub-o-mnie.57f073ca.webp" width="1000" height="750" loading="lazy" decoding="async"></div>
+  <div class="aboutl"><h2>Hola, soy <span class="gold">Jakub</span></h2><img class="aboutimg" alt="Jakub Danek" src="/img/jakub-o-mnie.404c72b8.webp" width="1000" height="750" loading="lazy" decoding="async"></div>
   <div>
     <p>Creo páginas web con automatización completa. Ayudo a los dueños de negocios a ahorrar tiempo y dinero: configuro automatizaciones con IA que responden a tus clientes, reservan citas y envían recordatorios, así se te escapan menos clientes y puedes centrarte en lo que de verdad importa. Respondo a cada mensaje en menos de 24 horas.</p>
   </div>
@@ -1568,7 +1573,7 @@ document.getElementById('f').addEventListener('submit',function(ev){
  function hc(){if(mq.matches||h.classList.contains('menu-open'))return;de.style.setProperty('--hc',h.offsetHeight+'px')}
  function hh(){hc();if(!mq.matches||h.classList.contains('menu-open'))return;var s=h.classList.contains('scrolled');if(s)h.classList.remove('scrolled');de.style.setProperty('--hh',h.offsetHeight+'px');if(s)h.classList.add('scrolled')}
  /* iOS: przy "gumowym" przewijaniu scrollY bywa ujemne lub ułamkowe – na samej górze (<=10 px) zawsze pełny nagłówek */
- function f(){var y=Math.max(0,window.scrollY||0);if(mq.matches){if(y<=10)h.classList.remove('scrolled');else if(y>60)h.classList.add('scrolled')}else{h.classList.remove('scrolled')}}
+ function f(){var y=Math.max(0,window.scrollY||0);h.classList.remove('scrolled')}
  function g(){f();setTimeout(f,150);setTimeout(f,500)}
  window.addEventListener('scroll',f,{passive:true});window.addEventListener('scrollend',f,{passive:true});window.addEventListener('touchend',g,{passive:true});
  window.addEventListener('resize',function(){hh();f()});window.addEventListener('orientationchange',function(){setTimeout(function(){hh();f()},300)});window.addEventListener('pageshow',function(){hh();f()});

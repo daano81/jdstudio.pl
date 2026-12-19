@@ -142,6 +142,12 @@
 <meta name="twitter:image:alt" content="JDStudio.pl – strony internetowe i automatyzacje AI dla Twojej firmy. Jakub Danek przy laptopie.">
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -611,6 +617,131 @@ header nav a{white-space:nowrap}
 header .wrap nav a:nth-child(9){animation-delay:.79s}header nav.tabs a:nth-child(8){animation-delay:.86s}
 /* faq */.kicker{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi);margin:0 0 10px}.faq{display:grid;gap:12px;max-width:900px}.faq details{background:var(--surface);border:1px solid var(--line);border-radius:22px;transition:border-color .2s}.faq details[open]{border-color:var(--gold-lo)}.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 24px;font-weight:700;font-size:18px;line-height:1.35}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #4A4A4E;display:grid;place-items:center;font-weight:500;font-size:20px;line-height:1;color:var(--gold-hi);transition:transform .2s}.faq details[open] summary::after{transform:rotate(45deg)}.faq summary:hover{color:var(--gold-hi)}.faq details p{margin:0;padding:0 24px 22px;color:var(--muted);max-width:760px}@media (max-width:640px){.faq summary{padding:16px 18px;font-size:16px}.faq details p{padding:0 18px 18px}}
 </style>
+<style>
+/* 2026-12-19: poprawki mobilne z audytu (H1, menu ☰, hero, czat, obszary dotyku) */
+.menu-btn{display:none}
+.pill .pl-s{display:none}
+.about p a,#faq .sub a{padding:9px 0}
+footer a{padding:11px 0}
+.person a{display:flex;align-items:center;min-height:40px}
+@media (max-width:860px){
+ .herobg .hero h1{font-size:clamp(26px,8.4vw,46px);letter-spacing:0;overflow-wrap:break-word;margin:16px 0 18px}
+ .herobg .bgimg,.herobg #codefx{height:clamp(170px,27vh,250px);aspect-ratio:auto}
+ .herobg .bgimg{object-fit:cover;object-position:50% 30%}
+ .hero .pill{font-size:12.5px;padding:6px 14px;gap:7px;margin-top:-6px;max-width:100%}
+ .pill .pl-l{display:none}.pill .pl-s{display:inline}
+ .ai-btn,.fab{transition:opacity .3s,transform .3s,visibility .3s}
+ body:not(.past-hero) .ai-btn[aria-expanded="false"]{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none}
+ body:not(.past-hero) .fab{opacity:0!important;visibility:hidden;pointer-events:none!important}
+ header nav.tabs{display:none}
+ header.menu-open nav.tabs#menu-mob{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 16px;max-height:calc(100vh - 110px);overflow:auto}
+ header nav.tabs#menu-mob a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 10px;font-size:15px}
+ .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none;width:46px;height:46px;margin-left:8px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+ .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+ .menu-btn[aria-expanded="true"]{border-color:var(--gold-lo)}
+ .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+ .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ header:not(.scrolled) .menu-btn{margin-top:22px}
+ section{scroll-margin-top:84px}
+}
+@media (max-width:420px){
+ header .wrap{padding-left:14px;padding-right:14px}
+ header .logo{gap:8px}.logo .mark{width:54px;height:54px}
+ .lang{right:10px}
+}
+/* przyciski: nagłówek smuklejszy, CTA w hero ok. 12% mniejsze, pływające przyciski 50-52 px */
+header nav a.btn.sm{padding:9px 21px;font-size:14px}
+.herobg .hero .cta .btn{padding:14px 30px;font-size:15px}
+@media (max-width:860px){
+ header .wrap nav a.btn.sm{display:inline-flex;align-items:center;height:40px;padding:0 15px;font-size:13.5px;line-height:1}
+ .menu-btn{width:42px;height:42px}
+ header:not(.scrolled) .menu-btn{margin-top:22px}
+ .ai-btn{width:52px;height:52px}.ai-btn svg{width:25px;height:25px}
+ .fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;gap:10px}.fab a{width:50px;height:50px}.fab svg{width:24px;height:24px}
+}
+@media (max-width:420px){header .wrap nav a.btn.sm{padding:0 12px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.menu-btn span{transition:none}}
+</style>
+<style>
+/* 2026-12-19: iPhone – nagłówek na telefonie jest "fixed", a miejsce pod nim ma stałą wysokość (--hh = pełny nagłówek).
+   Zmiana pełny/kompaktowy nie przesuwa już treści, więc zdjęcie w hero nigdy nie wchodzi pod nagłówek. */
+@media (max-width:860px){
+ header{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px)}
+ header+main{padding-top:var(--hh,85px)}
+ /* pływające WhatsApp/telefon nie zasłaniają przycisków branż przy prawej krawędzi */
+ #branze .bz-pills{padding-right:60px}
+}
+</style>
+<style>
+/* 2026-12-19 (2): telefon – kompaktowy nagłówek ma tę samą wysokość co pełny (brak pasa tła i podwójnej linii),
+   mniejsze odstępy sekcji, jeden pływający przycisk kontaktu z menu: Czat / WhatsApp / Zadzwoń */
+@media (max-width:860px){
+ header.scrolled .wrap{min-height:calc(var(--hh,85px) - 1px)}
+ section{padding:16px 0 40px;scroll-margin-top:calc(var(--hh,85px) - 1px)}
+ /* tytuł sekcji bez przesunięcia o 24 px przy pojawianiu się (było widać pustkę pod nagłówkiem) – zostaje samo rozjaśnienie */
+ section h2.fx-h{transform:none}
+ .fab{display:none!important}
+ #branze .bz-pills{padding-right:0}
+ .cmenu{position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:0;padding:0;list-style:none}
+ .cmenu[hidden]{display:none}
+ .cmenu a,.cmenu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid #2f2f33;background:var(--surface);color:var(--ink);font:700 15px Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,.8);animation:cmIn .18s ease-out}
+ .cmenu i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+ .cmenu svg{width:19px;height:19px}
+ .cmenu .cm-chat i{background:linear-gradient(180deg,#4f97ff,#2a6fe0)}.cmenu .cm-chat svg{stroke:#fff}
+ .cmenu .cm-wa i{background:#25D366}.cmenu .cm-wa svg{stroke:#fff;fill:none;stroke-width:1.8}.cmenu .cm-wa svg .ph{fill:#fff;stroke:none}
+ .cmenu .cm-tel i{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo))}.cmenu .cm-tel svg{fill:var(--gold-ink)}
+ .ai-btn.cm-open{box-shadow:0 0 0 3px rgba(143,188,255,.45),0 14px 34px -10px rgba(30,100,255,.6)}
+}
+/* komputer: poświata za kursorem (#fx-glow) gaśnie nad kafelkiem – kafelek ma własne światło wewnątrz (::after), więc nic nie przelewa się na sąsiadów */
+#fx-glow{transition:opacity .35s}
+body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hover,.bz-in-col:hover,.bz-out:hover) #fx-glow{opacity:0}
+.card:hover,.phone:hover{z-index:2}
+/* kroki współpracy: srebrna poświata po animacji była zewnętrznym cieniem (0 0 26px) i wchodziła na sąsiednie kafelki – teraz świeci do środka karty */
+@keyframes done{to{border-color:rgba(232,237,244,.45);box-shadow:inset 0 0 26px -6px rgba(232,237,244,.35)}}
+.steps li:hover,.bz-row:not([aria-pressed="true"]):hover,.faq details:hover,.bz-in-col:hover{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(62,139,255,.085),rgba(62,139,255,.03) 35%,transparent 65%)}
+/* 2026-12-19 (4): menu od 861 px zawsze widoczne, 5 pozycji, normalna czcionka 15 px.
+   Srebrna obwódka linku (::before) wystaje 8 px na boki, odstęp >= 2×8 + zapas, więc nigdy nie dotyka sąsiada. */
+@media (min-width:861px){
+ header .wrap nav a:not(.btn){font-size:15px}
+ header .wrap nav a:not(.btn)::before{inset:-6px -8px}
+ header .wrap nav{gap:30px;row-gap:16px}
+}
+@media (min-width:861px) and (max-width:1100px){header .wrap nav{gap:24px}}
+@media (min-width:861px) and (max-width:1000px){
+ header .wrap nav a:not(.btn){display:inline-block}
+ header nav.tabs,header.menu-open nav.tabs{display:none!important}
+ header .wrap nav{flex-wrap:wrap;justify-content:flex-end}
+}
+@media (max-width:860px){header nav.tabs#menu-mob a:last-child:nth-child(odd){grid-column:1/-1}}
+/* napis JDSTUDIO / WEB & AI DESIGNER obok logo widoczny na każdej szerokości od 861 px (wcześniej ukryty 861–1360 px) */
+@media (min-width:861px){header .logo .lt{display:flex}}
+@media (min-width:861px) and (max-width:1279px){header .logo{gap:10px}header .logo .mark{width:60px;height:60px}header .logo .nm{font-size:14px}header .logo small{font-size:9px}}
+@media (min-width:861px) and (max-width:1000px){header .wrap{padding-left:20px;padding-right:20px}header .logo .mark{width:52px;height:52px}header .wrap nav{gap:20px}}
+/* hero bez plakietki: H1 od razu pod zdjęciem (telefon) / u góry kolumny (komputer); kadr zdjęcia na telefonie z miejscem nad głową */
+@media (min-width:861px){.herobg .hero h1{margin-top:18px}}
+@media (max-width:860px){.herobg .hero h1{margin-top:20px}.herobg .bgimg{object-position:50% 8%}}
+/* O mnie: jeden krótki akapit – większy tekst; na komputerze wyśrodkowany w pionie obok zdjęcia (bez pustej kolumny) */
+#o-mnie .about p{font-size:19px;line-height:1.65}
+@media (min-width:861px){#o-mnie .about{align-items:center}#o-mnie .about p{font-size:clamp(20px,1.7vw,24px);margin:0}}
+/* 2026-12-19: komputer/tablet – nagłówek zawsze pełny (logo się nie zmniejsza); mniej pustego tła nad tytułami sekcji; przy skoku z menu tytuł ok. 28 px pod nagłówkiem,
+   a górna linia sekcji chowa się pod linią nagłówka (bez podwójnej linii) */
+@media (min-width:861px){
+ section{padding:56px 0 72px;scroll-margin-top:calc(var(--hc,76px) - 29px)}
+ section h2.fx-h{transform:none}
+ #ai .demo{align-items:start}
+ .bz-calc{scroll-margin-top:calc(var(--hc,76px) + 24px)}
+}
+/* bez poziomych linii między sekcjami i nad stopką – oddziela je sam odstęp (linia pod nagłówkiem zostaje) */
+section,footer{border-top:0!important}
+/* kafelki: większe odstępy, żeby poświata/obwódka/pochylenie karty pod kursorem nigdy nie sięgały sąsiada */
+.grid,.works,.prices,.bz-calc{gap:32px}
+.bz-rows{gap:20px}
+.steps{gap:36px}
+.faq{gap:14px}
+@keyframes cmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cmenu a,.cmenu button{animation:none}}
+</style>
 <script>
 (function(){
 var mm=function(q){return window.matchMedia&&matchMedia(q).matches};
@@ -678,9 +809,6 @@ function init(){try{
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>/* podstrona Leszno */.crumbs{font-size:14px;color:var(--muted);margin:0;padding-top:14px;padding-bottom:14px}.crumbs a{color:var(--muted)}.crumbs a:hover{color:var(--gold-hi)}.lz-area{max-width:46em;color:var(--muted);margin:30px 0 0}.lz-area strong{color:var(--ink)}.lz-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}.lz-contact .person{margin-top:24px}@media (max-width:640px){.lz-cta .btn{width:100%;text-align:center}}</style>
 <!-- faq-schema:start -->
 <script type="application/ld+json">
@@ -762,15 +890,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <body>
 <header><div class="wrap">
   <a class="logo" href="/" aria-label="JDStudio.pl, web and AI designer"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="Logo JDStudio.pl"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Pierścień wokół logo JD"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Designer</small></div></a>
-  <nav><a href="/#branze">Twoja branża</a><a href="/#kalkulator">Kalkulator</a><a href="/#oferta">Oferta</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#ai">Asystent AI</a><a href="/#wspolpraca">Współpraca</a><a href="/#o-mnie">O mnie</a><a class="btn sm" href="#kontakt">Umów rozmowę</a></nav>
-  <div class="lang" aria-label="Język"><a href="/strony-internetowe-leszno" lang="pl" aria-current="page">PL</a><a href="/en/" lang="en">EN</a><a href="/es/" lang="es">ES</a></div>
+  <nav><a href="/#branze">Twoja branża</a><a href="/#oferta">Oferta</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#o-mnie">O mnie</a><a href="/#faq">FAQ</a><a class="btn sm" href="/#kontakt">Umów rozmowę</a></nav>
+  <div class="lang" aria-label="Język"><a href="/strony-internetowe-leszno" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
-<nav class="tabs" aria-label="Menu"><a href="/#branze">Twoja branża</a><a href="/#kalkulator">Kalkulator</a><a href="/#oferta">Oferta</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#ai">Asystent AI</a><a href="/#wspolpraca">Współpraca</a><a href="/#o-mnie">O mnie</a></nav></header>
+<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="/#branze">Twoja branża</a><a href="/#oferta">Oferta</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#o-mnie">O mnie</a><a href="/#faq">FAQ</a></nav></header>
 
 <main id="top">
 <p class="wrap crumbs"><a href="/">JDStudio.pl</a> › <span aria-current="page">Strony internetowe Leszno</span></p>
 <div class="herobg">
-  <img class="bgimg" alt="Jakub Danek przy laptopie" src="/img/jakub-hero.44d6814d.webp" width="1100" height="825" fetchpriority="high">
+  <img class="bgimg" alt="Jakub Danek przy laptopie" src="/img/jakub-hero.db289347.webp" width="1100" height="825" fetchpriority="high">
   <div class="hero">
     <span class="pill">Leszno i okolice · spotkanie na miejscu</span>
     <h1>Strony internetowe i <span class="blue">automatyzacje AI</span> <span class="l2"><span class="gold">w Lesznie.</span></span></h1>
@@ -871,6 +1000,62 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </main>
 
 <div class="fab" aria-label="Szybki kontakt"><a class="fab-wa" href="https://wa.me/48669947339" target="_blank" rel="noopener" aria-label="Napisz na WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path class="ph" transform="translate(6.2 6.2) scale(.5)" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg></a><a class="fab-tel" href="tel:+48669947339" aria-label="Zadzwoń"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg></a></div>
+<button class="ai-btn" id="aiBtn" aria-label="Masz pytanie? Otwórz szybkie pytania" aria-controls="aiPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg><span>Masz pytanie?</span><i class="dot" aria-hidden="true"></i></button>
+<div class="ai-panel" id="aiPanel" role="dialog" aria-label="Szybkie pytania JDStudio">
+  <div class="ai-head"><div class="ai-av"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg></div><div><b>Szybkie pytania</b><small>Najczęstsze odpowiedzi od ręki</small></div><button class="ai-x" id="aiX" aria-label="Zamknij czat">×</button></div>
+  <div class="ai-log" id="aiLog" aria-live="polite"></div>
+  <div class="ai-quick" id="aiQuick"><button>Ile kosztuje strona?</button><button>Jak wygląda współpraca?</button><button>Co potrafi asystent AI?</button></div>
+  <form class="ai-form" id="aiForm"><input id="aiIn" maxlength="600" placeholder="Napisz pytanie…" autocomplete="off" aria-label="Twoja wiadomość"><button id="aiSend" type="submit" aria-label="Wyślij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  <div class="ai-note">Szybkie odpowiedzi na najczęstsze pytania. Nie podawaj danych wrażliwych. <a href="/polityka-prywatnosci">Prywatność</a></div>
+</div>
+<script>
+(function(){
+  /* Asystent odpowiada z gotowych odpowiedzi poniżej (w przeglądarce, bez serwera). */
+
+  var btn=document.getElementById('aiBtn'),panel=document.getElementById('aiPanel'),log=document.getElementById('aiLog'),
+      form=document.getElementById('aiForm'),inp=document.getElementById('aiIn'),send=document.getElementById('aiSend'),quick=document.getElementById('aiQuick');
+  var hist=[],busy=false,started=false;
+  var CONTACT='Najprościej: zadzwoń lub napisz na WhatsAppie (+48 669 947 339), wyślij e-mail na kontakt@jdstudio.pl albo użyj formularza na dole strony. Pierwsza rozmowa jest bezpłatna.';
+  var TIME='Wizytówkę robię do 7 dni, a stronę firmową do 14 dni (podstawowy zakres, liczone od otrzymania tekstów i zdjęć). Bezpłatną próbkę strony przygotowuję zwykle szybko, po krótkiej rozmowie.';
+  var FAQ=[
+    [/ile\s+(to\s+)?(trwa|potrwa|zajmie|zajmuje|czasu|dni|tygodni)|jak\s+d[lł]ugo|w\s+jakim\s+czasie|jak\s+szybko/i,TIME],
+    [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Cennik (ceny końcowe): wizytówka (jedna strona) od 1 490 zł, realizacja do 7 dni; strona firmowa (do 5 podstron) od 2 990 zł, do 14 dni; asystent AI na stronie od 990 zł + 79 zł/mies.; opieka nad stroną 49 zł/mies. Pierwszym 6 klientom daję −20%. Szczegóły są w sekcji „Cennik”, a dokładna wycena po rozmowie jest bezpłatna. '+CONTACT],
+    [/wsp[oó]łprac|jak to wygl|etap|krok|proces|jak zacz/i,'Wygląda to tak: 1) bezpłatna rozmowa o Twojej firmie, 2) bezpłatna próbka strony, 3) uruchomienie, czyli domena, hosting i formularz, 4) zapytania od klientów trafiają prosto na Twój e-mail i telefon.'],
+    [/asystent|czat|chat|ai|sztuczn|bot/i,'Asystent AI odpowiada Twoim klientom na stronie o każdej porze: zna cennik, godziny i dojazd, zbiera dane kontaktowe i pomaga umówić wizytę. Chętnie pokażę, jak to działa, na bezpłatnej rozmowie.'],
+    [/automaty|agent|e-?mail|przypomn/i,'Agenci AI i automatyzacje przejmują powtarzalne zadania: odpowiadają na wiadomości, wysyłają przypomnienia o wizytach i porządkują zapytania. Opowiedz mi o swojej firmie, a podpowiem, co da się zautomatyzować.'],
+    [/czas|termin|kiedy|szybko/i,TIME],
+    [/przyk[lł]ad|portfolio|wzor|realizac/i,'Moje realizacje zobaczysz na tej stronie w sekcji „Realizacje”. Pierwszym 6 klientom daję −20% w zamian za opinię i zgodę na pokazanie strony. Mogę też przygotować bezpłatną próbkę Twojej strony.'],
+    [/domen|hosting|serwer/i,'Domenę i hosting załatwiam za Ciebie, nie musisz się tym zajmować.'],
+    [/zdj|tekst|tre[sś]/i,'Pomagam z tekstami i zdjęciami, więc nie musisz mieć wszystkiego gotowe na start.'],
+    [/warszt|salon|fryzj|kosmet|gabinet|restaur|kawiar|budowl|sklep|firm/i,'Tak! Robię strony i asystentów AI właśnie dla lokalnych firm: salonów, gabinetów, warsztatów, firm budowlanych, restauracji i kawiarni. Strona może mieć cennik, zdjęcia, mapę dojazdu, przycisk „Zadzwoń” i formularz. Chętnie przygotuję bezpłatną próbkę dla Twojej firmy. '+CONTACT],
+    [/kontakt|telefon|numer|zadzwo|whats|mail|rozmow|spotk/i,CONTACT],
+    [/^(cześć|czesc|hej|dzień dobry|dzien dobry|witam|siema|hello|hi)\b/i,'Cześć! W czym mogę pomóc? Mogę opowiedzieć o stronach, asystencie AI albo o tym, jak wygląda współpraca.']
+  ];
+  function local(q){for(var i=0;i<FAQ.length;i++)if(FAQ[i][0].test(q))return FAQ[i][1];
+    return 'Dobre pytanie! Na to najlepiej odpowie Jakub osobiście. '+CONTACT;}
+  function esc(t){return t.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function linkify(t){return esc(t).replace(/(\+48 ?669 ?947 ?339)/g,'<a href="tel:+48669947339">$1</a>').replace(/(kontakt@jdstudio\.pl)/g,'<a href="mailto:$1">$1</a>')}
+  function add(role,text){var d=document.createElement('div');d.className='ai-m '+(role==='user'?'me':'bot');
+    if(role==='user')d.textContent=text;else d.innerHTML=linkify(text);log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+  function open(){panel.classList.add('open');btn.style.display='none';btn.setAttribute('aria-expanded','true');
+    if(!started){started=true;add('assistant','Cześć! Tu znajdziesz gotowe odpowiedzi na najczęstsze pytania: o ceny, czas realizacji i współpracę. Wybierz pytanie poniżej albo wpisz własne. Na nietypowe pytania odpowiem osobiście (Jakub).');}
+    setTimeout(function(){inp.focus()},50);}
+  function close(){panel.classList.remove('open');btn.style.display='';btn.setAttribute('aria-expanded','false');btn.focus();}
+  btn.addEventListener('click',open);
+  document.getElementById('aiX').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))close();});
+  quick.addEventListener('click',function(e){if(e.target.tagName==='BUTTON')ask(e.target.textContent);});
+  form.addEventListener('submit',function(e){e.preventDefault();ask(inp.value);});
+  function ask(q){
+    q=(q||'').trim();if(!q||busy)return;
+    quick.style.display='none';inp.value='';add('user',q);hist.push({role:'user',content:q});
+    busy=true;send.disabled=true;
+    var t=document.createElement('div');t.className='ai-m bot';t.innerHTML='<span class="ai-typing"><i></i><i></i><i></i></span>';log.appendChild(t);log.scrollTop=log.scrollHeight;
+    var done=function(ans){t.remove();add('assistant',ans);hist.push({role:'assistant',content:ans});busy=false;send.disabled=false;inp.focus();};
+    setTimeout(function(){done(local(q))},600);
+  }
+})();
+</script>
 
 <footer><div class="wrap">© 2026 JDStudio.pl. Strony internetowe i automatyzacje AI dla firm. · <a href="/">Strona główna</a> · <a href="/polityka-prywatnosci">Polityka prywatności</a></div></footer>
 
@@ -884,6 +1069,103 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     el.style.transitionDelay=(el.classList.contains('msg')?sib*0.7:Math.min(sib,4)*0.09)+'s';
     el.classList.add('rv');io.observe(el);
   });
+})();
+</script>
+<script>
+(function(){var h=document.querySelector('header');if(!h)return;var mq=window.matchMedia('(max-width:860px)'),de=document.documentElement;
+ /* telefon: zapamiętaj wysokość PEŁNEGO nagłówka (odstęp nad treścią), żeby stan kompaktowy niczego nie przesuwał */
+ function hc(){if(mq.matches||h.classList.contains('menu-open'))return;de.style.setProperty('--hc',h.offsetHeight+'px')}
+ function hh(){hc();if(!mq.matches||h.classList.contains('menu-open'))return;var s=h.classList.contains('scrolled');if(s)h.classList.remove('scrolled');de.style.setProperty('--hh',h.offsetHeight+'px');if(s)h.classList.add('scrolled')}
+ /* iOS: przy "gumowym" przewijaniu scrollY bywa ujemne lub ułamkowe – na samej górze (<=10 px) zawsze pełny nagłówek */
+ function f(){var y=Math.max(0,window.scrollY||0);h.classList.remove('scrolled')}
+ function g(){f();setTimeout(f,150);setTimeout(f,500)}
+ window.addEventListener('scroll',f,{passive:true});window.addEventListener('scrollend',f,{passive:true});window.addEventListener('touchend',g,{passive:true});
+ window.addEventListener('resize',function(){hh();f()});window.addEventListener('orientationchange',function(){setTimeout(function(){hh();f()},300)});window.addEventListener('pageshow',function(){hh();f()});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hh);window.addEventListener('load',hh);hh();f()})();
+(function(){
+  /* Współpraca: treść kroków jest zawsze widoczna; animacja to tylko podświetlenie ramek i paska postępu */
+  var st=document.querySelector('.steps');if(!st)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting)st.classList.add('go');else st.classList.remove('go');
+  })},{threshold:.35}).observe(st);
+})();
+(function(){var f=document.querySelector('.fab');if(!f)return;function s(){f.classList.toggle('show',window.scrollY>320)}window.addEventListener('scroll',s,{passive:true});s()})();
+</script>
+<script>
+/* 2026-12-19: menu ☰ na telefonie + czat/szybki kontakt widoczne dopiero po przewinięciu hero */
+(function(){
+ var h=document.querySelector('header'),b=h&&h.querySelector('.menu-btn'),m=document.getElementById('menu-mob');
+ if(b&&m){
+  var mq=window.matchMedia?matchMedia('(max-width:860px)'):null;
+  var set=function(o,focus){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false');if(o&&focus){var a=m.querySelector('a');if(a)a.focus()}};
+  b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';set(o,o)});
+  m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('menu-open')){set(false);b.focus()}});
+  document.addEventListener('click',function(e){if(h.classList.contains('menu-open')&&!h.contains(e.target))set(false)});
+  if(mq){var c=function(){if(!mq.matches)set(false)};if(mq.addEventListener)mq.addEventListener('change',c);else if(mq.addListener)mq.addListener(c)}
+ }
+ var hb=document.querySelector('.herobg');if(!hb)return;var t=0;
+ function s(){t=0;document.body.classList.toggle('past-hero',hb.getBoundingClientRect().bottom<innerHeight-230)}
+ addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(s)}},{passive:true});addEventListener('resize',s);s();
+})();
+</script>
+<script>
+/* 2026-12-19 (2): telefon – przycisk czatu otwiera małe menu kontaktu (Czat, WhatsApp, Zadzwoń) */
+(function(){
+ var btn=document.getElementById('aiBtn'),fab=document.querySelector('.fab'),panel=document.getElementById('aiPanel');if(!btn||!fab||!panel)return;
+ var mq=window.matchMedia('(max-width:860px)'),lang=(document.documentElement.lang||'pl').slice(0,2),
+  T={pl:['Czat','WhatsApp','Zadzwoń','Kontakt: czat, WhatsApp lub telefon'],en:['Chat','WhatsApp','Call','Contact: chat, WhatsApp or phone'],es:['Chat','WhatsApp','Llamar','Contacto: chat, WhatsApp o teléfono']}[lang]||null;
+ if(!T)T=['Czat','WhatsApp','Zadzwoń','Kontakt'];
+ var wa=fab.querySelector('.fab-wa'),tel=fab.querySelector('.fab-tel'),chatSvg=btn.querySelector('svg');
+ var m=document.createElement('div');m.className='cmenu';m.id='cMenu';m.setAttribute('role','menu');m.setAttribute('aria-label',T[3]);m.hidden=true;
+ function item(tag,cls,label,svg){var e=document.createElement(tag);e.className=cls;e.setAttribute('role','menuitem');var i=document.createElement('i');i.setAttribute('aria-hidden','true');if(svg)i.appendChild(svg.cloneNode(true));e.appendChild(i);e.appendChild(document.createTextNode(label));m.appendChild(e);return e}
+ var bTel=item('a','cm-tel',T[2],tel&&tel.querySelector('svg'));bTel.href=tel?tel.href:'tel:+48669947339';
+ var bWa=item('a','cm-wa',T[1],wa&&wa.querySelector('svg'));bWa.href=wa?wa.href:'https://wa.me/48669947339';bWa.target='_blank';bWa.rel='noopener';
+ var bChat=item('button','cm-chat',T[0],chatSvg);bChat.type='button';
+ btn.parentNode.insertBefore(m,btn.nextSibling);
+ var origLabel=btn.getAttribute('aria-label'),pass=false;
+ function aria(){if(mq.matches){btn.setAttribute('aria-label',T[3]);btn.setAttribute('aria-haspopup','menu');btn.setAttribute('aria-controls','cMenu')}else{btn.setAttribute('aria-label',origLabel);btn.removeAttribute('aria-haspopup');btn.setAttribute('aria-controls','aiPanel');set(false)}}
+ function set(o,focus){m.hidden=!o;btn.classList.toggle('cm-open',o);if(!panel.classList.contains('open'))btn.setAttribute('aria-expanded',o?'true':'false');if(o&&focus)bTel.focus()}
+ document.addEventListener('click',function(e){
+  if(pass)return;
+  if(mq.matches&&btn.contains(e.target)&&!panel.classList.contains('open')){e.preventDefault();e.stopPropagation();set(m.hidden,true);return}
+  if(!m.hidden&&!m.contains(e.target))set(false);
+ },true);
+ bChat.addEventListener('click',function(){set(false);pass=true;btn.click();pass=false});
+ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+ document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='Escape'){set(false);btn.focus();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){var it=[].slice.call(m.children),k=it.indexOf(document.activeElement);k=(k+(e.key==='ArrowDown'?1:it.length-1))%it.length;it[k].focus();e.preventDefault()}});
+ /* menu znika, gdy przycisk się chowa (powrót do hero) */
+ new MutationObserver(function(){if(!document.body.classList.contains('past-hero')&&!m.hidden)set(false)}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ (mq.addEventListener?mq.addEventListener('change',aria):mq.addListener(aria));aria();
+})();
+</script>
+<script>
+/* komputer: światło za kursorem rysowane wewnątrz kafelka (kroki, branże, FAQ, kalkulator) zamiast nad sąsiadami */
+(function(){if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.steps li,.bz-row,.faq details,.bz-in-col');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
+</script>
+<script>
+/* 2026-12-19: odświeżenie strony zawsze od góry (bez przywracania przewinięcia i bez #kotwicy); linki z menu nie zostawiają #kotwicy w adresie */
+(function(){
+ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+ var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},reload=nav.type==='reload'||nav.type==='back_forward';
+ function clean(){if(location.hash)try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
+ function top(){var de=document.documentElement,b=de.style.scrollBehavior;de.style.scrollBehavior='auto';window.scrollTo(0,0);de.style.scrollBehavior=b;
+  var h=document.querySelector('header');if(h)h.classList.remove('scrolled')}
+ function toTop(){clean();top();requestAnimationFrame(top)}
+ if(reload){toTop();document.addEventListener('DOMContentLoaded',toTop);window.addEventListener('load',function(){toTop();setTimeout(top,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(toTop)}
+ window.addEventListener('pageshow',function(e){if(e.persisted)toTop()});
+ document.addEventListener('click',function(e){
+  /* logo i linki do początku strony (#, #top, ta sama ścieżka) – płynnie dokładnie na scrollY 0, bez hasha */
+  var t=e.target.closest&&e.target.closest('a[href]');
+  if(t&&!e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!t.target){var hr=t.getAttribute('href'),u;try{u=new URL(t.href,location.href)}catch(x){}
+   if(hr==='#'||hr==='#top'||(u&&u.origin===location.origin&&u.pathname===location.pathname&&!u.hash&&!u.search)){e.preventDefault();clean();
+    var hd=document.querySelector('header');if(hd)hd.classList.remove('menu-open');
+    window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}}
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented&&!a.getAttribute('href'))return;
+  setTimeout(clean,0)});
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c12a588a7f134dc4b12cdb49f3f5ce11"}'></script><!-- End Cloudflare Web Analytics -->
