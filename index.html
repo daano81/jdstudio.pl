@@ -794,6 +794,32 @@ header nav a.btn.sm{padding:9px 21px;font-size:14px}
  #branze .bz-pills{padding-right:60px}
 }
 </style>
+<style>
+/* 2026-12-19 (2): telefon – kompaktowy nagłówek ma tę samą wysokość co pełny (brak pasa tła i podwójnej linii),
+   mniejsze odstępy sekcji, jeden pływający przycisk kontaktu z menu: Czat / WhatsApp / Zadzwoń */
+@media (max-width:860px){
+ header.scrolled .wrap{min-height:calc(var(--hh,85px) - 1px)}
+ section{padding:40px 0;scroll-margin-top:calc(var(--hh,85px) - 1px)}
+ .fab{display:none!important}
+ #branze .bz-pills{padding-right:0}
+ .cmenu{position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:0;padding:0;list-style:none}
+ .cmenu[hidden]{display:none}
+ .cmenu a,.cmenu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid #2f2f33;background:var(--surface);color:var(--ink);font:700 15px Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,.8);animation:cmIn .18s ease-out}
+ .cmenu i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+ .cmenu svg{width:19px;height:19px}
+ .cmenu .cm-chat i{background:linear-gradient(180deg,#4f97ff,#2a6fe0)}.cmenu .cm-chat svg{stroke:#fff}
+ .cmenu .cm-wa i{background:#25D366}.cmenu .cm-wa svg{stroke:#fff;fill:none;stroke-width:1.8}.cmenu .cm-wa svg .ph{fill:#fff;stroke:none}
+ .cmenu .cm-tel i{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo))}.cmenu .cm-tel svg{fill:var(--gold-ink)}
+ .ai-btn.cm-open{box-shadow:0 0 0 3px rgba(143,188,255,.45),0 14px 34px -10px rgba(30,100,255,.6)}
+}
+/* komputer: poświata za kursorem (#fx-glow) gaśnie nad kafelkiem – kafelek ma własne światło wewnątrz (::after), więc nic nie przelewa się na sąsiadów */
+#fx-glow{transition:opacity .35s}
+body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hover,.bz-in-col:hover,.bz-out:hover) #fx-glow{opacity:0}
+.card:hover,.phone:hover{z-index:2}
+.steps li:hover,.bz-row:not([aria-pressed="true"]):hover,.faq details:hover,.bz-in-col:hover{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(62,139,255,.085),rgba(62,139,255,.03) 35%,transparent 65%)}
+@keyframes cmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cmenu a,.cmenu button{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -1541,5 +1567,41 @@ document.getElementById('f').addEventListener('submit',function(ev){
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c12a588a7f134dc4b12cdb49f3f5ce11"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* 2026-12-19 (2): telefon – przycisk czatu otwiera małe menu kontaktu (Czat, WhatsApp, Zadzwoń) */
+(function(){
+ var btn=document.getElementById('aiBtn'),fab=document.querySelector('.fab'),panel=document.getElementById('aiPanel');if(!btn||!fab||!panel)return;
+ var mq=window.matchMedia('(max-width:860px)'),lang=(document.documentElement.lang||'pl').slice(0,2),
+  T={pl:['Czat','WhatsApp','Zadzwoń','Kontakt: czat, WhatsApp lub telefon'],en:['Chat','WhatsApp','Call','Contact: chat, WhatsApp or phone'],es:['Chat','WhatsApp','Llamar','Contacto: chat, WhatsApp o teléfono']}[lang]||null;
+ if(!T)T=['Czat','WhatsApp','Zadzwoń','Kontakt'];
+ var wa=fab.querySelector('.fab-wa'),tel=fab.querySelector('.fab-tel'),chatSvg=btn.querySelector('svg');
+ var m=document.createElement('div');m.className='cmenu';m.id='cMenu';m.setAttribute('role','menu');m.setAttribute('aria-label',T[3]);m.hidden=true;
+ function item(tag,cls,label,svg){var e=document.createElement(tag);e.className=cls;e.setAttribute('role','menuitem');var i=document.createElement('i');i.setAttribute('aria-hidden','true');if(svg)i.appendChild(svg.cloneNode(true));e.appendChild(i);e.appendChild(document.createTextNode(label));m.appendChild(e);return e}
+ var bTel=item('a','cm-tel',T[2],tel&&tel.querySelector('svg'));bTel.href=tel?tel.href:'tel:+48669947339';
+ var bWa=item('a','cm-wa',T[1],wa&&wa.querySelector('svg'));bWa.href=wa?wa.href:'https://wa.me/48669947339';bWa.target='_blank';bWa.rel='noopener';
+ var bChat=item('button','cm-chat',T[0],chatSvg);bChat.type='button';
+ btn.parentNode.insertBefore(m,btn.nextSibling);
+ var origLabel=btn.getAttribute('aria-label'),pass=false;
+ function aria(){if(mq.matches){btn.setAttribute('aria-label',T[3]);btn.setAttribute('aria-haspopup','menu');btn.setAttribute('aria-controls','cMenu')}else{btn.setAttribute('aria-label',origLabel);btn.removeAttribute('aria-haspopup');btn.setAttribute('aria-controls','aiPanel');set(false)}}
+ function set(o,focus){m.hidden=!o;btn.classList.toggle('cm-open',o);if(!panel.classList.contains('open'))btn.setAttribute('aria-expanded',o?'true':'false');if(o&&focus)bTel.focus()}
+ document.addEventListener('click',function(e){
+  if(pass)return;
+  if(mq.matches&&btn.contains(e.target)&&!panel.classList.contains('open')){e.preventDefault();e.stopPropagation();set(m.hidden,true);return}
+  if(!m.hidden&&!m.contains(e.target))set(false);
+ },true);
+ bChat.addEventListener('click',function(){set(false);pass=true;btn.click();pass=false});
+ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+ document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='Escape'){set(false);btn.focus();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){var it=[].slice.call(m.children),k=it.indexOf(document.activeElement);k=(k+(e.key==='ArrowDown'?1:it.length-1))%it.length;it[k].focus();e.preventDefault()}});
+ /* menu znika, gdy przycisk się chowa (powrót do hero) */
+ new MutationObserver(function(){if(!document.body.classList.contains('past-hero')&&!m.hidden)set(false)}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ (mq.addEventListener?mq.addEventListener('change',aria):mq.addListener(aria));aria();
+})();
+</script>
+<script>
+/* komputer: światło za kursorem rysowane wewnątrz kafelka (kroki, branże, FAQ, kalkulator) zamiast nad sąsiadami */
+(function(){if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.steps li,.bz-row,.faq details,.bz-in-col');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
+</script>
 </body>
 </html>
