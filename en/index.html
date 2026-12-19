@@ -821,27 +821,23 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
 /* kroki współpracy: srebrna poświata po animacji była zewnętrznym cieniem (0 0 26px) i wchodziła na sąsiednie kafelki – teraz świeci do środka karty */
 @keyframes done{to{border-color:rgba(232,237,244,.45);box-shadow:inset 0 0 26px -6px rgba(232,237,244,.35)}}
 .steps li:hover,.bz-row:not([aria-pressed="true"]):hover,.faq details:hover,.bz-in-col:hover{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(62,139,255,.085),rgba(62,139,255,.03) 35%,transparent 65%)}
-/* 2026-12-19 (3): tablet/komputer – srebrne obwódki linków menu nie wchodzą na sąsiednie pozycje; poniżej 1280 px menu ☰ */
-@media (min-width:1280px){
- header .wrap nav{gap:22px}
+/* 2026-12-19 (4): menu od 861 px zawsze widoczne, 5 pozycji, normalna czcionka 15 px.
+   Srebrna obwódka linku (::before) wystaje 8 px na boki, odstęp >= 2×8 + zapas, więc nigdy nie dotyka sąsiada. */
+@media (min-width:861px){
+ header .wrap nav a:not(.btn){font-size:15px}
  header .wrap nav a:not(.btn)::before{inset:-6px -8px}
+ header .wrap nav{gap:30px;row-gap:16px}
 }
-@media (min-width:861px) and (max-width:1279px){
- header .wrap nav a:not(.btn){display:none}
- header nav.tabs{display:none}
- header .wrap nav{gap:0}
- .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none;width:42px;height:42px;margin-left:12px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
- .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
- .menu-btn[aria-expanded="true"]{border-color:var(--gold-lo)}
- .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
- .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
- .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
- header.menu-open nav.tabs#menu-mob{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:1100px;margin:0 auto;padding:4px 24px 18px}
- header nav.tabs#menu-mob a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;text-decoration:none}
- /* plakietka w hero: krótka wersja, odstęp od nagłówka */
- .pill .pl-l{display:none}.pill .pl-s{display:inline}
+@media (min-width:861px) and (max-width:1100px){header .wrap nav{gap:24px}}
+@media (min-width:861px) and (max-width:1000px){
+ header .wrap nav a:not(.btn){display:inline-block}
+ header nav.tabs,header.menu-open nav.tabs{display:none!important}
+ header .wrap nav{flex-wrap:wrap;justify-content:flex-end}
 }
-@media (min-width:861px){.herobg .hero .pill{margin-top:18px}}
+@media (max-width:860px){header nav.tabs#menu-mob a:last-child:nth-child(odd){grid-column:1/-1}}
+/* hero bez plakietki: H1 od razu pod zdjęciem (telefon) / u góry kolumny (komputer); kadr zdjęcia na telefonie z miejscem nad głową */
+@media (min-width:861px){.herobg .hero h1{margin-top:18px}}
+@media (max-width:860px){.herobg .hero h1{margin-top:20px}.herobg .bgimg{object-position:50% 8%}}
 @keyframes cmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cmenu a,.cmenu button{animation:none}}
 </style>
@@ -849,11 +845,11 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="JDStudio.pl, web and AI designer"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="JDStudio.pl logo"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Ring around the JD logo"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Designer</small></div></a>
-  <nav><a href="#branze">Your industry</a><a href="#kalkulator">Calculator</a><a href="#oferta">Services</a><a href="#realizacje">Work</a><a href="#cennik">Pricing</a><a href="#ai">AI assistant</a><a href="#wspolpraca">How we work</a><a href="#o-mnie">About me</a><a class="btn sm" href="#kontakt">Book a call</a></nav>
+  <nav><a href="#branze">Your industry</a><a href="#oferta">Services</a><a href="#realizacje">Work</a><a href="#cennik">Pricing</a><a href="#o-mnie">About me</a><a class="btn sm" href="#kontakt">Book a call</a></nav>
   <div class="lang" aria-label="Language"><a href="/" hreflang="pl" lang="pl">PL</a><a href="/en/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
-<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="#branze">Your industry</a><a href="#kalkulator">Calculator</a><a href="#oferta">Services</a><a href="#realizacje">Work</a><a href="#cennik">Pricing</a><a href="#ai">AI assistant</a><a href="#wspolpraca">How we work</a><a href="#o-mnie">About me</a></nav></header>
+<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="#branze">Your industry</a><a href="#oferta">Services</a><a href="#realizacje">Work</a><a href="#cennik">Pricing</a><a href="#o-mnie">About me</a></nav></header>
 
 <main id="top">
 <div class="herobg">
@@ -865,7 +861,6 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
   <img class="bgimg" alt="Jakub Danek at his laptop" src="/img/jakub-hero.007bd554.webp" width="1100" height="825" fetchpriority="high">
   <canvas id="codefx" aria-hidden="true"></canvas>
   <div class="hero">
-    <span class="pill"><span class="pl-l">Working remotely: Poland, Spain and English-speaking countries · reply within&nbsp;24&nbsp;h</span><span class="pl-s">Remote · PL / EN / ES · reply within&nbsp;24&nbsp;h</span></span>
     <h1>Websites and <span class="blue">AI automation</span> <span class="l2"><span class="gold">for your business.</span></span></h1>
     <p class="lead">A modern website for your business, plus AI that takes over repetitive tasks: it answers customers, collects enquiries and sends appointment reminders. You get a free website sample first and only decide after that.</p>
     <div class="cta"><a class="btn" href="#kontakt">I want a free call</a><a class="btn line" href="#oferta">See services</a></div>
