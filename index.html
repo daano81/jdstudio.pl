@@ -835,6 +835,10 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
  header .wrap nav{flex-wrap:wrap;justify-content:flex-end}
 }
 @media (max-width:860px){header nav.tabs#menu-mob a:last-child:nth-child(odd){grid-column:1/-1}}
+/* napis JDSTUDIO / WEB & AI DESIGNER obok logo widoczny na każdej szerokości od 861 px (wcześniej ukryty 861–1360 px) */
+@media (min-width:861px){header .logo .lt{display:flex}}
+@media (min-width:861px) and (max-width:1279px){header .logo{gap:10px}header .logo .mark{width:60px;height:60px}header .logo .nm{font-size:14px}header .logo small{font-size:9px}}
+@media (min-width:861px) and (max-width:1000px){header .wrap{padding-left:20px;padding-right:20px}header .logo .mark{width:52px;height:52px}header .wrap nav{gap:20px}}
 /* hero bez plakietki: H1 od razu pod zdjęciem (telefon) / u góry kolumny (komputer); kadr zdjęcia na telefonie z miejscem nad głową */
 @media (min-width:861px){.herobg .hero h1{margin-top:18px}}
 @media (max-width:860px){.herobg .hero h1{margin-top:20px}.herobg .bgimg{object-position:50% 8%}}
@@ -858,7 +862,7 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
     <path d="M330 0 C250 150 400 260 310 400 S210 620 250 700 L600 700 L600 0 Z" fill="url(#g)" opacity=".16"/>
     <path d="M365 0 C285 150 435 260 345 400 S245 620 285 700" fill="none" stroke="#E8EDF4" stroke-opacity=".18" stroke-width="3"/>
   </svg>
-  <img class="bgimg" alt="Jakub Danek przy laptopie" src="/img/jakub-hero.007bd554.webp" width="1100" height="825" fetchpriority="high">
+  <img class="bgimg" alt="Jakub Danek przy laptopie" src="/img/jakub-hero.44d6814d.webp" width="1100" height="825" fetchpriority="high">
   <canvas id="codefx" aria-hidden="true"></canvas>
   <div class="hero">
     <h1>Strony internetowe i <span class="blue">automatyzacje AI</span> <span class="l2"><span class="gold">dla Twojej firmy.</span></span></h1>
@@ -1622,6 +1626,20 @@ document.getElementById('f').addEventListener('submit',function(ev){
 /* komputer: światło za kursorem rysowane wewnątrz kafelka (kroki, branże, FAQ, kalkulator) zamiast nad sąsiadami */
 (function(){if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
  document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.steps li,.bz-row,.faq details,.bz-in-col');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
+</script>
+<script>
+/* 2026-12-19: odświeżenie strony zawsze od góry (bez przywracania przewinięcia i bez #kotwicy); linki z menu nie zostawiają #kotwicy w adresie */
+(function(){
+ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+ var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},reload=nav.type==='reload'||nav.type==='back_forward';
+ function clean(){if(location.hash)try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
+ function top(){var de=document.documentElement,b=de.style.scrollBehavior;de.style.scrollBehavior='auto';window.scrollTo(0,0);de.style.scrollBehavior=b;
+  var h=document.querySelector('header');if(h)h.classList.remove('scrolled')}
+ function toTop(){clean();top();requestAnimationFrame(top)}
+ if(reload){toTop();document.addEventListener('DOMContentLoaded',toTop);window.addEventListener('load',function(){toTop();setTimeout(top,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(toTop)}
+ window.addEventListener('pageshow',function(e){if(e.persisted)toTop()});
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented&&!a.getAttribute('href'))return;setTimeout(clean,0)});
+})();
 </script>
 </body>
 </html>
