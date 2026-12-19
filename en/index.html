@@ -853,6 +853,8 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
  #ai .demo{align-items:start}
  .bz-calc{scroll-margin-top:calc(var(--hc,76px) + 24px)}
 }
+/* bez poziomych linii między sekcjami i nad stopką – oddziela je sam odstęp (linia pod nagłówkiem zostaje) */
+section,footer{border-top:0!important}
 @keyframes cmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cmenu a,.cmenu button{animation:none}}
 </style>
@@ -1647,7 +1649,14 @@ document.getElementById('f').addEventListener('submit',function(ev){
  function toTop(){clean();top();requestAnimationFrame(top)}
  if(reload){toTop();document.addEventListener('DOMContentLoaded',toTop);window.addEventListener('load',function(){toTop();setTimeout(top,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(toTop)}
  window.addEventListener('pageshow',function(e){if(e.persisted)toTop()});
- document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented&&!a.getAttribute('href'))return;
+ document.addEventListener('click',function(e){
+  /* logo i linki do początku strony (#, #top, ta sama ścieżka) – płynnie dokładnie na scrollY 0, bez hasha */
+  var t=e.target.closest&&e.target.closest('a[href]');
+  if(t&&!e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!t.target){var hr=t.getAttribute('href'),u;try{u=new URL(t.href,location.href)}catch(x){}
+   if(hr==='#'||hr==='#top'||(u&&u.origin===location.origin&&u.pathname===location.pathname&&!u.hash&&!u.search)){e.preventDefault();clean();
+    var hd=document.querySelector('header');if(hd)hd.classList.remove('menu-open');
+    window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}}
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented&&!a.getAttribute('href'))return;
   setTimeout(clean,0)});
 })();
 </script>
