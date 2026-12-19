@@ -799,7 +799,9 @@ header nav a.btn.sm{padding:9px 21px;font-size:14px}
    mniejsze odstępy sekcji, jeden pływający przycisk kontaktu z menu: Czat / WhatsApp / Zadzwoń */
 @media (max-width:860px){
  header.scrolled .wrap{min-height:calc(var(--hh,85px) - 1px)}
- section{padding:40px 0;scroll-margin-top:calc(var(--hh,85px) - 1px)}
+ section{padding:16px 0 40px;scroll-margin-top:calc(var(--hh,85px) - 1px)}
+ /* tytuł sekcji bez przesunięcia o 24 px przy pojawianiu się (było widać pustkę pod nagłówkiem) – zostaje samo rozjaśnienie */
+ section h2.fx-h{transform:none}
  .fab{display:none!important}
  #branze .bz-pills{padding-right:0}
  .cmenu{position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:0;padding:0;list-style:none}
