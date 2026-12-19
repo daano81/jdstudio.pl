@@ -842,6 +842,9 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
 /* hero bez plakietki: H1 od razu pod zdjęciem (telefon) / u góry kolumny (komputer); kadr zdjęcia na telefonie z miejscem nad głową */
 @media (min-width:861px){.herobg .hero h1{margin-top:18px}}
 @media (max-width:860px){.herobg .hero h1{margin-top:20px}.herobg .bgimg{object-position:50% 8%}}
+/* O mnie: jeden krótki akapit – większy tekst; na komputerze wyśrodkowany w pionie obok zdjęcia (bez pustej kolumny) */
+#o-mnie .about p{font-size:19px;line-height:1.65}
+@media (min-width:861px){#o-mnie .about{align-items:center}#o-mnie .about p{font-size:clamp(20px,1.7vw,24px);margin:0}}
 @keyframes cmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cmenu a,.cmenu button{animation:none}}
 </style>
@@ -1353,10 +1356,7 @@ es: {
 <section id="o-mnie"><div class="wrap about">
   <div class="aboutl"><h2>Cześć, jestem <span class="gold">Jakub</span></h2><img class="aboutimg" alt="Jakub Danek" src="/img/jakub-o-mnie.57f073ca.webp" width="1000" height="750" loading="lazy" decoding="async"></div>
   <div>
-    <p>Jestem Jakub, mieszkam w Lesznie i robię strony internetowe oraz automatyzacje AI dla małych firm – w Polsce, w Hiszpanii i w krajach anglojęzycznych. Pracujesz bezpośrednio ze mną – bez pośredników, od pierwszej rozmowy do uruchomienia strony. Wszystko załatwiamy zdalnie, po polsku, angielsku albo hiszpańsku.</p>
-    <p>Przez 11 lat mieszkałem w Hiszpanii, w Maladze, więc hiszpański i tamtejsze realia znam z codziennego życia, a nie z kursu. Stronę przygotuję w jednym albo w kilku językach – przydaje się, gdy Twoi klienci pochodzą z różnych krajów.</p>
-    <p>Moje pierwsze realizacje – dla studia treningowego ProSport w Lesznie i mobilnej pizzerii Lemon Pizza – właśnie startują. Już niedługo zobaczysz je na żywo w sekcji <a href="#realizacje">Realizacje</a>.</p>
-    <p>Odpowiadam w ciągu 24 godzin. Pierwsza rozmowa i próbka strony są bezpłatne.</p>
+    <p>Pomagam właścicielom firm odzyskać czas. Ustawiam automatyzacje AI, które same odpisują klientom, umawiają wizyty i pilnują przypomnień – a Ty zajmujesz się tym, co naprawdę ważne. Rozmawiasz zawsze bezpośrednio ze mną.</p>
   </div>
 </div></section>
 

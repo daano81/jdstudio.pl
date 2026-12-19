@@ -842,6 +842,9 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
 /* hero bez plakietki: H1 od razu pod zdjęciem (telefon) / u góry kolumny (komputer); kadr zdjęcia na telefonie z miejscem nad głową */
 @media (min-width:861px){.herobg .hero h1{margin-top:18px}}
 @media (max-width:860px){.herobg .hero h1{margin-top:20px}.herobg .bgimg{object-position:50% 8%}}
+/* O mnie: jeden krótki akapit – większy tekst; na komputerze wyśrodkowany w pionie obok zdjęcia (bez pustej kolumny) */
+#o-mnie .about p{font-size:19px;line-height:1.65}
+@media (min-width:861px){#o-mnie .about{align-items:center}#o-mnie .about p{font-size:clamp(20px,1.7vw,24px);margin:0}}
 @keyframes cmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cmenu a,.cmenu button{animation:none}}
 </style>
@@ -1353,10 +1356,7 @@ es: {
 <section id="o-mnie"><div class="wrap about">
   <div class="aboutl"><h2>Hola, soy <span class="gold">Jakub</span></h2><img class="aboutimg" alt="Jakub Danek" src="/img/jakub-o-mnie.57f073ca.webp" width="1000" height="750" loading="lazy" decoding="async"></div>
   <div>
-    <p>Soy Jakub, vivo en Leszno (Polonia) y creo páginas web y automatizaciones con IA para pequeñas empresas en Polonia, España y países de habla inglesa. Trabajas directamente conmigo, sin intermediarios, desde la primera conversación hasta el lanzamiento de la página. Todo se gestiona a distancia, en español, inglés o polaco.</p>
-    <p>Viví 11 años en Málaga, así que conozco el español y cómo funcionan las cosas en España por experiencia propia, no por un curso. Tu página puede estar en uno o varios idiomas, algo muy útil si tus clientes vienen de distintos países.</p>
-    <p>Mis primeros proyectos, para el estudio de entrenamiento ProSport en Leszno y la pizzería móvil Lemon Pizza, están a punto de ver la luz. Muy pronto podrás verlos en directo en la sección <a href="#realizacje">Proyectos</a>.</p>
-    <p>Respondo en menos de 24 horas. La primera conversación y la muestra de tu página son gratuitas.</p>
+    <p>Ayudo a los dueños de negocios a recuperar su tiempo. Configuro automatizaciones con IA que responden a tus clientes, reservan citas y se encargan de los recordatorios por ti, para que puedas centrarte en lo que de verdad importa. Siempre hablas directamente conmigo.</p>
   </div>
 </div></section>
 

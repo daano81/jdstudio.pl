@@ -842,6 +842,9 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
 /* hero bez plakietki: H1 od razu pod zdjęciem (telefon) / u góry kolumny (komputer); kadr zdjęcia na telefonie z miejscem nad głową */
 @media (min-width:861px){.herobg .hero h1{margin-top:18px}}
 @media (max-width:860px){.herobg .hero h1{margin-top:20px}.herobg .bgimg{object-position:50% 8%}}
+/* O mnie: jeden krótki akapit – większy tekst; na komputerze wyśrodkowany w pionie obok zdjęcia (bez pustej kolumny) */
+#o-mnie .about p{font-size:19px;line-height:1.65}
+@media (min-width:861px){#o-mnie .about{align-items:center}#o-mnie .about p{font-size:clamp(20px,1.7vw,24px);margin:0}}
 @keyframes cmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cmenu a,.cmenu button{animation:none}}
 </style>
@@ -1353,10 +1356,7 @@ es: {
 <section id="o-mnie"><div class="wrap about">
   <div class="aboutl"><h2>Hi, I’m <span class="gold">Jakub</span></h2><img class="aboutimg" alt="Jakub Danek" src="/img/jakub-o-mnie.57f073ca.webp" width="1000" height="750" loading="lazy" decoding="async"></div>
   <div>
-    <p>I’m Jakub. I live in Leszno, Poland, and I build websites and AI automations for small businesses in Poland, Spain and English-speaking countries. You work directly with me – no middlemen, from the first call to launch. Everything is handled remotely, in English, Spanish or Polish.</p>
-    <p>I lived in Málaga, Spain, for 11 years, so I know the Spanish language and way of doing business from everyday life, not from a course. Your website can be in one language or several – useful when your customers come from different countries.</p>
-    <p>My first projects – for ProSport, a training studio in Leszno, and Lemon Pizza, a mobile pizzeria – are launching right now. Soon you will be able to see them live in the <a href="#realizacje">Work</a> section.</p>
-    <p>I reply within 24 hours. The first call and a sample of your website are free.</p>
+    <p>I help business owners get their time back. I set up AI automations that reply to customers, book appointments and handle reminders for you – so you can focus on what really matters. You always talk directly to me.</p>
   </div>
 </div></section>
 
