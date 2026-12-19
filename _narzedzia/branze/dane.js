@@ -6,7 +6,7 @@ pl: {
   sub: "Wybierz branżę. Pokażę, jak dziś wygląda Twój dzień i co może zrobić za Ciebie strona, asystent AI i automatyzacje. Zaznacz, co Ci się przyda.",
   now: "Teraz", after: "Z JD Studio", perWeek: "h / tydz.",
   sumA: "Zaznaczone rozwiązania mogą oddać Ci", sumB: "tygodniowo",
-  ask: "Chcę taką propozycję", none: "Zaznacz przynajmniej jedną rzecz",
+  pick: "Najpierw wybierz branżę powyżej – pokażę rozwiązania i kalkulator.", ask: "Chcę taką propozycję", none: "Zaznacz przynajmniej jedną rzecz",
   tags: { s: "Strona", a: "Asystent AI", z: "Automatyzacja" },
   calc: {
     h3: 'Policz swój <span class="gold">zysk</span>',
@@ -85,7 +85,7 @@ en: {
   sub: "Pick your industry. I will show you what your day looks like today and what a website, an AI assistant and automations can do for you. Tick what you would use.",
   now: "Today", after: "With JD Studio", perWeek: "h / week",
   sumA: "The selected solutions can give you back", sumB: "a week",
-  ask: "I want this proposal", none: "Tick at least one item",
+  pick: "First choose your industry above – I will show the solutions and the calculator.", ask: "I want this proposal", none: "Tick at least one item",
   tags: { s: "Website", a: "AI assistant", z: "Automation" },
   calc: {
     h3: 'Calculate your <span class="gold">gain</span>',
@@ -164,7 +164,7 @@ es: {
   sub: "Elige tu sector. Te muestro cómo es hoy tu día y qué pueden hacer por ti una web, un asistente de IA y las automatizaciones. Marca lo que te sirva.",
   now: "Ahora", after: "Con JD Studio", perWeek: "h / sem.",
   sumA: "Las soluciones marcadas pueden devolverte", sumB: "a la semana",
-  ask: "Quiero esta propuesta", none: "Marca al menos una opción",
+  pick: "Primero elige tu sector arriba: te mostraré las soluciones y la calculadora.", ask: "Quiero esta propuesta", none: "Marca al menos una opción",
   tags: { s: "Web", a: "Asistente IA", z: "Automatización" },
   calc: {
     h3: 'Calcula tu <span class="gold">ahorro</span>',

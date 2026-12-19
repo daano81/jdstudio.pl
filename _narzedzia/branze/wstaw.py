@@ -23,6 +23,8 @@ def blok(lang):
   <h2>{g('h2')}</h2>
   <p class="sub">{g('sub')}</p>
   <div class="bz-pills" role="group" aria-label="{g('kicker')}"></div>
+  <p class="bz-pick" role="status" hidden></p>
+  <div class="bz-body" id="bz-body"><div class="bz-inner" inert>
   <div class="bz-rows" aria-live="polite"></div>
   <div class="bz-bottom"><p class="bz-sum">{g('sumA')} <b>~0 h</b> {g('sumB')}</p><p class="bz-hint" hidden>{g('none')}</p><button type="button" class="btn bz-ask">{g('ask')}</button></div>
   <div class="bz-calc" id="kalkulator">
@@ -40,6 +42,7 @@ def blok(lang):
       <p class="bz-note">{c('note')}</p>
     </div>
   </div>
+  </div></div>
 </div></section>
 <script>{dane}
 {widzet}</script>
