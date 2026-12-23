@@ -862,8 +862,11 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
  header .wrap nav{flex-wrap:wrap;justify-content:flex-end}
 }
 @media (max-width:860px){header nav.tabs#menu-mob a:last-child:nth-child(odd){grid-column:1/-1}}
-/* napis JDSTUDIO / WEB & AI DESIGNER obok logo widoczny na każdej szerokości od 861 px (wcześniej ukryty 861–1360 px) */
+/* napis JDSTUDIO / WEB & AI AUTOMATION obok logo widoczny na każdej szerokości od 861 px (wcześniej ukryty 861–1360 px) */
 @media (min-width:861px){header .logo .lt{display:flex}}
+/* „Automation” jest dłuższe niż „Designer”: ciaśniejsze litery, żeby napis zajmował tyle miejsca co wcześniej */
+@media (max-width:1000px){header .logo small{letter-spacing:.1em}}
+@media (max-width:340px){header .logo small{letter-spacing:.03em}}
 @media (min-width:861px) and (max-width:1279px){header .logo{gap:10px}header .logo .mark{width:60px;height:60px}header .logo .nm{font-size:14px}header .logo small{font-size:9px}}
 @media (min-width:861px) and (max-width:1000px){header .wrap{padding-left:20px;padding-right:20px}header .logo .mark{width:52px;height:52px}header .wrap nav{gap:20px}}
 /* hero bez plakietki: H1 od razu pod zdjęciem (telefon) / u góry kolumny (komputer); kadr zdjęcia na telefonie z miejscem nad głową */
@@ -894,7 +897,7 @@ section,footer{border-top:0!important}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#top" aria-label="JDStudio.pl, diseñador web e IA"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="Logotipo de JDStudio.pl"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Anillo alrededor del logotipo JD"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Designer</small></div></a>
+  <a class="logo" href="#top" aria-label="JDStudio.pl, web y automatización con IA"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="Logotipo de JDStudio.pl"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Anillo alrededor del logotipo JD"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Automation</small></div></a>
   <nav><a href="#branze">Tu sector</a><a href="#oferta">Servicios</a><a href="#realizacje">Proyectos</a><a href="#cennik">Precios</a><a href="#o-mnie">Sobre mí</a><a href="#faq">FAQ</a><a class="btn sm" href="#kontakt">Hablemos</a></nav>
   <div class="lang" aria-label="Idioma"><a href="/" hreflang="pl" lang="pl">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es" aria-current="page">ES</a></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Menú"><span></span><span></span><span></span></button>
