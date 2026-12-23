@@ -933,12 +933,47 @@ section,footer{border-top:0!important}
 </style>
 <style>/* 2026-12-21: link do wizytówki Google */.person a.gbp{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}.person a.gbp svg{width:16px;height:16px;flex:none}.person a.gbp:hover{color:var(--gold-hi)}</style>
 <style>
-/* 2026-12-23: hero – ekran „Szybka odpowiedź” (sam HTML/CSS) zamiast zdjęcia i mały portret pod przyciskami.
-   Bez animacji (prefers-reduced-motion) wszystkie 4 kroki są od razu widoczne. */
-.hero-me{display:flex;align-items:center;gap:14px;margin:26px 0 0;font-size:16px;font-weight:600;color:var(--ink);text-align:left}
-.hero-me img{display:block;flex:none;width:64px;height:64px;border-radius:50%;border:2px solid var(--gold-lo)}
+/* 2026-12-23 (v2): hero – duże zdjęcie i obok wpisywany przebieg automatyzacji. Cały tekst jest w HTML,
+   skrypt tylko go odsłania, więc układ się nie przesuwa, a bez animacji widać wszystko od razu. */
 .herobg .hero .ticks{margin-top:22px}
-.qr{position:relative;z-index:2;margin:0;min-width:0;font-size:14px;line-height:1.45;text-align:left}
+.shot{position:relative;z-index:1;margin:0;min-width:0}
+.shot .bgimg{display:block;width:100%;height:auto;aspect-ratio:1448/1086;object-fit:cover;object-position:50% 50%;--bo:.9;opacity:.9;animation:fade 1.8s .3s ease both;filter:sepia(.28) saturate(1.15) hue-rotate(-6deg) brightness(1.05) contrast(1.03);-webkit-mask-image:linear-gradient(to right,transparent,#000 14%),linear-gradient(to bottom,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%),linear-gradient(to bottom,#000 80%,transparent);mask-composite:intersect}
+.flow{position:relative;margin:0;padding:12px 14px 13px;border:1px solid rgba(143,188,255,.24);border-radius:14px;background:rgba(6,9,15,.84);font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#E8EDF4;text-align:left}
+.flow p{margin:0;display:grid;grid-template-columns:5ch minmax(0,1fr);column-gap:1ch}
+.flow p+p{margin-top:5px}
+.flow p.ar{grid-template-columns:1ch minmax(0,1fr)}
+.flow i{font-style:normal;color:var(--blue-hi)}
+.flow p.q{grid-template-columns:minmax(0,1fr);color:#B9C6DA}
+.flow b{font-weight:700;color:#5EE08A}
+.flow .cap{display:block;margin:0 0 8px;font:600 12px/1.4 Manrope,system-ui,sans-serif;color:var(--muted)}
+.flow .off{visibility:hidden}
+@media (min-width:861px){
+ .herobg{padding-top:0}
+ .herobg .shot{grid-column:2;grid-row:1;align-self:start}
+}
+@media (min-width:861px) and (max-width:1239px){.flow{width:calc(100% - 28px);margin-top:-15%}}
+@media (min-width:1240px){.flow{position:absolute;left:0;top:20px;width:35.5%;padding:11px 10px 12px 12px;font-size:clamp(12.5px,1.02vw,14px)}}
+@media (max-width:860px){
+ /* telefon i tablet: hasło, przyciski, zdjęcie z wpisywanym tekstem, punkty; kadr z miejscem nad głową */
+ .herobg{display:flex;flex-direction:column;align-items:center;padding:0 24px 44px;text-align:center}
+ .herobg .hero{display:contents}
+ .herobg .hero>*{position:relative;z-index:2}
+ .herobg .hero h1{margin-top:28px}
+ .shot{order:1;width:calc(100% + 48px);max-width:640px;margin:36px -24px 0}
+ .shot .bgimg{aspect-ratio:1.575;object-position:50% 8%;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,#000 80%,transparent)}
+ .flow{width:calc(100% - 48px);max-width:420px;margin:-15% auto 0}
+ .herobg .hero .ticks{order:2;margin-top:28px}
+}
+/* sekcja Automatyzacje: ekran z przykładem obok karty „Szybka odpowiedź” */
+.p3.with-qr{grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
+.p3.with-qr>.card{grid-column:span 6}
+.p3.with-qr>.card:first-child{grid-column:span 5}
+.p3.with-qr>.qr{grid-column:span 7;align-self:center;padding:6px 0 14px 14px}
+@media (max-width:1100px){.p3.with-qr>.card:first-child,.p3.with-qr>.qr{grid-column:1/-1}.p3.with-qr>.qr{width:100%;max-width:680px;justify-self:center;padding:16px 0}}
+@media (max-width:700px){.p3.with-qr{grid-template-columns:minmax(0,1fr)}.p3.with-qr>.card,.p3.with-qr>.card:first-child,.p3.with-qr>.qr{grid-column:1}}
+
+/* ekran „Szybka odpowiedź” (sam HTML/CSS) */
+.qr{position:relative;margin:0;min-width:0;font-size:14px;line-height:1.45;text-align:left}
 .qr p{margin:0}
 .qr-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);column-gap:22px}
 .qr-mon{grid-column:1/-1;grid-row:1;border:1px solid #3A3D44;border-radius:20px;background:#1B1C20;padding:10px;box-shadow:0 34px 70px -34px rgba(62,139,255,.5)}
@@ -962,33 +997,13 @@ section,footer{border-top:0!important}
 .qr figcaption{margin-top:16px;text-align:center;color:var(--muted);font-size:14px}
 .qr figcaption strong{color:var(--gold-hi)}
 .qr-box::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--blue-hi);box-shadow:0 0 22px -4px rgba(143,188,255,.7);opacity:0;pointer-events:none}
-@media (min-width:861px){
- .herobg{padding-top:44px;padding-right:max(32px,calc((100% - 1296px)/2));column-gap:44px;grid-template-columns:minmax(0,1fr) minmax(0,min(620px,50%))}
- .herobg .hero h1{font-size:clamp(34px,3.9vw,56px);margin-top:0}
- .herobg .qr{grid-column:2;grid-row:1}
-}
-@media (min-width:861px) and (max-width:1100px){.herobg{grid-template-columns:minmax(0,1fr);row-gap:44px}.herobg .qr{grid-column:1;grid-row:2;width:100%;max-width:680px;justify-self:center}}
-@media (max-width:860px){
- /* telefon i tablet: hasło, przyciski, ekran z przykładem, dopiero potem portret i punkty */
- .herobg{display:flex;flex-direction:column;align-items:center;padding:0 24px 44px;text-align:center}
- .herobg .hero{display:contents}
- .herobg .hero>*{position:relative;z-index:2}
- .herobg .hero h1{margin-top:28px}
- .qr{order:1;width:100%;max-width:632px;margin-top:36px}
- .herobg .hero-me{order:2;margin-top:28px}
- .herobg .hero .ticks{order:3}
-}
 @media (max-width:620px){
  .qr-scene,.qr-in{grid-template-columns:minmax(0,1fr)}
  .qr-in{padding:14px 14px 56px}
  .qr-stand{display:none}
  .qr-tel{grid-column:1;grid-row:2;justify-self:center;width:84%;margin:-38px 0 0}
- .hero-me{margin-top:22px}
 }
-@media (prefers-reduced-motion:no-preference){
- .qr-st{animation:up .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.5s + var(--n)*.55s)}
- .qr-box::after{animation:qr-on 10s ease-in-out calc(3s + var(--n)*2.5s) 3}
-}
+@media (prefers-reduced-motion:no-preference){.qr.on .qr-box::after{animation:qr-on 10s ease-in-out calc(.6s + var(--n)*2.5s) 3}}
 @keyframes qr-on{0%,28%,100%{opacity:0}6%,20%{opacity:1}}
 </style>
 <style>
@@ -1017,10 +1032,21 @@ section,footer{border-top:0!important}
     <h1><span class="blue">Automatización con&nbsp;IA</span> y páginas web <span class="l2"><span class="gold">para tu negocio.</span></span></h1>
     <p class="lead">El cliente escribe a cualquier hora y recibe una confirmación al instante, y tú tienes su consulta en el móvil.</p>
     <div class="cta"><a class="btn" href="#kontakt">Reserva 30 min de llamada gratuita</a><a class="btn line" href="#automatyzacje">Ver automatizaciones</a></div>
-    <p class="hero-me"><img src="/img/jakub-portret.f31d1dc2.webp" width="192" height="192" alt="Jakub Danek">Hola, soy Jakub</p>
     <ul class="ticks"><li>Yo lo configuro todo</li><li>Sabes el precio antes de empezar</li><li>Empezamos por una sola cosa</li></ul>
   </div>
-  <figure class="qr">
+  <div class="shot">
+    <img class="bgimg" alt="Jakub Danek con su portátil" src="/img/jakub-hero.db289347.webp" width="1100" height="825" fetchpriority="high">
+    <div class="flow" role="img" aria-label="Ejemplo de cómo funciona: a las 22:15 llega una nueva consulta desde la web: «¿Tenéis algún hueco libre el viernes?». El cliente recibe un e-mail de confirmación y tú un aviso en el teléfono. A las 22:16 respondes desde el móvil."><span class="cap">Ejemplo de cómo funciona</span><p><i>22:15</i><span>nueva consulta desde la web</span></p><p class="q"><span>«¿Tenéis algún hueco libre el viernes?»</span></p><p class="ar"><i>→</i><span>e-mail de confirmación al cliente <b>✓</b></span></p><p class="ar"><i>→</i><span>aviso en tu teléfono <b>✓</b></span></p><p><i>22:16</i><span>respondes desde el móvil <b>✓</b></span></p></div>
+  </div>
+</div>
+
+<!-- automatyzacje -->
+<section id="automatyzacje"><div class="wrap">
+  <h2>Automatizaciones que <span class="blue">trabajan por ti</span></h2>
+  <p class="sub">Empiezas por lo que más tiempo te quita. Añades el resto cuando veas el resultado.</p>
+  <div class="prices p3 with-qr">
+    <div class="card"><h3>Respuesta rápida</h3><p class="amt">desde 690&nbsp;zł<small>+ 59&nbsp;zł/mes</small></p><p>La consulta del formulario llega al instante a tu teléfono y el cliente recibe un e-mail que confirma que ha llegado. Respondes desde el móvil, sin sentarte al ordenador.</p><p class="abo">La cuota mensual incluye el funcionamiento de la automatización, la supervisión de que todo funcione y pequeños ajustes.</p><div class="meta"><p class="for">Para empresas a las que se les escapan consultas.</p></div></div>
+    <figure class="qr">
     <div class="qr-scene">
       <div class="qr-mon"><div class="qr-scr">
         <div class="qr-bar"><i></i><i></i><i></i><span>La web de tu negocio</span></div>
@@ -1037,14 +1063,6 @@ section,footer{border-top:0!important}
     </div>
     <figcaption><strong>Ejemplo</strong> de cómo funciona la «Respuesta rápida»</figcaption>
   </figure>
-</div>
-
-<!-- automatyzacje -->
-<section id="automatyzacje"><div class="wrap">
-  <h2>Automatizaciones que <span class="blue">trabajan por ti</span></h2>
-  <p class="sub">Empiezas por lo que más tiempo te quita. Añades el resto cuando veas el resultado.</p>
-  <div class="prices p3">
-    <div class="card"><h3>Respuesta rápida</h3><p class="amt">desde 690&nbsp;zł<small>+ 59&nbsp;zł/mes</small></p><p>La consulta del formulario llega al instante a tu teléfono y el cliente recibe un e-mail que confirma que ha llegado. Respondes desde el móvil, sin sentarte al ordenador.</p><p class="abo">La cuota mensual incluye el funcionamiento de la automatización, la supervisión de que todo funcione y pequeños ajustes.</p><div class="meta"><p class="for">Para empresas a las que se les escapan consultas.</p></div></div>
     <div class="card"><h3>Recordatorios de citas</h3><p class="soon">Próximamente</p><p>El día antes de la cita, el cliente recibe un SMS y puede confirmarla o cancelarla. Menos huecos vacíos en tu agenda.</p><div class="meta"><p class="for">Para salones, consultas y talleres.</p></div></div>
     <div class="card"><h3>Asistente de e-mail</h3><p class="soon">Próximamente</p><p>La IA lee los correos y prepara respuestas según tu lista de precios. Tú las revisas y haces clic en «enviar».</p><div class="meta"><p class="for">Para empresas que responden correos cada noche.</p></div></div>
   </div>
@@ -1666,6 +1684,28 @@ es: {
 <footer><div class="wrap">© 2026 JDStudio.pl. Automatización con IA y páginas web para empresas. · <a href="/es/privacidad">Política de privacidad</a> · <a href="https://share.google/w8a0rnlUHTIVGoIFV" target="_blank" rel="noopener">Perfil de Google</a> · <a href="/es/privacidad#cookies" role="button" data-cc-settings>Configuración de cookies</a></div></footer>
 
 <script>
+(function(){
+  /* hero: wpisywanie przebiegu automatyzacji (3 razy, potem tekst zostaje) */
+  var f=document.querySelector('.flow');
+  if(!f||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var P=[];f.querySelectorAll('p>*').forEach(function(el){var t=el.textContent,a=document.createElement('span'),b=document.createElement('span');
+    var ok=el.querySelector('b');if(ok)t=t.slice(0,-1);el.textContent='';el.appendChild(a);el.appendChild(b);b.className='off';if(ok)el.appendChild(ok);P.push({t:t,a:a,b:b,ok:ok})});
+  var i,c,runs=0,vis=false,timer=0;
+  function set(p,n){p.a.textContent=p.t.slice(0,n);p.b.textContent=p.t.slice(n)}
+  function start(){i=1;c=0;P.forEach(function(p,k){set(p,k?0:p.t.length);if(p.ok)p.ok.className='off'})}
+  function step(){timer=0;if(!vis)return;
+    if(i>=P.length){if(++runs<3)timer=setTimeout(function(){start();step()},5200);return}
+    var p=P[i],d=34;
+    if(c<p.t.length)set(p,++c);else{d=p.ok?420:90;if(p.ok)p.ok.className='';i++;c=0}
+    timer=setTimeout(step,d)}
+  start();
+  new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;if(vis&&!timer&&runs<3)step()},{threshold:.2}).observe(f);
+})();
+(function(){
+  /* podświetlanie kroków 1–4 rusza dopiero, gdy ekran z przykładem jest widoczny */
+  var q=document.querySelector('.qr');if(!q||!('IntersectionObserver' in window))return;
+  var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){q.classList.add('on');o.disconnect()}},{threshold:.35});o.observe(q);
+})();
 (function(){
   /* Własne komunikaty przy polach zamiast dymków przeglądarki; bez JS działa zwykłe sprawdzanie pól. */
   var f=document.getElementById('f'),$=function(i){return document.getElementById(i)};
