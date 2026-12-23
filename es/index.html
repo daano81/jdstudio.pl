@@ -205,7 +205,6 @@ section h2{font-size:clamp(30px,4.2vw,52px);margin-bottom:16px;max-width:16em}
 .sub{color:var(--muted);max-width:36em;margin:0 0 46px}
 .who{display:flex;flex-wrap:wrap;gap:10px}
 .who span{border:1px solid var(--line);border-radius:999px;padding:9px 22px;color:var(--muted);font-size:15px;background:var(--surface)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:34px 30px}
 .card:hover{border-color:var(--gold-lo)}
 .card h3{font-size:24px;margin-bottom:12px}
@@ -217,7 +216,7 @@ section h2{font-size:clamp(30px,4.2vw,52px);margin-bottom:16px;max-width:16em}
 .msg{padding:11px 16px;border-radius:16px;margin:0 0 10px;max-width:88%;font-size:15px;line-height:1.5}
 .msg.in{background:var(--raise)}
 .msg.out{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--gold-ink);margin-left:auto;font-weight:500}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;list-style:none;padding:0;margin:0;counter-reset:s}
 .steps li{counter-increment:s;border-top:1px solid var(--gold);padding-top:18px}
 .steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:32px;color:var(--gold);margin-bottom:6px}
 .steps h3{font-size:22px;margin-bottom:8px}
@@ -246,7 +245,7 @@ footer{padding:30px 0 52px;border-top:1px solid var(--line);color:var(--muted);f
  .ribbon{width:100%;height:340px}
  .herobg::after{display:none}
  .hero{padding:0 24px 60px}
- .about,.contact,.demo,.grid,.steps{grid-template-columns:1fr}
+ .about,.contact,.demo,.steps{grid-template-columns:1fr}
  section{padding:60px 0}
 }
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -359,13 +358,12 @@ header .wrap nav{gap:22px}
 @keyframes num{0%{color:#8892A3;text-shadow:none}15%,70%{color:var(--blue-hi);text-shadow:0 0 16px rgba(143,188,255,.7)}100%{color:#8892A3;text-shadow:none}}
 @keyframes arrow{0%{opacity:.25;transform:translateX(-5px)}50%{opacity:1;transform:translateX(6px)}100%{opacity:.5;transform:none}}
 @keyframes done{to{border-color:rgba(232,237,244,.45);box-shadow:0 0 26px -6px rgba(232,237,244,.35)}}
-.steps.go li{animation:spot 1.4s ease both,done .8s 4.7s ease forwards}
+.steps.go li{animation:spot 1.4s ease both,done .8s 3.6s ease forwards}
 .steps.go li::before{animation:num 1.4s ease both}
 .steps.go li:not(:last-child)::after{animation:arrow 1.1s ease both}
 .steps.go li:nth-child(1){animation-delay:0s,4.7s}.steps.go li:nth-child(1)::before{animation-delay:0s}.steps.go li:nth-child(1)::after{animation-delay:.6s}
 .steps.go li:nth-child(2){animation-delay:1.1s,4.7s}.steps.go li:nth-child(2)::before{animation-delay:1.1s}.steps.go li:nth-child(2)::after{animation-delay:1.7s}
-.steps.go li:nth-child(3){animation-delay:2.2s,4.7s}.steps.go li:nth-child(3)::before{animation-delay:2.2s}.steps.go li:nth-child(3)::after{animation-delay:2.8s}
-.steps.go li:nth-child(4){animation-delay:3.3s,4.7s}.steps.go li:nth-child(4)::before{animation-delay:3.3s}
+.steps.go li:nth-child(3){animation-delay:2.2s,4.7s}.steps.go li:nth-child(3)::before{animation-delay:2.2s}
 @media (max-width:860px){.steps li:not(:last-child)::after{display:none}}
 .steps li .bd{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .steps li .bd rect{fill:none;stroke-linecap:round}
@@ -375,18 +373,18 @@ header .wrap nav{gap:22px}
 @keyframes headb{0%{stroke-dashoffset:2;opacity:0}3%{opacity:1}97%{opacity:1}100%{stroke-dashoffset:-98;opacity:0}}
 .steps.go li .fill{animation:drawb 1.1s linear forwards}
 .steps.go li .head{animation:headb 1.1s linear forwards}
-.steps.go li:nth-child(1) .bd rect{animation-delay:0s}.steps.go li:nth-child(2) .bd rect{animation-delay:1.1s}.steps.go li:nth-child(3) .bd rect{animation-delay:2.2s}.steps.go li:nth-child(4) .bd rect{animation-delay:3.3s}
+.steps.go li:nth-child(1) .bd rect{animation-delay:0s}.steps.go li:nth-child(2) .bd rect{animation-delay:1.1s}.steps.go li:nth-child(3) .bd rect{animation-delay:2.2s}
 .steps{position:relative;margin-top:36px}
 .steps::before{content:"";position:absolute;left:0;right:0;top:-22px;height:3px;border-radius:3px;background:#2C3038}
 .steps::after{content:"";position:absolute;left:0;top:-22px;height:3px;width:0;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--blue-hi) 85%,#fff);box-shadow:0 0 12px 2px rgba(143,188,255,.85)}
 @keyframes barall{to{width:100%}}
 @keyframes barallv{to{height:100%}}
-.steps.go::after{animation:barall 4.4s linear forwards}
+.steps.go::after{animation:barall 3.3s linear forwards}
 @media (max-width:860px){
  .steps{margin-top:0}
  .steps::before{left:-14px;right:auto;top:0;bottom:0;width:3px}
  .steps::after{left:-14px;top:0;width:3px;height:0;background:linear-gradient(180deg,var(--blue),var(--blue-hi) 85%,#fff)}
- .steps.go::after{animation:barallv 4.4s linear forwards}
+ .steps.go::after{animation:barallv 3.3s linear forwards}
 }
 .logo .mark{width:110px;height:110px}
 @media (max-width:860px){.logo .mark{width:80px;height:80px}}
@@ -395,8 +393,8 @@ header .logo .lt{align-items:flex-start}
 .logo .mark{width:96px;height:96px}
 header.scrolled .logo .mark{width:48px;height:48px}
 @media (max-width:860px){header .logo{gap:10px}.logo .mark{width:72px;height:72px}header.scrolled .logo .mark{width:38px;height:38px}}
-.steps.go li{animation:done .8s 4.7s ease forwards}
-.steps.go li:nth-child(n){animation-delay:4.7s}
+.steps.go li{animation:done .8s 3.6s ease forwards}
+.steps.go li:nth-child(n){animation-delay:3.6s}
 .steps li::after{display:none}
 .steps li .bd .fill{stroke:rgba(143,188,255,.85);stroke-width:1.5;filter:drop-shadow(0 0 3px rgba(143,188,255,.45))}
 .steps li .bd .head{stroke:rgba(255,255,255,.85);stroke-width:2.4;stroke-dasharray:1.2 98.8;stroke-dashoffset:1.2;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
@@ -407,7 +405,6 @@ header.scrolled .logo .mark{width:48px;height:48px}
 .steps.go li:nth-child(1) .bd .fill{animation-delay:0s,1.2s}
 .steps.go li:nth-child(2) .bd .fill{animation-delay:1.1s,2.3s}
 .steps.go li:nth-child(3) .bd .fill{animation-delay:2.2s,3.4s}
-.steps.go li:nth-child(4) .bd .fill{animation-delay:3.3s,4.5s}
 .fab{display:none}
 @media (max-width:860px){
  .fab{display:flex;flex-direction:column;gap:12px;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s,transform .35s}
@@ -419,7 +416,7 @@ header.scrolled .logo .mark{width:48px;height:48px}
 }
 
 /* Współpraca: kafelki materializują się z niczego, jeden po drugim */
-.steps li:nth-child(1){--d:.2s}.steps li:nth-child(2){--d:1.7s}.steps li:nth-child(3){--d:3.2s}.steps li:nth-child(4){--d:4.7s}
+.steps li:nth-child(1){--d:.2s}.steps li:nth-child(2){--d:1.7s}.steps li:nth-child(3){--d:3.2s}
 .steps.arm li{opacity:0}
 .steps.arm::before{opacity:0;transition:opacity .5s}
 .steps.arm.go::before{opacity:1}
@@ -447,7 +444,7 @@ header.scrolled .logo .mark{width:48px;height:48px}
 @media (prefers-reduced-motion:reduce){.steps.arm li,.steps.arm li::before,.steps.arm li h3,.steps.arm li p{opacity:1!important;animation:none!important;clip-path:none!important}.steps.arm::before,.steps.arm::after{opacity:1}}
 
 /* Współpraca: tekst pisany jak kod */
-.steps li:nth-child(1){--d:.2s}.steps li:nth-child(2){--d:2.2s}.steps li:nth-child(3){--d:4.2s}.steps li:nth-child(4){--d:6.2s}
+.steps li:nth-child(1){--d:.2s}.steps li:nth-child(2){--d:2.2s}.steps li:nth-child(3){--d:4.2s}
 .steps.arm.go::after{animation:barall var(--tot,8s) linear forwards}
 @media (max-width:860px){.steps.arm.go::after{animation:barallv var(--tot,8s) linear forwards}}
 .steps.arm.go li h3,.steps.arm.go li p{animation:none;opacity:1;filter:none;transform:none;letter-spacing:normal}
@@ -558,11 +555,8 @@ body{background:transparent}
 .prices .amt small{display:block;font-family:Manrope,system-ui,sans-serif;font-size:15px;font-weight:600;line-height:1.4;letter-spacing:0;color:var(--gold);margin-top:6px}
 .prices .meta{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
 .prices .card .meta p{font-size:15px;margin:0}
-.prices .card .meta p+p{margin-top:6px}
-.prices .card .meta .note{font-size:14px;color:var(--muted)}
 .prices-after{margin-top:34px;display:grid;gap:18px;justify-items:start}
 .prices-after p{margin:0}
-.prices-after .pline{color:var(--ink);font-size:17px}
 .prices-after .promo{width:100%;box-sizing:border-box;padding:18px 24px;border-radius:18px;border:1px solid rgba(143,188,255,.35);background:linear-gradient(90deg,rgba(62,139,255,.14),rgba(185,195,209,.06));color:var(--ink);font-size:17px}
 .prices-after .promo strong{color:var(--blue-hi)}
 .prices-after .fine{color:var(--muted);font-size:14px;max-width:52em}
@@ -572,7 +566,6 @@ body{background:transparent}
 .prices.p5{grid-template-columns:repeat(6,1fr)}.prices.p5>.card{grid-column:span 2}.prices.p5>.card:nth-child(n+4){grid-column:span 3}
 @media (max-width:1180px){.prices.p5{grid-template-columns:repeat(2,1fr)}.prices.p5>.card,.prices.p5>.card:nth-child(n+4){grid-column:auto}.prices.p5>.card:last-child{grid-column:1/-1}}
 @media (max-width:860px){.prices.p5{grid-template-columns:1fr}}
-.prices .card .note a{color:var(--blue-hi)}
 
 /* header CTA: solid silver, no frame (2026-12-10) */
 header nav a.btn.sm{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:var(--gold-ink);border:0;padding:11px 25px;opacity:1;box-shadow:0 8px 22px -12px rgba(185,195,209,.6)}
@@ -591,7 +584,7 @@ header nav a{white-space:nowrap}
 @media (min-width:861px) and (max-width:960px){header .logo .mark{width:56px;height:56px}header .wrap nav{gap:10px}header nav a.btn.sm{padding:8px 14px;font-size:14px}}
 @media (max-width:860px){header .wrap{position:relative}.lang{position:absolute;top:6px;right:16px;margin:0;font-size:11px}.lang a{padding:2px 6px}header.scrolled .lang{display:none}header:not(.scrolled) .wrap nav{margin-top:22px}}
 /* Realizacje: siatka kart; kolejna realizacja = kolejny <article class="card work"> */
-.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .work{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .work-img{display:block;aspect-ratio:16/10;background:var(--raise);border-bottom:1px solid var(--line)}
 .work-img img{display:block;width:100%;height:100%;object-fit:cover}
@@ -600,30 +593,19 @@ header nav a{white-space:nowrap}
 .work h3{margin-bottom:10px}
 .work-link{margin-top:auto;align-self:flex-start;color:var(--gold-hi);font-weight:800;text-decoration:none;border-bottom:1px solid var(--gold-lo);padding-bottom:2px}
 .work-link:hover{color:var(--blue-hi);border-color:var(--blue-hi)}
-.work-next{border-style:dashed;background:transparent}
-.work-next .work-body{justify-content:center}
-.work-next .btn{align-self:flex-start;margin-top:8px}
-@media (max-width:1180px){.works{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.works{grid-template-columns:1fr}.work-next .btn{width:100%;text-align:center}}
+@media (max-width:640px){.works{grid-template-columns:1fr}}
 /* 2026-12-18: menu z 9 pozycjami: 861-1360px bez napisu przy logo, 861-1000px linki w drugim wierszu (jak na telefonie) */
 @media (min-width:861px) and (max-width:1360px){header .logo .lt{display:none}}
 @media (min-width:1241px){header .wrap nav{gap:16px}}
 @media (min-width:861px) and (max-width:1000px){header .wrap nav a:not(.btn){display:none}header .wrap nav{gap:12px}.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 24px 12px}header nav.tabs a{display:block;flex:none;padding:7px 15px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;background:var(--surface)}section{scroll-margin-top:150px}
 }
-/* Realizacja wyróżniona (pierwsza): cała szerokość, zdjęcie obok opisu; status zamiast linku, gdy strona jeszcze nie działa */
-.work-main{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr}
-.work-main .work-img{border-bottom:0;border-right:1px solid var(--line)}
-.work-main .work-body{justify-content:center;padding:34px 38px}
-.work-main h3{font-size:clamp(26px,2.6vw,34px)}
+/* status zamiast linku, gdy strona jeszcze nie działa */
 .work-soon{margin:0;margin-top:auto;align-self:flex-start;font-size:14px;font-weight:800;color:var(--gold-hi);border:1px solid var(--gold-lo);border-radius:999px;padding:7px 16px}
-.work-main .work-soon{margin-top:6px}
 .work-soon::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f5c518;margin-right:9px;vertical-align:1px}
-@media (max-width:860px){.work-main{grid-template-columns:1fr}.work-main .work-img{border-right:0;border-bottom:1px solid var(--line)}.work-main .work-body{padding:24px 26px 28px}}
 header .wrap nav a:nth-child(9){animation-delay:.79s}header nav.tabs a:nth-child(8){animation-delay:.86s}
 /* faq */.kicker{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi);margin:0 0 10px}.faq{display:grid;gap:12px;max-width:900px}.faq details{background:var(--surface);border:1px solid var(--line);border-radius:22px;transition:border-color .2s}.faq details[open]{border-color:var(--gold-lo)}.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 24px;font-weight:700;font-size:18px;line-height:1.35}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #4A4A4E;display:grid;place-items:center;font-weight:500;font-size:20px;line-height:1;color:var(--gold-hi);transition:transform .2s}.faq details[open] summary::after{transform:rotate(45deg)}.faq summary:hover{color:var(--gold-hi)}.faq details p{margin:0;padding:0 24px 22px;color:var(--muted);max-width:760px}@media (max-width:640px){.faq summary{padding:16px 18px;font-size:16px}.faq details p{padding:0 18px 18px}}
 /* automatyzacje:css */
 .prices.p3{grid-template-columns:repeat(3,1fr)}
-#automatyzacje .soon{align-self:flex-start;margin:0 0 18px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;line-height:1.4;color:var(--gold)}
 @media (max-width:1000px){.prices.p3{grid-template-columns:1fr}}
 @media (max-width:340px){#automatyzacje h2{font-size:27px}}
 /* /automatyzacje:css */
@@ -876,7 +858,7 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
 /* bez poziomych linii między sekcjami i nad stopką – oddziela je sam odstęp (linia pod nagłówkiem zostaje) */
 section,footer{border-top:0!important}
 /* kafelki: większe odstępy, żeby poświata/obwódka/pochylenie karty pod kursorem nigdy nie sięgały sąsiada */
-.grid,.works,.prices,.bz-calc{gap:32px}
+.works,.prices,.bz-calc{gap:32px}
 .bz-rows{gap:20px}
 .steps{gap:36px}
 .faq{gap:14px}
@@ -907,13 +889,10 @@ section,footer{border-top:0!important}
 }
 /* sekcja Automatyzacje: ekran z przykładem obok karty „Szybka odpowiedź” */
 .p3.with-qr{grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
-.p3.with-qr>.soonline{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin:0;padding:18px 24px;border:1px solid var(--line);border-radius:22px;color:var(--muted);font-size:16px;line-height:1.5}
-.soonline strong{color:var(--ink)}
-#automatyzacje .soonline .soon{align-self:center;margin:0}
 .p3.with-qr>.card:first-child{grid-column:span 5}
 .p3.with-qr>.qr{grid-column:span 7;align-self:center;padding:6px 0 14px 14px}
 @media (max-width:1100px){.p3.with-qr>.card:first-child,.p3.with-qr>.qr{grid-column:1/-1}.p3.with-qr>.qr{width:100%;max-width:680px;justify-self:center;padding:16px 0}}
-@media (max-width:700px){.p3.with-qr{grid-template-columns:minmax(0,1fr)}.p3.with-qr>.card:first-child,.p3.with-qr>.qr{grid-column:1}.p3.with-qr>.soonline{padding:18px;align-items:flex-start;flex-direction:column}#automatyzacje .soonline .soon{align-self:flex-start}}
+@media (max-width:700px){.p3.with-qr{grid-template-columns:minmax(0,1fr)}.p3.with-qr>.card:first-child,.p3.with-qr>.qr{grid-column:1}}
 
 /* ekran „Szybka odpowiedź” (sam HTML/CSS) */
 .qr{position:relative;margin:0;min-width:0;font-size:14px;line-height:1.45;text-align:left}
@@ -959,7 +938,77 @@ section,footer{border-top:0!important}
 /* 2026-12-23: tło gradientu sięga niżej niż linia tekstu, żeby nie ucinało dołu liter (J, Ą, p, g) */
 .gold,.blue{padding-bottom:.24em;margin-bottom:-.24em}
 </style>
-<style>/* link do demo salonu */.try-demo{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:26px 0 0}.try-demo small{color:var(--muted);font-size:14px;line-height:1.5}@media (max-width:640px){.try-demo .btn{width:100%;text-align:center;padding-left:20px;padding-right:20px}}</style>
+<style>
+/* 2026-12-23 (2): krótsza strona – zwarty cennik z rozwijanymi zasadami, 3 kroki, na telefonie lista zamiast wysokich kart */
+#cennik .card .meta p{font-size:16px}
+.terms{width:100%;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.terms summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 24px;font-weight:700;font-size:17px}
+.terms summary::-webkit-details-marker{display:none}
+.terms summary::after{content:"+";flex:none;font-size:26px;font-weight:500;line-height:1;color:var(--blue-hi)}
+.terms[open] summary::after{content:"\2212"}
+.terms summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:18px}
+.terms ul{margin:0;padding:0 24px 20px;list-style:none;display:grid;gap:10px;color:var(--muted);font-size:16px;line-height:1.55}
+.terms strong{color:var(--ink)}
+.terms a{color:var(--blue-hi)}
+@media (max-width:640px){
+ .works,.prices{gap:16px}
+ #cennik .prices{gap:12px}
+ #cennik .card{padding:15px 20px}
+ #cennik .card h3{font-size:19px;margin-bottom:6px}
+ #cennik .card p{margin-bottom:10px;font-size:16px;line-height:1.5}
+ #cennik .card p.amt{font-size:24px;margin-bottom:8px}
+ #cennik .card .meta{padding-top:0;border-top:0}
+ #cennik .card .meta p{margin:0}
+ .prices-after{margin-top:20px;gap:14px}
+ .terms summary{padding:14px 18px}.terms ul{padding:0 18px 18px}
+ .work-body{padding:18px 20px 20px}
+ .work .card p,.work-body p{font-size:16px;line-height:1.5}
+}
+@media (max-width:860px){
+ .sub{margin-bottom:28px}
+ .steps{gap:0}
+ .steps::before,.steps::after,.steps li .bd{display:none}
+ .steps li,.steps.go li{padding:0 0 18px 56px;border:0;border-radius:0;background:none;box-shadow:none;animation:none}
+ .steps li:last-child{padding-bottom:0}
+ .steps li::before{position:absolute;left:0;top:-2px;margin:0;font-size:30px;line-height:1}
+ .steps li:not(:last-child)::after{display:block;content:"";right:auto;left:15px;top:36px;bottom:6px;width:1px;height:auto;margin:0;background:var(--line);opacity:1}
+ .steps h3{font-size:20px;margin-bottom:4px}
+ .steps p{line-height:1.5}
+}
+@media (max-width:640px){
+ section{padding:10px 0 24px}
+ footer{padding-top:12px}
+ .phone{padding:18px}.phone small{margin-bottom:12px}.phone .msg:last-child{margin-bottom:0}
+ .sub{line-height:1.55;margin-bottom:22px}
+ .btn{padding-left:26px;padding-right:26px}
+ /* Automatyzacje: karta i przykład bliżej siebie */
+ #automatyzacje .card{padding:20px}
+ #automatyzacje .card h3{margin-bottom:8px}
+ #automatyzacje .card p{margin-bottom:12px;font-size:16px;line-height:1.5}
+ #automatyzacje .card p.amt{font-size:26px}
+ #automatyzacje .card p.amt,#cennik .card p.amt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+ .prices .amt small{margin:0;font-size:16px}
+ #automatyzacje .card .meta p{margin:0}
+ #automatyzacje .meta{padding-top:12px}
+ .p3.with-qr>.qr{padding:4px 0 0}
+ .qr-in{padding:12px 12px 48px}
+ .qr-in>div,.qr-tel>div{gap:10px}
+ .qr-tel>div{padding-bottom:12px}
+ .qr-box{margin-top:5px;padding:8px 11px}
+ .qr figcaption{margin-top:12px}
+ .prices-after .promo{line-height:1.55}
+ .prices-after .btn{margin-top:2px}
+ /* O mnie, realizacje, kontakt */
+ #o-mnie .about p{font-size:17px;line-height:1.55;margin:0}
+ .aboutimg{margin-top:14px;aspect-ratio:3/2;object-fit:cover;object-position:50% 20%}
+ .work-img{aspect-ratio:16/9}
+ .work-img img{object-position:50% 0}
+ .work .work-soon{margin-bottom:0}.work .work-tag{letter-spacing:.05em}
+ .demo{gap:28px}
+ .contact{gap:28px}
+ .person{margin-top:18px}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -1007,7 +1056,6 @@ section,footer{border-top:0!important}
     </div>
     <figcaption><strong>Ejemplo</strong> de cómo funciona la «Respuesta rápida»</figcaption>
   </figure>
-    <p class="soonline"><span class="soon">Próximamente</span><span><strong>Recordatorios de citas</strong>: un SMS al cliente el día antes.</span><span><strong>Asistente de e-mail</strong>: la IA prepara las respuestas y tú haces clic en «enviar».</span></p>
   </div>
   <div class="prices-after">
     <p class="promo"><strong>Paquete inicial:</strong> web de una página y «Respuesta rápida» juntas desde <strong>1&nbsp;990&nbsp;zł</strong> en lugar de 2&nbsp;180&nbsp;zł, más 59&nbsp;zł/mes.</p>
@@ -1021,7 +1069,6 @@ section,footer{border-top:0!important}
   <div>
     <h2><span class="blue">Un asistente de IA</span> que responde por <span class="gold">ti</span></h2>
     <p class="sub" style="margin-bottom:0">Ya no pierdes a los clientes que escriben fuera de horario. El asistente conoce tus precios y servicios, responde a las preguntas y pide los datos de contacto. Por la mañana tienes las consultas listas para devolver la llamada. Todo lo que dice lo acordamos juntos antes de ponerlo en marcha.</p>
-    <p class="try-demo"><a class="btn line" href="https://salon-demo.jdstudio.pl" target="_blank" rel="noopener">Pruébalo en vivo: demo de un salón (en polaco)</a><small>Empresa de ejemplo. No introduzcas datos reales.<br>La demo muestra la versión ampliada, con calendario y reserva de citas por el propio cliente. Presupuesto personalizado.</small></p>
   </div>
   <div class="phone" role="img" aria-label="Ejemplo de conversación de un cliente con el asistente de IA de una peluquería">
     <small>Ejemplo: peluquería, 22:15</small>
@@ -1465,7 +1512,7 @@ es: {
   <p class="sub">Páginas que he preparado para negocios locales.</p>
   <div class="works">
     <!-- Nowa realizacja: skopiuj cały blok <article class="card work">…</article> i podmień obraz i teksty. Gdy strona działa, zamiast <p class="work-soon"> wstaw <a class="work-link" href="adres" target="_blank" rel="noopener">Zobacz stronę →</a> -->
-    <article class="card work work-main">
+    <article class="card work">
       <div class="work-img"><img src="/img/realizacja-prosport-leszno.d2b9d22c.webp" width="960" height="600" alt="Página de ProSport Leszno: entrenamiento funcional y motor, vista de escritorio" loading="lazy" decoding="async"></div>
       <div class="work-body"><p class="work-tag">Deporte · entrenamiento funcional y motor</p><h3>ProSport Leszno</h3><p>Un centro de entrenamiento necesitaba una web que muestre sus pruebas VALD e invite a un primer entrenamiento. La hice con servicios, galería, vídeos y reserva del entrenamiento INTRO.</p><p class="work-soon">La página se lanza pronto</p></div>
     </article>
@@ -1473,7 +1520,6 @@ es: {
       <div class="work-img"><img src="/img/realizacja-lemon-pizza.411bdc09.webp" width="960" height="600" alt="Página de Lemon Pizza: pizzería móvil de Leszno, vista de escritorio" loading="lazy" decoding="async"></div>
       <div class="work-body"><p class="work-tag">Gastronomía · pizzería móvil</p><h3>Lemon Pizza</h3><p>Una pizzería que va a eventos necesitaba una web donde el cliente pida fecha al momento. La hice en 3 idiomas: paquetes, carta, galería y formulario de consulta.</p><p class="work-soon">La página se lanza pronto</p></div>
     </article>
-    <article class="card work work-next"><div class="work-body"><h3>Tu negocio puede ser el siguiente</h3><p>Te preparo una muestra gratuita de tu página. Decides cuando la veas.</p><a class="btn" href="#kontakt">Quiero una muestra gratuita</a></div></article>
   </div>
 </div></section>
 
@@ -1481,36 +1527,38 @@ es: {
   <h2>Precios <span class="blue">claros</span></h2>
   <p class="sub">Precios finales, sin costes ocultos. Antes de decidir, recibes una muestra gratuita de tu página.</p>
   <div class="prices p5">
-    <div class="card"><h3>Automatización a medida</h3><p class="amt">desde 1&nbsp;490&nbsp;zł</p><p>Creada desde cero según tu forma de trabajar, por ejemplo todas las consultas en una sola tabla o presupuestos con tu plantilla. Te doy el precio exacto tras una conversación, antes de empezar.</p><div class="meta"><p class="note">¿Buscas algo más sencillo? La «Respuesta rápida», ya preparada, cuesta desde 690&nbsp;zł + 59&nbsp;zł/mes. <a href="#automatyzacje">Mira qué hace</a></p></div></div>
-    <div class="card"><h3>Asistente de IA en tu web</h3><p class="amt">desde 990&nbsp;zł<small>+ 79&nbsp;zł/mes</small></p><p>Entrenado con tu lista de precios y las preguntas de tus clientes. Responde 24/7, recoge el nombre y el teléfono y envía las consultas a tu e-mail. La suscripción incluye los costes de IA y los ajustes de las respuestas.</p></div>
-    <div class="card"><h3>Web de una página</h3><p class="amt">desde 1&nbsp;490&nbsp;zł</p><p>Una sola página con scroll: servicios, lista de precios, galería, opiniones, mapa para llegar, botones «Llamar» y WhatsApp, formulario de contacto y versión para móvil. Te ayudo con los textos y las fotos.</p><div class="meta"><p class="for">Plazo: hasta 7 días</p></div></div>
-    <div class="card"><h3>Web de empresa</h3><p class="amt">desde 2&nbsp;990&nbsp;zł</p><p>Hasta 5 subpáginas (p. ej. servicios, precios, galería, sobre nosotros, contacto), todo lo del paquete Web de una página, Google Maps y perfil de empresa en Google, política de privacidad.</p><div class="meta"><p class="for">Plazo: hasta 14 días</p><p class="note">Cada versión en otro idioma: +490&nbsp;zł</p></div></div>
-    <div class="card"><h3>Mantenimiento de la web</h3><p class="amt">49&nbsp;zł/mes<small>o 490&nbsp;zł/año (2 meses gratis)</small></p><p>Dominio, hosting, certificado SSL, copia de seguridad, comprobación de que la página y el formulario funcionan, pequeños cambios de hasta 30 min al mes (precios, horarios, una foto, un aviso). Respuesta en 2 días laborables.</p><div class="meta"><p class="note">Los cambios mayores los presupuesto aparte, desde 150&nbsp;zł.</p></div></div>
+    <div class="card"><h3>Automatización a medida</h3><p class="amt">desde 1&nbsp;490&nbsp;zł</p><p>Creada desde cero según tu forma de trabajar. Te doy el precio exacto tras una conversación.</p><div class="meta"><p class="for">Plazo: lo acordamos antes de empezar</p></div></div>
+    <div class="card"><h3>Asistente de IA en tu web</h3><p class="amt">desde 990&nbsp;zł<small>+ 79&nbsp;zł/mes</small></p><p>Responde a tus clientes 24/7 y te envía sus consultas. La suscripción incluye los costes de IA y los ajustes de las respuestas.</p><div class="meta"><p class="for">Plazo: lo acordamos antes de empezar</p></div></div>
+    <div class="card"><h3>Web de una página</h3><p class="amt">desde 1&nbsp;490&nbsp;zł</p><p>Una sola página con scroll: servicios, precios, galería y contacto. Te ayudo con los textos y las fotos.</p><div class="meta"><p class="for">Plazo: hasta 7 días</p></div></div>
+    <div class="card"><h3>Web de empresa</h3><p class="amt">desde 2&nbsp;990&nbsp;zł</p><p>Hasta 5 subpáginas. Todo lo de la Web de una página, más perfil de empresa en Google y política de privacidad.</p><div class="meta"><p class="for">Plazo: hasta 14 días</p></div></div>
+    <div class="card"><h3>Mantenimiento de la web</h3><p class="amt">49&nbsp;zł/mes<small>o 490&nbsp;zł/año (2 meses gratis)</small></p><p>Dominio, hosting, copia de seguridad y pequeños cambios de hasta 30 min al mes.</p><div class="meta"><p class="for">Respuesta: en 2 días laborables</p></div></div>
   </div>
   <div class="prices-after">
-    <p class="pline">Webs más grandes, tiendas online, agentes de IA y proyectos de automatización más grandes: presupuesto a medida tras una conversación.</p>
     <p class="promo"><strong>Para empezar:</strong> <strong>−20%</strong> para mis 6 primeros clientes a cambio de una opinión y permiso para mostrar la página en mi portfolio.</p>
-    <p class="fine">El plazo cuenta desde que recibo los textos y las fotos. Los plazos indicados se refieren al alcance básico. Los precios son finales. Pago: 50% antes de empezar, 50% antes de publicar. Si lo necesitas, emito un recibo.</p>
+    <details class="terms"><summary>Detalles y condiciones</summary><ul>
+      <li><strong>Pago:</strong> 50% antes de empezar, 50% antes de publicar. Los precios son finales. Si lo necesitas, emito un recibo.</li>
+      <li><strong>Plazos:</strong> cuentan desde que recibo los textos y las fotos, para el alcance básico.</li>
+      <li><strong>Cada versión en otro idioma:</strong> +490&nbsp;zł.</li>
+      <li><strong>Cambios mayores en una web terminada:</strong> los presupuesto aparte, desde 150&nbsp;zł.</li>
+      <li><strong>Webs más grandes, tiendas online, agentes de IA y proyectos de automatización más grandes:</strong> presupuesto a medida tras una conversación.</li>
+      <li><strong>Automatización a medida:</strong> por ejemplo, todas las consultas en una sola tabla o presupuestos con tu plantilla. Conoces el precio exacto antes de empezar.</li>
+      <li><strong>Asistente de IA:</strong> entrenado con tu lista de precios y las preguntas de tus clientes. Recoge el nombre y el teléfono y envía las consultas a tu e-mail.</li>
+      <li><strong>Web de una página:</strong> incluye también opiniones, mapa para llegar, botones «Llamar» y WhatsApp, formulario de contacto y versión para móvil.</li>
+      <li><strong>Web de empresa:</strong> por ejemplo, servicios, precios, galería, sobre nosotros y contacto en subpáginas separadas, más Google Maps.</li>
+      <li><strong>Mantenimiento:</strong> incluye también certificado SSL y comprobación de que la página y el formulario funcionan. Pequeños cambios: precios, horarios, una foto o un aviso.</li>
+    </ul></details>
     <a class="btn" href="#kontakt">Quiero una muestra gratuita</a>
   </div>
 </div></section>
 
-<style>.gw-h{font-size:clamp(24px,2.6vw,32px);margin:64px 0 24px}@media (max-width:640px){.gw-h{margin-top:48px}}</style>
 <section id="wspolpraca"><div class="wrap">
   <h2>Cómo <span class="gold">trabajamos</span></h2>
-  <p class="sub">Cuatro pasos sencillos. Gran parte del trabajo corre de mi cuenta.</p>
+  <p class="sub">Tres pasos sencillos. Gran parte del trabajo corre de mi cuenta.</p>
   <ol class="steps">
     <li><svg class="bd" aria-hidden="true"><rect class="fill" x="0" y="0" width="100%" height="100%" rx="18" ry="18" pathLength="100"/><rect class="head" x="0" y="0" width="100%" height="100%" rx="18" ry="18" pathLength="100"/></svg><h3>Conversación</h3><p>Conozco a qué te dedicas y qué te quita más tiempo.</p></li>
     <li><svg class="bd" aria-hidden="true"><rect class="fill" x="0" y="0" width="100%" height="100%" rx="18" ry="18" pathLength="100"/><rect class="head" x="0" y="0" width="100%" height="100%" rx="18" ry="18" pathLength="100"/></svg><h3>Propuesta</h3><p>Te propongo una automatización y te doy su precio exacto. Si necesitas una web, preparo una muestra gratuita. Decides después.</p></li>
-    <li><svg class="bd" aria-hidden="true"><rect class="fill" x="0" y="0" width="100%" height="100%" rx="18" ry="18" pathLength="100"/><rect class="head" x="0" y="0" width="100%" height="100%" rx="18" ry="18" pathLength="100"/></svg><h3>Puesta en marcha</h3><p>Configuro la automatización y la probamos juntos. Si hay web, me encargo también del dominio y el hosting.</p></li>
-    <li><svg class="bd" aria-hidden="true"><rect class="fill" x="0" y="0" width="100%" height="100%" rx="18" ry="18" pathLength="100"/><rect class="head" x="0" y="0" width="100%" height="100%" rx="18" ry="18" pathLength="100"/></svg><h3>Consultas</h3><p>Las consultas de tus clientes llegan directamente a tu teléfono y e-mail.</p></li>
+    <li><svg class="bd" aria-hidden="true"><rect class="fill" x="0" y="0" width="100%" height="100%" rx="18" ry="18" pathLength="100"/><rect class="head" x="0" y="0" width="100%" height="100%" rx="18" ry="18" pathLength="100"/></svg><h3>Puesta en marcha</h3><p>Configuro la automatización y la probamos juntos. Si hay web, me encargo también del dominio y el hosting. Después sigo ayudando, corrigiendo y mejorando lo que hemos construido juntos.</p></li>
   </ol>
-  <h3 class="gw-h">Lo que tienes <span class="gold">garantizado</span></h3>
-  <div class="grid gw">
-    <div class="card"><h3>Precio y plazo antes de empezar</h3><p>Los conoces antes de arrancar. Sin recargos ni sorpresas por el camino.</p></div>
-    <div class="card"><h3>Empezamos por una sola cosa</h3><p>Primero una automatización o una web. Añadimos más cuando veas el resultado.</p></div>
-    <div class="card"><h3>No desaparezco tras el lanzamiento</h3><p>Después sigo ayudando, corrigiendo y mejorando lo que hemos construido juntos.</p></div>
-  </div>
 </div></section>
 
 <!-- faq:start (generuje _narzedzia/faq/faq.py) -->
