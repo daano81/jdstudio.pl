@@ -856,6 +856,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* 2026-12-23: tło gradientu sięga niżej niż linia tekstu, żeby nie ucinało dołu liter (J, Ą, p, g) */
 .gold,.blue{padding-bottom:.24em;margin-bottom:-.24em}
 </style>
+<style>
+/* 2026-12-23: komputer – nagłówki sekcji w jednej linii, pojedyncze słowo nie spada niżej */
+@media (min-width:1024px){#szybka-odpowiedz h2{max-width:none}}
+</style>
 </head>
 <body>
 <header><div class="wrap">
