@@ -723,22 +723,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   },
   {
    "@type": "Question",
-   "name": "¿Y si el asistente de IA responde mal a un cliente?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Antes de ponerlo en marcha acordamos juntos las reglas y las respuestas, y lo probamos con preguntas reales de tus clientes. Si luego hay que corregir algo, lo hago dentro de la suscripción. Cuando el asistente no sabe la respuesta, no se la inventa: pide al cliente que se ponga en contacto contigo."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "¿Tengo que saber de tecnología?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Lo configuro todo yo y luego te enseño paso a paso cómo usarlo. Si algo no está claro, me llamas o me escribes."
-   }
-  },
-  {
-   "@type": "Question",
    "name": "¿Están seguros los datos de mis clientes?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -759,38 +743,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Una web de una página, hasta 7 días; una web de empresa, hasta 14 días. El plazo cuenta desde que recibo los textos y las fotos y se refiere al alcance básico. La muestra gratuita la recibes antes, sin pagar nada."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "¿Necesito tener los textos y las fotos?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Te ayudo con los textos y las fotos. Basta con que me cuentes sobre tu negocio, tus servicios y precios, y yo preparo el contenido. Tus propias fotos (del local, de tu trabajo, del equipo) siempre funcionan mejor, así que si las tienes, envíalas."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "¿Qué pasa con el dominio y el hosting?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Me encargo yo. El dominio, el hosting, el certificado SSL y la copia de seguridad están incluidos en el mantenimiento (49 zł/mes o 490 zł/año). Si ya tienes un dominio, dímelo en la conversación y decidimos qué hacer con él."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "¿Puedo cambiar yo mismo los precios y el horario?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No hace falta. Con el mantenimiento hago yo los pequeños cambios: precios, horarios, una foto o un aviso, hasta 30 minutos al mes. Basta con un SMS, WhatsApp o e-mail; respondo en 2 días laborables. Los cambios mayores los presupuesto aparte, desde 150 zł."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "¿Y si no me gusta la muestra?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "La muestra es gratuita y sin compromiso. Puedes decirme qué cambiar o dejarlo sin pagar nada. Los detalles y el pago los acordamos solo cuando la muestra te guste."
    }
   },
   {
@@ -950,16 +902,18 @@ section,footer{border-top:0!important}
  .herobg .hero>*{position:relative;z-index:2}
  .herobg .hero h1{margin-top:28px}
  .shot{order:1;align-self:flex-end;width:92vw;margin:36px -24px 0 0;height:clamp(170px,27vh,250px)}
- .shot .bgimg{height:100%;aspect-ratio:auto;object-position:50% 8%;--bo:.55;opacity:.55;-webkit-mask-image:linear-gradient(to right,transparent,#000 25%);mask-image:linear-gradient(to right,transparent,#000 25%)}
+ .shot .bgimg{height:100%;aspect-ratio:auto;object-position:50% 8%;--bo:.85;opacity:.85;-webkit-mask-image:linear-gradient(to right,transparent,#000 25%);mask-image:linear-gradient(to right,transparent,#000 25%)}
  .herobg .hero .ticks{order:2;margin-top:28px}
 }
 /* sekcja Automatyzacje: ekran z przykładem obok karty „Szybka odpowiedź” */
 .p3.with-qr{grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
-.p3.with-qr>.card{grid-column:span 6}
+.p3.with-qr>.soonline{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin:0;padding:18px 24px;border:1px solid var(--line);border-radius:22px;color:var(--muted);font-size:16px;line-height:1.5}
+.soonline strong{color:var(--ink)}
+#automatyzacje .soonline .soon{align-self:center;margin:0}
 .p3.with-qr>.card:first-child{grid-column:span 5}
 .p3.with-qr>.qr{grid-column:span 7;align-self:center;padding:6px 0 14px 14px}
 @media (max-width:1100px){.p3.with-qr>.card:first-child,.p3.with-qr>.qr{grid-column:1/-1}.p3.with-qr>.qr{width:100%;max-width:680px;justify-self:center;padding:16px 0}}
-@media (max-width:700px){.p3.with-qr{grid-template-columns:minmax(0,1fr)}.p3.with-qr>.card,.p3.with-qr>.card:first-child,.p3.with-qr>.qr{grid-column:1}}
+@media (max-width:700px){.p3.with-qr{grid-template-columns:minmax(0,1fr)}.p3.with-qr>.card:first-child,.p3.with-qr>.qr{grid-column:1}.p3.with-qr>.soonline{padding:18px;align-items:flex-start;flex-direction:column}#automatyzacje .soonline .soon{align-self:flex-start}}
 
 /* ekran „Szybka odpowiedź” (sam HTML/CSS) */
 .qr{position:relative;margin:0;min-width:0;font-size:14px;line-height:1.45;text-align:left}
@@ -1010,11 +964,11 @@ section,footer{border-top:0!important}
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="JDStudio.pl, web y automatización con IA"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="Logotipo de JDStudio.pl"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Anillo alrededor del logotipo JD"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Automation</small></div></a>
-  <nav><a href="#automatyzacje">Automatizaciones</a><a href="#branze">Tu sector</a><a href="#oferta">Servicios</a><a href="#realizacje">Proyectos</a><a href="#cennik">Precios</a><a href="#o-mnie">Sobre mí</a><a href="#faq">FAQ</a><a class="btn sm" href="#kontakt">Hablemos</a></nav>
+  <nav><a href="#automatyzacje">Automatizaciones</a><a href="#o-mnie">Sobre mí</a><a href="#branze">Tu sector</a><a href="#realizacje">Proyectos</a><a href="#cennik">Precios</a><a href="#faq">FAQ</a><a class="btn sm" href="#kontakt">Hablemos</a></nav>
   <div class="lang" aria-label="Idioma"><a href="/" hreflang="pl" lang="pl">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es" aria-current="page">ES</a></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Menú"><span></span><span></span><span></span></button>
 </div>
-<nav class="tabs" id="menu-mob" aria-label="Menú"><a href="#automatyzacje">Automatizaciones</a><a href="#branze">Tu sector</a><a href="#oferta">Servicios</a><a href="#realizacje">Proyectos</a><a href="#cennik">Precios</a><a href="#o-mnie">Sobre mí</a><a href="#faq">FAQ</a></nav></header>
+<nav class="tabs" id="menu-mob" aria-label="Menú"><a href="#automatyzacje">Automatizaciones</a><a href="#o-mnie">Sobre mí</a><a href="#branze">Tu sector</a><a href="#realizacje">Proyectos</a><a href="#cennik">Precios</a><a href="#faq">FAQ</a></nav></header>
 
 <main id="top">
 <div class="herobg">
@@ -1053,8 +1007,7 @@ section,footer{border-top:0!important}
     </div>
     <figcaption><strong>Ejemplo</strong> de cómo funciona la «Respuesta rápida»</figcaption>
   </figure>
-    <div class="card"><h3>Recordatorios de citas</h3><p class="soon">Próximamente</p><p>El día antes de la cita, el cliente recibe un SMS y puede confirmarla o cancelarla. Menos huecos vacíos en tu agenda.</p><div class="meta"><p class="for">Para salones, consultas y talleres.</p></div></div>
-    <div class="card"><h3>Asistente de e-mail</h3><p class="soon">Próximamente</p><p>La IA lee los correos y prepara respuestas según tu lista de precios. Tú las revisas y haces clic en «enviar».</p><div class="meta"><p class="for">Para empresas que responden correos cada noche.</p></div></div>
+    <p class="soonline"><span class="soon">Próximamente</span><span><strong>Recordatorios de citas</strong>: un SMS al cliente el día antes.</span><span><strong>Asistente de e-mail</strong>: la IA prepara las respuestas y tú haces clic en «enviar».</span></p>
   </div>
   <div class="prices-after">
     <p class="promo"><strong>Paquete inicial:</strong> web de una página y «Respuesta rápida» juntas desde <strong>1&nbsp;990&nbsp;zł</strong> en lugar de 2&nbsp;180&nbsp;zł, más 59&nbsp;zł/mes.</p>
@@ -1076,6 +1029,13 @@ section,footer{border-top:0!important}
     <p class="msg in">¡Hola! El corte de mujer con lavado y peinado cuesta 35 €. ¿Quieres reservar cita?</p>
     <p class="msg out">Sí, el sábado por la mañana.</p>
     <p class="msg in">Genial. Dime tu nombre y número de teléfono, y la peluquería te confirmará la hora exacta.</p>
+  </div>
+</div></section>
+
+<section id="o-mnie"><div class="wrap about">
+  <div class="aboutl"><h2>Hola, soy <span class="gold">Jakub</span></h2><img class="aboutimg" alt="Jakub Danek" src="/img/jakub-o-mnie.404c72b8.webp" width="1000" height="750" loading="lazy" decoding="async"></div>
+  <div>
+    <p>Creo automatizaciones con IA y páginas web. Ayudo a los dueños de negocios a ahorrar tiempo y dinero: configuro automatizaciones que te pasan las consultas de tus clientes al instante y asistentes de IA que responden a sus preguntas, así se te escapan menos clientes y puedes centrarte en lo que de verdad importa. Respondo a cada mensaje en menos de 24 horas.</p>
   </div>
 </div></section>
 
@@ -1500,16 +1460,6 @@ es: {
 </script>
 <!-- branze:end -->
 
-<section id="oferta"><div class="wrap">
-  <h2>Qué puedes <span class="blue">conseguir</span> conmigo</h2>
-  <p class="sub">Empezamos por lo que más trabajo te quita. Añades el resto cuando veas el resultado.</p>
-  <div class="grid">
-    <div class="card"><h3>Agentes de IA y automatizaciones</h3><p>La consulta del formulario llega al instante a tu teléfono y el cliente recibe una confirmación. Otras tareas repetitivas las automatizo a medida.</p><p class="for">Para negocios a los que les falta tiempo para el papeleo.</p></div>
-    <div class="card"><h3>Asistente de IA en tu página</h3><p>Responde a tus clientes sobre precios, horarios y servicios, incluso cuando ya has cerrado, y recoge sus datos de contacto.</p><p class="for">Para negocios que responden una y otra vez a las mismas preguntas.</p></div>
-    <div class="card"><h3>Página web</h3><p>Clara, rápida y con buen aspecto en el móvil. Lista de precios, fotos, mapa para llegar, botón «Llamar» y formulario.</p><p class="for">Para negocios que no tienen página o la tienen anticuada.</p></div>
-  </div>
-</div></section>
-
 <section id="realizacje"><div class="wrap">
   <h2>Mis <span class="gold">proyectos</span></h2>
   <p class="sub">Páginas que he preparado para negocios locales.</p>
@@ -1563,13 +1513,6 @@ es: {
   </div>
 </div></section>
 
-<section id="o-mnie"><div class="wrap about">
-  <div class="aboutl"><h2>Hola, soy <span class="gold">Jakub</span></h2><img class="aboutimg" alt="Jakub Danek" src="/img/jakub-o-mnie.404c72b8.webp" width="1000" height="750" loading="lazy" decoding="async"></div>
-  <div>
-    <p>Creo automatizaciones con IA y páginas web. Ayudo a los dueños de negocios a ahorrar tiempo y dinero: configuro automatizaciones que te pasan las consultas de tus clientes al instante y asistentes de IA que responden a sus preguntas, así se te escapan menos clientes y puedes centrarte en lo que de verdad importa. Respondo a cada mensaje en menos de 24 horas.</p>
-  </div>
-</div></section>
-
 <!-- faq:start (generuje _narzedzia/faq/faq.py) -->
 <section id="faq"><div class="wrap">
   <p class="kicker">Preguntas y respuestas</p>
@@ -1578,15 +1521,9 @@ es: {
   <div class="faq">
     <details><summary>¿Cuánto cuesta una automatización?</summary><p>Depende de si eliges un servicio ya preparado o algo hecho solo para ti. La «Respuesta rápida», ya preparada, cuesta desde 690&nbsp;zł + 59&nbsp;zł/mes: la consulta del formulario llega al instante a tu teléfono y el cliente recibe un e-mail que confirma que ha llegado. Una automatización a medida, creada desde cero según tu forma de trabajar, cuesta desde 1&nbsp;490&nbsp;zł, y te doy el precio exacto tras una conversación, antes de empezar. Los proyectos más grandes y los agentes de IA llevan presupuesto aparte. Los recordatorios de citas y el asistente de e-mail estarán disponibles próximamente.</p></details>
     <details><summary>¿Cómo funciona el asistente de IA?</summary><p>Es una ventana de chat en tu web que conoce tus precios, servicios y horarios. Responde a los clientes a cualquier hora, recoge su nombre y teléfono y envía la consulta a tu e-mail. Lo que dice lo acordamos juntos antes de ponerlo en marcha. Cuesta desde 990&nbsp;zł + 79&nbsp;zł/mes (la suscripción incluye los costes de IA y los ajustes de las respuestas). La ventana «Preguntas rápidas» en la esquina de jdstudio.pl muestra respuestas preparadas; no es un asistente de IA.</p></details>
-    <details><summary>¿Y si el asistente de IA responde mal a un cliente?</summary><p>Antes de ponerlo en marcha acordamos juntos las reglas y las respuestas, y lo probamos con preguntas reales de tus clientes. Si luego hay que corregir algo, lo hago dentro de la suscripción. Cuando el asistente no sabe la respuesta, no se la inventa: pide al cliente que se ponga en contacto contigo.</p></details>
-    <details><summary>¿Tengo que saber de tecnología?</summary><p>No. Lo configuro todo yo y luego te enseño paso a paso cómo usarlo. Si algo no está claro, me llamas o me escribes.</p></details>
     <details><summary>¿Están seguros los datos de mis clientes?</summary><p>Sí. El asistente y las automatizaciones recogen solo los datos realmente necesarios, por ejemplo el nombre y el teléfono para devolver la llamada. Lo configuro todo conforme al RGPD y en tus propias cuentas, así que los datos se quedan contigo. No los vendo ni los comparto con nadie.</p></details>
     <details><summary>¿Cuánto cuesta una página web?</summary><p>Una web de una página cuesta desde 1&nbsp;490&nbsp;zł, y una web de empresa de hasta 5 subpáginas desde 2&nbsp;990&nbsp;zł. Cada versión en otro idioma: +490&nbsp;zł. Asistente de IA en tu web: desde 990&nbsp;zł + 79&nbsp;zł/mes. «Respuesta rápida» (las consultas del formulario, al instante en tu móvil): desde 690&nbsp;zł + 59&nbsp;zł/mes. Automatización a medida: desde 1&nbsp;490&nbsp;zł. Mantenimiento: 49&nbsp;zł/mes o 490&nbsp;zł/año. Los precios son finales, sin costes ocultos. Pagas el 50% antes de empezar y el 50% antes de publicar.</p></details>
     <details><summary>¿Cuánto se tarda?</summary><p>Una web de una página, hasta 7 días; una web de empresa, hasta 14 días. El plazo cuenta desde que recibo los textos y las fotos y se refiere al alcance básico. La muestra gratuita la recibes antes, sin pagar nada.</p></details>
-    <details><summary>¿Necesito tener los textos y las fotos?</summary><p>No. Te ayudo con los textos y las fotos. Basta con que me cuentes sobre tu negocio, tus servicios y precios, y yo preparo el contenido. Tus propias fotos (del local, de tu trabajo, del equipo) siempre funcionan mejor, así que si las tienes, envíalas.</p></details>
-    <details><summary>¿Qué pasa con el dominio y el hosting?</summary><p>Me encargo yo. El dominio, el hosting, el certificado SSL y la copia de seguridad están incluidos en el mantenimiento (49&nbsp;zł/mes o 490&nbsp;zł/año). Si ya tienes un dominio, dímelo en la conversación y decidimos qué hacer con él.</p></details>
-    <details><summary>¿Puedo cambiar yo mismo los precios y el horario?</summary><p>No hace falta. Con el mantenimiento hago yo los pequeños cambios: precios, horarios, una foto o un aviso, hasta 30 minutos al mes. Basta con un SMS, WhatsApp o e-mail; respondo en 2 días laborables. Los cambios mayores los presupuesto aparte, desde 150&nbsp;zł.</p></details>
-    <details><summary>¿Y si no me gusta la muestra?</summary><p>La muestra es gratuita y sin compromiso. Puedes decirme qué cambiar o dejarlo sin pagar nada. Los detalles y el pago los acordamos solo cuando la muestra te guste.</p></details>
     <details><summary>¿Emites factura?</summary><p>Emito un recibo (rachunek), no una factura con IVA. Los precios de esta web son finales.</p></details>
   </div>
 </div></section>
@@ -1774,7 +1711,7 @@ document.getElementById('f').addEventListener('submit',function(ev){
   });
 })();
 (function(){
-  var ids=['automatyzacje','ai','branze','oferta','realizacje','cennik','wspolpraca','o-mnie','faq','kontakt'],links=document.querySelectorAll('header nav a[href^="#"]:not(.btn)'),tabs=document.querySelector('.tabs');
+  var ids=['automatyzacje','ai','o-mnie','branze','realizacje','cennik','wspolpraca','faq','kontakt'],links=document.querySelectorAll('header nav a[href^="#"]:not(.btn)'),tabs=document.querySelector('.tabs');
   if(!('IntersectionObserver' in window))return;
   function setActive(id){
     links.forEach(function(a){

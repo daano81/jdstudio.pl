@@ -91,8 +91,8 @@ FAQ = {
   ]),
 }
 
-# Kolejność na stronach głównych: automatyzacje i asystent przed stronami. Strona Leszno (o stronach WWW) ma kolejność z listy FAQ.
-KOLEJNOSC = [7, 6, 11, 10, 9, 0, 1, 2, 3, 4, 5, 8]
+# Strony główne: 6 najważniejszych pytań (numery z listy FAQ, liczone od 0), automatyzacje i asystent przed stronami. Strona Leszno pokazuje całą listę.
+KOLEJNOSC = [7, 6, 9, 0, 1, 8]
 def pytania(lang, url):
     it = FAQ[lang]['items']
     return it if 'leszno' in url else [it[i] for i in KOLEJNOSC]

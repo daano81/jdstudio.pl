@@ -724,22 +724,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   },
   {
    "@type": "Question",
-   "name": "Co jeśli asystent AI odpowie klientowi źle?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Zanim go uruchomimy, razem ustalamy zasady i odpowiedzi, a potem testujemy go na prawdziwych pytaniach Twoich klientów. Jeśli później coś trzeba poprawić, robię to w ramach abonamentu. Gdy asystent nie zna odpowiedzi, nie zgaduje, tylko prosi klienta o kontakt z Tobą."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Czy muszę znać się na technologii?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Nie. Wszystko ustawiam za Ciebie, a potem pokazuję krok po kroku, jak z tego korzystać. Jeśli coś będzie niejasne, po prostu dzwonisz albo piszesz."
-   }
-  },
-  {
-   "@type": "Question",
    "name": "Czy dane moich klientów są bezpieczne?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -760,38 +744,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Wizytówkę robię do 7 dni, stronę firmową do 14 dni. Czas liczę od otrzymania tekstów i zdjęć, a terminy dotyczą podstawowego zakresu. Bezpłatną próbkę dostajesz wcześniej, zanim cokolwiek zapłacisz."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Czy muszę mieć gotowe teksty i zdjęcia?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Nie. Pomagam z tekstami i zdjęciami. Wystarczy, że opowiesz mi o swojej firmie, usługach i cenach, a ja przygotuję z tego treść strony. Twoje własne zdjęcia (np. wnętrza, realizacji, zespołu) zawsze działają najlepiej, więc jeśli je masz, warto je wysłać."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Co z domeną i hostingiem?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Załatwiam je za Ciebie. Domena, hosting, certyfikat SSL i kopia zapasowa są w opiece nad stroną (49 zł/mies. lub 490 zł/rok). Jeśli masz już domenę, powiedz o tym na rozmowie, ustalimy, co z nią zrobić."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Czy mogę sam zmieniać ceny i godziny otwarcia?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Nie musisz. W opiece nad stroną drobne zmiany robię ja: ceny, godziny, zdjęcie albo komunikat, do 30 minut w miesiącu. Wystarczy SMS, WhatsApp lub e-mail, odpowiadam w ciągu 2 dni roboczych. Większe zmiany wyceniam osobno, od 150 zł."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Co jeśli próbka strony mi się nie spodoba?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Próbka jest bezpłatna i do niczego nie zobowiązuje. Możesz powiedzieć, co zmienić, albo zrezygnować i nic nie płacisz. Szczegóły i płatność ustalamy dopiero wtedy, gdy próbka Ci się spodoba."
    }
   },
   {
@@ -951,16 +903,18 @@ section,footer{border-top:0!important}
  .herobg .hero>*{position:relative;z-index:2}
  .herobg .hero h1{margin-top:28px}
  .shot{order:1;align-self:flex-end;width:92vw;margin:36px -24px 0 0;height:clamp(170px,27vh,250px)}
- .shot .bgimg{height:100%;aspect-ratio:auto;object-position:50% 8%;--bo:.55;opacity:.55;-webkit-mask-image:linear-gradient(to right,transparent,#000 25%);mask-image:linear-gradient(to right,transparent,#000 25%)}
+ .shot .bgimg{height:100%;aspect-ratio:auto;object-position:50% 8%;--bo:.85;opacity:.85;-webkit-mask-image:linear-gradient(to right,transparent,#000 25%);mask-image:linear-gradient(to right,transparent,#000 25%)}
  .herobg .hero .ticks{order:2;margin-top:28px}
 }
 /* sekcja Automatyzacje: ekran z przykładem obok karty „Szybka odpowiedź” */
 .p3.with-qr{grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
-.p3.with-qr>.card{grid-column:span 6}
+.p3.with-qr>.soonline{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin:0;padding:18px 24px;border:1px solid var(--line);border-radius:22px;color:var(--muted);font-size:16px;line-height:1.5}
+.soonline strong{color:var(--ink)}
+#automatyzacje .soonline .soon{align-self:center;margin:0}
 .p3.with-qr>.card:first-child{grid-column:span 5}
 .p3.with-qr>.qr{grid-column:span 7;align-self:center;padding:6px 0 14px 14px}
 @media (max-width:1100px){.p3.with-qr>.card:first-child,.p3.with-qr>.qr{grid-column:1/-1}.p3.with-qr>.qr{width:100%;max-width:680px;justify-self:center;padding:16px 0}}
-@media (max-width:700px){.p3.with-qr{grid-template-columns:minmax(0,1fr)}.p3.with-qr>.card,.p3.with-qr>.card:first-child,.p3.with-qr>.qr{grid-column:1}}
+@media (max-width:700px){.p3.with-qr{grid-template-columns:minmax(0,1fr)}.p3.with-qr>.card:first-child,.p3.with-qr>.qr{grid-column:1}.p3.with-qr>.soonline{padding:18px;align-items:flex-start;flex-direction:column}#automatyzacje .soonline .soon{align-self:flex-start}}
 
 /* ekran „Szybka odpowiedź” (sam HTML/CSS) */
 .qr{position:relative;margin:0;min-width:0;font-size:14px;line-height:1.45;text-align:left}
@@ -1011,11 +965,11 @@ section,footer{border-top:0!important}
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="JDStudio.pl, web and AI automation"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="Logo JDStudio.pl"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Pierścień wokół logo JD"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Automation</small></div></a>
-  <nav><a href="#automatyzacje">Automatyzacje</a><a href="#branze">Twoja branża</a><a href="#oferta">Oferta</a><a href="#realizacje">Realizacje</a><a href="#cennik">Cennik</a><a href="#o-mnie">O mnie</a><a href="#faq">FAQ</a><a class="btn sm" href="#kontakt">Umów rozmowę</a></nav>
+  <nav><a href="#automatyzacje">Automatyzacje</a><a href="#o-mnie">O mnie</a><a href="#branze">Twoja branża</a><a href="#realizacje">Realizacje</a><a href="#cennik">Cennik</a><a href="#faq">FAQ</a><a class="btn sm" href="#kontakt">Umów rozmowę</a></nav>
   <div class="lang" aria-label="Język"><a href="/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
-<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="#automatyzacje">Automatyzacje</a><a href="#branze">Twoja branża</a><a href="#oferta">Oferta</a><a href="#realizacje">Realizacje</a><a href="#cennik">Cennik</a><a href="#o-mnie">O mnie</a><a href="#faq">FAQ</a></nav></header>
+<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="#automatyzacje">Automatyzacje</a><a href="#o-mnie">O mnie</a><a href="#branze">Twoja branża</a><a href="#realizacje">Realizacje</a><a href="#cennik">Cennik</a><a href="#faq">FAQ</a></nav></header>
 
 <main id="top">
 <div class="herobg">
@@ -1054,12 +1008,11 @@ section,footer{border-top:0!important}
     </div>
     <figcaption><strong>Przykład działania</strong> usługi „Szybka odpowiedź”</figcaption>
   </figure>
-    <div class="card"><h3>Przypomnienia o wizytach</h3><p class="soon">Wkrótce</p><p>Dzień przed wizytą klient dostaje SMS i może ją potwierdzić albo odwołać. Mniej pustych okienek w grafiku.</p><div class="meta"><p class="for">Dla salonów, gabinetów i warsztatów.</p></div></div>
-    <div class="card"><h3>Asystent maili</h3><p class="soon">Wkrótce</p><p>AI czyta maile i przygotowuje odpowiedzi według Twojego cennika. Ty sprawdzasz i klikasz „wyślij”.</p><div class="meta"><p class="for">Dla firm, które co wieczór odpisują na maile.</p></div></div>
+    <p class="soonline"><span class="soon">Wkrótce</span><span><strong>Przypomnienia o wizytach</strong>: SMS do klienta dzień przed wizytą.</span><span><strong>Asystent maili</strong>: AI przygotowuje odpowiedzi, a Ty klikasz „wyślij”.</span></p>
   </div>
   <div class="prices-after">
     <p class="promo"><strong>Pakiet na start:</strong> strona Wizytówka i „Szybka odpowiedź” razem od <strong>1&nbsp;990&nbsp;zł</strong> zamiast 2&nbsp;180&nbsp;zł, plus 59&nbsp;zł/mies.</p>
-    <p class="fine">Pakiet nie łączy się ze zniżką −20%. Inną automatyzację, robioną na zamówienie, wyceniam po bezpłatnej rozmowie, od 1&nbsp;490&nbsp;zł.</p>
+    <p class="fine">Pakiet nie łączy się ze zniżką −20%. Inną automatyzację, robioną na zamówienie, wyceniam po bezpłatnej rozmowie, od 1&nbsp;490&nbsp;zł. <a href="/automatyzacje-ai-dla-firm">Więcej o automatyzacjach</a></p>
     <a class="btn" href="#kontakt">Porozmawiajmy o automatyzacji</a>
   </div>
 </div></section>
@@ -1068,7 +1021,7 @@ section,footer{border-top:0!important}
 <section id="ai"><div class="wrap demo">
   <div>
     <h2><span class="blue">Asystent AI</span>, który odpowiada za <span class="gold">Ciebie</span></h2>
-    <p class="sub" style="margin-bottom:0">Nie tracisz klientów, którzy piszą po godzinach. Asystent zna Twój cennik i usługi, odpowiada na pytania i prosi o kontakt. Rano dostajesz gotowe zapytania do oddzwonienia. Wszystko, co mówi, ustalamy razem przed uruchomieniem.</p>
+    <p class="sub" style="margin-bottom:0">Nie tracisz klientów, którzy piszą po godzinach. Asystent zna Twój cennik i usługi, odpowiada na pytania i prosi o kontakt. Rano dostajesz gotowe zapytania do oddzwonienia. Wszystko, co mówi, ustalamy razem przed uruchomieniem. <a href="/asystent-ai-na-strone">Więcej o asystencie AI</a></p>
     <p class="try-demo"><a class="btn line" href="https://salon-demo.jdstudio.pl" target="_blank" rel="noopener">Wypróbuj na żywo: demo salonu</a><small>Firma przykładowa. Nie wpisuj prawdziwych danych.<br>Demo pokazuje wersję rozszerzoną z kalendarzem i samodzielnym umawianiem wizyt. Wycena indywidualna.</small></p>
   </div>
   <div class="phone" role="img" aria-label="Przykładowa rozmowa klienta z asystentem AI salonu fryzjerskiego">
@@ -1077,6 +1030,13 @@ section,footer{border-top:0!important}
     <p class="msg in">Cześć! Strzyżenie damskie z myciem i stylizacją to 120 zł. Chcesz zarezerwować wizytę?</p>
     <p class="msg out">Tak, w sobotę rano.</p>
     <p class="msg in">Super. Podaj proszę imię i numer telefonu, a salon potwierdzi dokładną godzinę.</p>
+  </div>
+</div></section>
+
+<section id="o-mnie"><div class="wrap about">
+  <div class="aboutl"><h2>Cześć, jestem <span class="gold">Jakub</span></h2><img class="aboutimg" alt="Jakub Danek" src="/img/jakub-o-mnie.404c72b8.webp" width="1000" height="750" loading="lazy" decoding="async"></div>
+  <div>
+    <p>Tworzę automatyzacje AI i strony internetowe. Pomagam właścicielom firm zaoszczędzić czas i pieniądze: ustawiam automatyzacje, które od razu przekazują Ci zapytania klientów, i asystentów AI, którzy odpowiadają na ich pytania – więc mniej klientów Ci ucieka, a Ty zajmujesz się tym, co naprawdę ważne. Na każdą wiadomość odpowiadam w ciągu 24 godzin.</p>
   </div>
 </div></section>
 
@@ -1501,16 +1461,6 @@ es: {
 </script>
 <!-- branze:end -->
 
-<section id="oferta"><div class="wrap">
-  <h2>Co możesz u mnie <span class="blue">dostać</span></h2>
-  <p class="sub">Zaczynamy od jednej rzeczy, która najbardziej Cię odciąży. Kolejne dokładasz, gdy zobaczysz efekt.</p>
-  <div class="grid">
-    <div class="card"><h3>Agenci AI i automatyzacje</h3><p>Zapytanie z formularza trafia od razu na Twój telefon, a klient dostaje potwierdzenie. Inne powtarzalne zadania automatyzuję na zamówienie.</p><p class="for">Dla firm, którym brakuje czasu na papierologię.</p><p class="more"><a href="/automatyzacje-ai-dla-firm">Więcej o automatyzacjach →</a></p></div>
-    <div class="card"><h3>Asystent AI na stronie</h3><p>Odpowiada klientom na pytania o ceny, godziny i usługi, nawet gdy zamykasz salon, i zbiera ich dane do kontaktu.</p><p class="for">Dla firm, które ciągle odpowiadają na te same pytania.</p><p class="more"><a href="/asystent-ai-na-strone">Więcej o asystencie AI →</a></p></div>
-    <div class="card"><h3>Strona internetowa</h3><p>Czytelna, szybka i dobrze wyglądająca na telefonie. Cennik, zdjęcia, mapa dojazdu, przycisk „Zadzwoń” i formularz.</p><p class="for">Dla firm, które nie mają strony lub mają przestarzałą.</p><p class="more"><a href="/strony-internetowe-dla-firm">Więcej o stronach dla firm →</a></p></div>
-  </div>
-</div></section>
-
 <section id="realizacje"><div class="wrap">
   <h2>Moje <span class="gold">realizacje</span></h2>
   <p class="sub">Strony, które przygotowałem dla lokalnych firm.</p>
@@ -1539,7 +1489,7 @@ es: {
     <div class="card"><h3>Opieka nad stroną</h3><p class="amt">49&nbsp;zł/mies.<small>lub 490&nbsp;zł/rok (2 miesiące gratis)</small></p><p>Domena, hosting, certyfikat SSL, kopia zapasowa, pilnowanie czy strona i formularz działają, drobne zmiany do 30 min w miesiącu (ceny, godziny, zdjęcie, komunikat). Odpowiedź w ciągu 2 dni roboczych.</p><div class="meta"><p class="note">Większe zmiany wyceniam osobno, od 150&nbsp;zł.</p></div></div>
   </div>
   <div class="prices-after">
-    <p class="pline">Większe strony, sklepy, agenci AI i większe wdrożenia automatyzacji: wycena indywidualna po rozmowie.</p>
+    <p class="pline">Większe strony, sklepy, agenci AI i większe wdrożenia automatyzacji: wycena indywidualna po rozmowie. <a href="/strony-internetowe-dla-firm">Więcej o stronach dla firm</a></p>
     <p class="promo"><strong>Na start:</strong> pierwszym 6 klientom <strong>−20%</strong> w zamian za opinię i zgodę na pokazanie strony w portfolio.</p>
     <p class="fine">Czas realizacji liczę od otrzymania tekstów i zdjęć. Podane terminy dotyczą podstawowego zakresu. Ceny są cenami końcowymi. Płatność: 50% przed rozpoczęciem prac, 50% przed publikacją. Na życzenie wystawiam rachunek.</p>
     <a class="btn" href="#kontakt">Chcę bezpłatną próbkę</a>
@@ -1564,13 +1514,6 @@ es: {
   </div>
 </div></section>
 
-<section id="o-mnie"><div class="wrap about">
-  <div class="aboutl"><h2>Cześć, jestem <span class="gold">Jakub</span></h2><img class="aboutimg" alt="Jakub Danek" src="/img/jakub-o-mnie.404c72b8.webp" width="1000" height="750" loading="lazy" decoding="async"></div>
-  <div>
-    <p>Tworzę automatyzacje AI i strony internetowe. Pomagam właścicielom firm zaoszczędzić czas i pieniądze: ustawiam automatyzacje, które od razu przekazują Ci zapytania klientów, i asystentów AI, którzy odpowiadają na ich pytania – więc mniej klientów Ci ucieka, a Ty zajmujesz się tym, co naprawdę ważne. Na każdą wiadomość odpowiadam w ciągu 24 godzin.</p>
-  </div>
-</div></section>
-
 <!-- faq:start (generuje _narzedzia/faq/faq.py) -->
 <section id="faq"><div class="wrap">
   <p class="kicker">Pytania i odpowiedzi</p>
@@ -1579,15 +1522,9 @@ es: {
   <div class="faq">
     <details><summary>Ile kosztuje automatyzacja?</summary><p>Zależy, czy wybierasz gotową usługę, czy coś robionego specjalnie dla Ciebie. Gotowa „Szybka odpowiedź” kosztuje od 690&nbsp;zł + 59&nbsp;zł/mies.: zapytanie z formularza od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła. Automatyzacja na zamówienie, przygotowana od zera pod Twój sposób pracy, kosztuje od 1&nbsp;490&nbsp;zł, a dokładną cenę podaję po rozmowie, zanim zaczniemy. Większe wdrożenia i agentów AI wyceniam indywidualnie. Przypomnienia o wizytach i asystent maili będą dostępne wkrótce.</p></details>
     <details><summary>Jak działa asystent AI na stronie?</summary><p>To okienko czatu na Twojej stronie, które zna Twój cennik, usługi i godziny. Odpowiada klientom o każdej porze, zbiera imię i telefon i wysyła zapytanie na Twój e-mail. To, co mówi, ustalamy razem przed uruchomieniem. Kosztuje od 990&nbsp;zł + 79&nbsp;zł/mies. (abonament obejmuje koszty AI i poprawki odpowiedzi). Okienko „Szybkie pytania” w rogu strony jdstudio.pl to gotowe odpowiedzi, nie asystent AI.</p></details>
-    <details><summary>Co jeśli asystent AI odpowie klientowi źle?</summary><p>Zanim go uruchomimy, razem ustalamy zasady i odpowiedzi, a potem testujemy go na prawdziwych pytaniach Twoich klientów. Jeśli później coś trzeba poprawić, robię to w ramach abonamentu. Gdy asystent nie zna odpowiedzi, nie zgaduje, tylko prosi klienta o kontakt z Tobą.</p></details>
-    <details><summary>Czy muszę znać się na technologii?</summary><p>Nie. Wszystko ustawiam za Ciebie, a potem pokazuję krok po kroku, jak z tego korzystać. Jeśli coś będzie niejasne, po prostu dzwonisz albo piszesz.</p></details>
     <details><summary>Czy dane moich klientów są bezpieczne?</summary><p>Tak. Asystent i automatyzacje zbierają tylko te dane, które są naprawdę potrzebne, np. imię i telefon do oddzwonienia. Wszystko ustawiam zgodnie z RODO i na Twoich kontach, więc dane zostają u Ciebie. Niczego nie sprzedaję ani nikomu nie udostępniam.</p></details>
     <details><summary>Ile kosztuje strona internetowa?</summary><p>Wizytówka (jedna przewijana strona) kosztuje od 1&nbsp;490&nbsp;zł, a strona firmowa do 5 podstron od 2&nbsp;990&nbsp;zł. Każda dodatkowa wersja językowa to +490&nbsp;zł. Asystent AI na stronie: od 990&nbsp;zł + 79&nbsp;zł/mies. „Szybka odpowiedź” (zapytania z formularza od razu na telefonie): od 690&nbsp;zł + 59&nbsp;zł/mies. Automatyzacja na zamówienie: od 1&nbsp;490&nbsp;zł. Opieka nad stroną: 49&nbsp;zł/mies. lub 490&nbsp;zł/rok. Ceny są końcowe, bez ukrytych kosztów. Płacisz 50% przed rozpoczęciem prac i 50% przed publikacją.</p></details>
     <details><summary>Ile trwa zrobienie strony?</summary><p>Wizytówkę robię do 7 dni, stronę firmową do 14 dni. Czas liczę od otrzymania tekstów i zdjęć, a terminy dotyczą podstawowego zakresu. Bezpłatną próbkę dostajesz wcześniej, zanim cokolwiek zapłacisz.</p></details>
-    <details><summary>Czy muszę mieć gotowe teksty i zdjęcia?</summary><p>Nie. Pomagam z tekstami i zdjęciami. Wystarczy, że opowiesz mi o swojej firmie, usługach i cenach, a ja przygotuję z tego treść strony. Twoje własne zdjęcia (np. wnętrza, realizacji, zespołu) zawsze działają najlepiej, więc jeśli je masz, warto je wysłać.</p></details>
-    <details><summary>Co z domeną i hostingiem?</summary><p>Załatwiam je za Ciebie. Domena, hosting, certyfikat SSL i kopia zapasowa są w opiece nad stroną (49&nbsp;zł/mies. lub 490&nbsp;zł/rok). Jeśli masz już domenę, powiedz o tym na rozmowie, ustalimy, co z nią zrobić.</p></details>
-    <details><summary>Czy mogę sam zmieniać ceny i godziny otwarcia?</summary><p>Nie musisz. W opiece nad stroną drobne zmiany robię ja: ceny, godziny, zdjęcie albo komunikat, do 30 minut w miesiącu. Wystarczy SMS, WhatsApp lub e-mail, odpowiadam w ciągu 2 dni roboczych. Większe zmiany wyceniam osobno, od 150&nbsp;zł.</p></details>
-    <details><summary>Co jeśli próbka strony mi się nie spodoba?</summary><p>Próbka jest bezpłatna i do niczego nie zobowiązuje. Możesz powiedzieć, co zmienić, albo zrezygnować i nic nie płacisz. Szczegóły i płatność ustalamy dopiero wtedy, gdy próbka Ci się spodoba.</p></details>
     <details><summary>Czy wystawiasz fakturę?</summary><p>Wystawiam rachunek, nie fakturę VAT. Ceny na stronie są cenami końcowymi.</p></details>
   </div>
 </div></section>
@@ -1775,7 +1712,7 @@ document.getElementById('f').addEventListener('submit',function(ev){
   });
 })();
 (function(){
-  var ids=['automatyzacje','ai','branze','oferta','realizacje','cennik','wspolpraca','o-mnie','faq','kontakt'],links=document.querySelectorAll('header nav a[href^="#"]:not(.btn)'),tabs=document.querySelector('.tabs');
+  var ids=['automatyzacje','ai','o-mnie','branze','realizacje','cennik','wspolpraca','faq','kontakt'],links=document.querySelectorAll('header nav a[href^="#"]:not(.btn)'),tabs=document.querySelector('.tabs');
   if(!('IntersectionObserver' in window))return;
   function setActive(id){
     links.forEach(function(a){
