@@ -233,6 +233,12 @@ form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line
 label{font-weight:700;font-size:15px;display:grid;gap:6px}
 input,textarea,select{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid #38383C;border-radius:12px;padding:12px 14px;width:100%}
 textarea{min-height:110px;resize:vertical}
+.fld{display:grid;gap:6px}.fld input{scroll-margin:150px 0 90px}
+.opt{font-weight:400;color:var(--muted)}
+.err{margin:0;font-size:14px;line-height:1.4;color:#FF9B8F}
+.err[hidden]{display:none}
+.card .abo{font-size:15px;line-height:1.5}
+input[aria-invalid=true]{border-color:#FF9B8F}
 footer{padding:30px 0 52px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 @media (max-width:860px){
  nav a:not(.btn){display:none}.logo{font-size:12px;letter-spacing:.12em;gap:8px}.logo img{width:40px;height:40px}.logo small{font-size:8.5px}
@@ -1038,7 +1044,7 @@ section,footer{border-top:0!important}
   <h2>Automatizaciones que <span class="blue">trabajan por ti</span></h2>
   <p class="sub">Empiezas por lo que más tiempo te quita. Añades el resto cuando veas el resultado.</p>
   <div class="prices p3">
-    <div class="card"><h3>Respuesta rápida</h3><p class="amt">desde 690&nbsp;zł<small>+ 59&nbsp;zł/mes</small></p><p>La consulta del formulario llega al instante a tu teléfono y el cliente recibe un e-mail que confirma que ha llegado. Respondes desde el móvil, sin sentarte al ordenador.</p><div class="meta"><p class="for">Para empresas a las que se les escapan consultas.</p></div></div>
+    <div class="card"><h3>Respuesta rápida</h3><p class="amt">desde 690&nbsp;zł<small>+ 59&nbsp;zł/mes</small></p><p>La consulta del formulario llega al instante a tu teléfono y el cliente recibe un e-mail que confirma que ha llegado. Respondes desde el móvil, sin sentarte al ordenador.</p><p class="abo">La cuota mensual incluye el funcionamiento de la automatización, la supervisión de que todo funcione y pequeños ajustes.</p><div class="meta"><p class="for">Para empresas a las que se les escapan consultas.</p></div></div>
     <div class="card"><h3>Recordatorios de citas</h3><p class="soon">Próximamente</p><p>El día antes de la cita, el cliente recibe un SMS y puede confirmarla o cancelarla. Menos huecos vacíos en tu agenda.</p><div class="meta"><p class="for">Para salones, consultas y talleres.</p></div></div>
     <div class="card"><h3>Asistente de e-mail</h3><p class="soon">Próximamente</p><p>La IA lee los correos y prepara respuestas según tu lista de precios. Tú las revisas y haces clic en «enviar».</p><div class="meta"><p class="for">Para empresas que responden correos cada noche.</p></div></div>
   </div>
@@ -1586,8 +1592,9 @@ es: {
   </div>
   <form id="f" name="kontakt" method="POST" action="https://formspree.io/f/xoedzonr">
     <input type="hidden" name="_subject" value="Consulta desde la web JDStudio.pl (ES)"><p hidden><label>No rellenar<input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
-    <label>Nombre<input id="n" name="imie" required autocomplete="name"></label>
-    <label>Teléfono o e-mail<input id="e" name="kontakt" required></label>
+    <div class="fld"><label>Nombre<input id="n" name="imie" required autocomplete="name" aria-describedby="n-err"></label><p class="err" id="n-err" hidden></p></div>
+    <div class="fld"><label>E-mail<input id="e" name="email" type="email" required autocomplete="email" maxlength="254" aria-describedby="e-err"></label><p class="err" id="e-err" hidden></p></div>
+    <div class="fld"><label><span>Teléfono <span class="opt">(opcional)</span></span><input id="p" name="telefon" type="tel" autocomplete="tel" maxlength="40" aria-describedby="p-err"></label><p class="err" id="p-err" hidden></p></div>
     <label>¿Qué necesitas?
       <select id="t" name="temat"><option>Agentes de IA y automatizaciones</option><option>Asistente de IA en la página</option><option>Página web</option><option>Todavía no lo sé</option></select>
     </label>
@@ -1659,11 +1666,25 @@ es: {
 <footer><div class="wrap">© 2026 JDStudio.pl. Automatización con IA y páginas web para empresas. · <a href="/es/privacidad">Política de privacidad</a> · <a href="https://share.google/w8a0rnlUHTIVGoIFV" target="_blank" rel="noopener">Perfil de Google</a> · <a href="/es/privacidad#cookies" role="button" data-cc-settings>Configuración de cookies</a></div></footer>
 
 <script>
+(function(){
+  /* Własne komunikaty przy polach zamiast dymków przeglądarki; bez JS działa zwykłe sprawdzanie pól. */
+  var f=document.getElementById('f'),$=function(i){return document.getElementById(i)};
+  var test={
+    n:function(x){return x?'':'Escribe tu nombre.'},
+    e:function(x){return !x?'Escribe tu dirección de e-mail.':/^[A-Za-z0-9_%+-]+(\.[A-Za-z0-9_%+-]+)*@([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/.test(x)?'':'Esta dirección de e-mail parece incompleta. Debe tener este formato: ana@empresa.com'},
+    p:function(x){return !x||(/^[+()\d\s.\/-]+$/.test(x)&&x.replace(/\D/g,'').length>=7)?'':'Revisa el número de teléfono o deja este campo vacío.'}
+  };
+  var check=function(i){var el=$(i),er=$(i+'-err'),m=test[i](el.value.trim());er.textContent=m;er.hidden=!m;if(m)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');return !m};
+  f.noValidate=true;
+  ['n','e','p'].forEach(function(i){$(i).addEventListener('input',function(){if(this.getAttribute('aria-invalid'))check(i)})});
+  window.jdFormOk=function(){var bad=['n','e','p'].filter(function(i){$(i).value=$(i).value.trim();return !check(i)});if(bad.length)$(bad[0]).focus();return !bad.length};
+})();
 document.getElementById('f').addEventListener('submit',function(ev){
   ev.preventDefault();
+  if(!window.jdFormOk())return;
   var v=function(i){return document.getElementById(i).value};
   var f=this,btn=f.querySelector('button[type=submit]'),bt=btn.textContent;
-  var mail=function(){var body='Nombre: '+v('n')+'\nContacto: '+v('e')+'\nTema: '+v('t')+'\n\n'+v('m');
+  var mail=function(){var body='Nombre: '+v('n')+'\nE-mail: '+v('e')+'\nTeléfono: '+v('p')+'\nTema: '+v('t')+'\n\n'+v('m');
     window.location.href='mailto:kontakt@jdstudio.pl?subject='+encodeURIComponent('Consulta desde la web')+'&body='+encodeURIComponent(body)};
   btn.disabled=true;btn.textContent='Enviando…';
   fetch('https://formspree.io/f/xoedzonr',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})

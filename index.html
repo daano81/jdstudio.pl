@@ -233,6 +233,12 @@ form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line
 label{font-weight:700;font-size:15px;display:grid;gap:6px}
 input,textarea,select{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid #38383C;border-radius:12px;padding:12px 14px;width:100%}
 textarea{min-height:110px;resize:vertical}
+.fld{display:grid;gap:6px}.fld input{scroll-margin:150px 0 90px}
+.opt{font-weight:400;color:var(--muted)}
+.err{margin:0;font-size:14px;line-height:1.4;color:#FF9B8F}
+.err[hidden]{display:none}
+.card .abo{font-size:15px;line-height:1.5}
+input[aria-invalid=true]{border-color:#FF9B8F}
 footer{padding:30px 0 52px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 @media (max-width:860px){
  nav a:not(.btn){display:none}.logo{font-size:12px;letter-spacing:.12em;gap:8px}.logo img{width:40px;height:40px}.logo small{font-size:8.5px}
@@ -1039,7 +1045,7 @@ section,footer{border-top:0!important}
   <h2>Automatyzacje, które <span class="blue">pracują za Ciebie</span></h2>
   <p class="sub">Zaczynasz od jednej rzeczy, która zabiera Ci najwięcej czasu. Resztę dokładasz, gdy zobaczysz efekt.</p>
   <div class="prices p3">
-    <div class="card"><h3>Szybka odpowiedź</h3><p class="amt">od 690&nbsp;zł<small>+ 59&nbsp;zł/mies.</small></p><p>Zapytanie z formularza od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła. Odpisujesz prosto z telefonu, bez siadania do komputera.</p><div class="meta"><p class="for">Dla firm, którym umykają zapytania.</p></div></div>
+    <div class="card"><h3>Szybka odpowiedź</h3><p class="amt">od 690&nbsp;zł<small>+ 59&nbsp;zł/mies.</small></p><p>Zapytanie z formularza od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła. Odpisujesz prosto z telefonu, bez siadania do komputera.</p><p class="abo">Abonament obejmuje działanie automatyzacji, pilnowanie, czy wszystko działa, i drobne poprawki.</p><div class="meta"><p class="for">Dla firm, którym umykają zapytania.</p></div></div>
     <div class="card"><h3>Przypomnienia o wizytach</h3><p class="soon">Wkrótce</p><p>Dzień przed wizytą klient dostaje SMS i może ją potwierdzić albo odwołać. Mniej pustych okienek w grafiku.</p><div class="meta"><p class="for">Dla salonów, gabinetów i warsztatów.</p></div></div>
     <div class="card"><h3>Asystent maili</h3><p class="soon">Wkrótce</p><p>AI czyta maile i przygotowuje odpowiedzi według Twojego cennika. Ty sprawdzasz i klikasz „wyślij”.</p><div class="meta"><p class="for">Dla firm, które co wieczór odpisują na maile.</p></div></div>
   </div>
@@ -1587,8 +1593,9 @@ es: {
   </div>
   <form id="f" name="kontakt" method="POST" action="https://formspree.io/f/xoedzonr">
     <input type="hidden" name="_subject" value="Zapytanie ze strony JDStudio.pl"><p hidden><label>Nie wypełniaj<input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
-    <label>Imię<input id="n" name="imie" required autocomplete="name"></label>
-    <label>Telefon lub e-mail<input id="e" name="kontakt" required></label>
+    <div class="fld"><label>Imię<input id="n" name="imie" required autocomplete="name" aria-describedby="n-err"></label><p class="err" id="n-err" hidden></p></div>
+    <div class="fld"><label>E-mail<input id="e" name="email" type="email" required autocomplete="email" maxlength="254" aria-describedby="e-err"></label><p class="err" id="e-err" hidden></p></div>
+    <div class="fld"><label><span>Telefon <span class="opt">(opcjonalnie)</span></span><input id="p" name="telefon" type="tel" autocomplete="tel" maxlength="40" aria-describedby="p-err"></label><p class="err" id="p-err" hidden></p></div>
     <label>Czego potrzebujesz?
       <select id="t" name="temat"><option>Agenci AI i automatyzacje</option><option>Asystent AI na stronie</option><option>Strona internetowa</option><option>Jeszcze nie wiem</option></select>
     </label>
@@ -1660,11 +1667,25 @@ es: {
 <footer><div class="wrap">© 2026 JDStudio.pl. Automatyzacje AI i strony internetowe dla firm. · <a href="/automatyzacje-ai-dla-firm">Automatyzacje AI dla firm</a> · <a href="/asystent-ai-na-strone">Asystent AI na stronę</a> · <a href="/strony-internetowe-dla-firm">Strony internetowe dla firm</a> · <a href="/strony-internetowe-leszno">Strony internetowe Leszno</a> · <a href="/polityka-prywatnosci">Polityka prywatności</a> · <a href="https://share.google/w8a0rnlUHTIVGoIFV" target="_blank" rel="noopener">Wizytówka Google</a> · <a href="/polityka-prywatnosci#cookies" role="button" data-cc-settings>Ustawienia cookies</a></div></footer>
 
 <script>
+(function(){
+  /* Własne komunikaty przy polach zamiast dymków przeglądarki; bez JS działa zwykłe sprawdzanie pól. */
+  var f=document.getElementById('f'),$=function(i){return document.getElementById(i)};
+  var test={
+    n:function(x){return x?'':'Wpisz swoje imię.'},
+    e:function(x){return !x?'Wpisz swój adres e-mail.':/^[A-Za-z0-9_%+-]+(\.[A-Za-z0-9_%+-]+)*@([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/.test(x)?'':'Ten adres e-mail wygląda na niepełny. Wpisz go tak: jan@firma.pl'},
+    p:function(x){return !x||(/^[+()\d\s.\/-]+$/.test(x)&&x.replace(/\D/g,'').length>=7)?'':'Sprawdź numer telefonu albo zostaw to pole puste.'}
+  };
+  var check=function(i){var el=$(i),er=$(i+'-err'),m=test[i](el.value.trim());er.textContent=m;er.hidden=!m;if(m)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');return !m};
+  f.noValidate=true;
+  ['n','e','p'].forEach(function(i){$(i).addEventListener('input',function(){if(this.getAttribute('aria-invalid'))check(i)})});
+  window.jdFormOk=function(){var bad=['n','e','p'].filter(function(i){$(i).value=$(i).value.trim();return !check(i)});if(bad.length)$(bad[0]).focus();return !bad.length};
+})();
 document.getElementById('f').addEventListener('submit',function(ev){
   ev.preventDefault();
+  if(!window.jdFormOk())return;
   var v=function(i){return document.getElementById(i).value};
   var f=this,btn=f.querySelector('button[type=submit]'),bt=btn.textContent;
-  var mail=function(){var body='Imię: '+v('n')+'\nKontakt: '+v('e')+'\nTemat: '+v('t')+'\n\n'+v('m');
+  var mail=function(){var body='Imię: '+v('n')+'\nE-mail: '+v('e')+'\nTelefon: '+v('p')+'\nTemat: '+v('t')+'\n\n'+v('m');
     window.location.href='mailto:kontakt@jdstudio.pl?subject='+encodeURIComponent('Zapytanie ze strony')+'&body='+encodeURIComponent(body)};
   btn.disabled=true;btn.textContent='Wysyłanie…';
   fetch('https://formspree.io/f/xoedzonr',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
