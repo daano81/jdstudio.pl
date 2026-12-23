@@ -16,7 +16,7 @@ body{width:1200px;height:630px;overflow:hidden;position:relative;background:radi
 .mark{position:relative;width:92px;height:92px}.mark img{position:absolute;inset:0;width:100%;height:100%}
 .nm{font-weight:600;font-size:24px;letter-spacing:.16em}.nm small{display:block;font-weight:500;font-size:13px;letter-spacing:.22em;color:var(--gold);margin-top:9px}
 h1{font-family:"Cormorant Garamond",serif;font-weight:700;text-transform:uppercase;letter-spacing:.015em;line-height:1.02;font-size:58px;margin:42px 0 22px}
-h1 span{display:block}
+h1 span{display:block}h1 i{padding-bottom:.24em}
 .blue{background:linear-gradient(95deg,var(--blue-hi),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
 .gold{background:linear-gradient(95deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{font-size:23px;color:#C9C5BA;margin:0 0 26px}
@@ -33,9 +33,9 @@ h1 span{display:block}
 </div>
 <script>
 var T={
- pl:{h:['Strony internetowe','<b class="blue">i automatyzacje AI</b>','<b class="gold">dla Twojej firmy</b>'],s:'Dla salonów, gabinetów, warsztatów i restauracji',p:'Bezpłatna rozmowa i próbka strony'},
- en:{h:['Websites','<b class="blue">and AI automation</b>','<b class="gold">for your business</b>'],s:'For salons, clinics, workshops and restaurants',p:'Free consultation and website sample'},
- es:{h:['Páginas web','<b class="blue">y automatización con IA</b>','<b class="gold">para tu negocio</b>'],s:'Para salones, consultas, talleres y restaurantes',p:'Conversación y muestra de página gratuitas'}};
+ pl:{h:['<b class="blue">Automatyzacje AI</b>','i strony internetowe','<b class="gold">dla Twojej firmy</b>'],s:'Dla salonów, gabinetów, warsztatów i restauracji',p:'30 min bezpłatnej rozmowy'},
+ en:{h:['<b class="blue">AI automation</b>','and websites','<b class="gold">for your business</b>'],s:'For salons, clinics, workshops and restaurants',p:'Free 30-minute call'},
+ es:{h:['<b class="blue">Automatización con IA</b>','y páginas web','<b class="gold">para tu negocio</b>'],s:'Para salones, consultas, talleres y restaurantes',p:'30 min de llamada gratuita'}};
 var L=T[new URLSearchParams(location.search).get('lang')||'pl'];
 document.getElementById('h').innerHTML=L.h.map(function(x){return '<span>'+x.replace(/<b /g,'<i style="font-style:normal" ').replace(/<\/b>/g,'</i>')+'</span>'}).join('');
 document.getElementById('s').textContent=L.s;document.getElementById('p').textContent=L.p;

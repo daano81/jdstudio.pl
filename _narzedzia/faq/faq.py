@@ -91,9 +91,15 @@ FAQ = {
   ]),
 }
 
-def section(lang, contact_href='#kontakt'):
+# Kolejność na stronach głównych: automatyzacje i asystent przed stronami. Strona Leszno (o stronach WWW) ma kolejność z listy FAQ.
+KOLEJNOSC = [7, 6, 11, 10, 9, 0, 1, 2, 3, 4, 5, 8]
+def pytania(lang, url):
+    it = FAQ[lang]['items']
+    return it if 'leszno' in url else [it[i] for i in KOLEJNOSC]
+
+def section(lang, url, contact_href='#kontakt'):
     d = FAQ[lang]
-    items = '\n'.join('    <details><summary>%s</summary><p>%s</p></details>' % (html.escape(q, False), html.escape(a, False).replace(' zł', '&nbsp;zł')) for q, a in d['items'])
+    items = '\n'.join('    <details><summary>%s</summary><p>%s</p></details>' % (html.escape(q, False), html.escape(a, False).replace(' zł', '&nbsp;zł')) for q, a in pytania(lang, url))
     items = re.sub(r'(\d)[ ,](\d{3})', lambda m: m.group(1) + ('&nbsp;' if lang != 'en' else ',') + m.group(2), items)
     return ('<!-- faq:start (generuje _narzedzia/faq/faq.py) -->\n<section id="faq"><div class="wrap">\n'
             '  <p class="kicker">%s</p>\n  <h2>%s</h2>\n  <p class="sub">%s</p>\n  <div class="faq">\n%s\n  </div>\n</div></section>\n<!-- faq:end -->\n'
@@ -104,7 +110,7 @@ def section(lang, contact_href='#kontakt'):
 def schema(lang, url):
     d = FAQ[lang]
     j = {"@context": "https://schema.org", "@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang,
-         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d['items']]}
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pytania(lang, url)]}
     return '<!-- faq-schema:start -->\n<script type="application/ld+json">\n' + json.dumps(j, ensure_ascii=False, indent=1) + '\n</script>\n<!-- faq-schema:end -->\n'
 
 CSS = ('/* faq */.kicker{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi);margin:0 0 10px}'
@@ -133,7 +139,7 @@ if __name__ == '__main__':
     for fn, lang, url, href in PAGES:
         if not os.path.exists(fn): continue
         t = open(fn, encoding='utf-8').read()
-        t = put(t, '<!-- faq:start', '<!-- faq:end -->', section(lang, href), '<section id="kontakt">')
+        t = put(t, '<!-- faq:start', '<!-- faq:end -->', section(lang, url, href), '<section id="kontakt">')
         t = put(t, '<!-- faq-schema:start', '<!-- faq-schema:end -->', schema(lang, url), '</head>\n<body')
         if '/* faq */' not in t: t = t.replace('</style>', CSS + '</style>', 1)
         open(fn, 'w', encoding='utf-8').write(t); print('FAQ ->', fn)
