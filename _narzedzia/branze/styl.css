@@ -72,3 +72,7 @@ header .wrap nav a:nth-child(7){animation-delay:.63s}header .wrap nav a:nth-chil
 @keyframes bzswap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (max-width:860px){.bz-body{scroll-margin-top:76px}}
 @media (prefers-reduced-motion:reduce){.bz-body,.bz-inner{transition:none}.bz-inner.swap .bz-rows,.bz-inner.swap .bz-bottom,.bz-inner.swap .bz-calc,.bz-pills.nudge .bz-pill{animation:none}}
+/* „Wkrótce” */
+.bz-soon{display:inline-block;font-size:11px;line-height:1.5;color:var(--gold-hi);border-color:var(--gold-lo);vertical-align:2px;white-space:nowrap}
+.bz-sumsoon{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--muted)}.bz-sumsoon[hidden]{display:none}
+.bz-calcsoon{margin:0;padding:10px 14px;border:1px solid var(--gold-lo);border-radius:14px;font-size:14px;line-height:1.5;color:var(--ink)}

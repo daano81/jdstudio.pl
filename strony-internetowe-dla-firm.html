@@ -124,7 +124,7 @@
    "name": "Czy mogę później coś dołożyć?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Tak. Możesz dodać podstronę, kolejny język, asystenta AI albo automatyzację, np. przypomnienia o wizytach. Cenę zawsze podaję wcześniej."
+    "text": "Tak. Możesz dodać podstronę, kolejny język, asystenta AI albo „Szybką odpowiedź”, dzięki której zapytania z formularza od razu trafiają na Twój telefon. Cenę zawsze podaję wcześniej."
    }
   },
   {
@@ -582,6 +582,7 @@ body{background:transparent}
 .prices.p5{grid-template-columns:repeat(6,1fr)}.prices.p5>.card{grid-column:span 2}.prices.p5>.card:nth-child(n+4){grid-column:span 3}
 @media (max-width:1180px){.prices.p5{grid-template-columns:repeat(2,1fr)}.prices.p5>.card,.prices.p5>.card:nth-child(n+4){grid-column:auto}.prices.p5>.card:last-child{grid-column:1/-1}}
 @media (max-width:860px){.prices.p5{grid-template-columns:1fr}}
+.prices .card .note a{color:var(--blue-hi)}
 
 /* header CTA: solid silver, no frame (2026-12-10) */
 header nav a.btn.sm{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:var(--gold-ink);border:0;padding:11px 25px;opacity:1;box-shadow:0 8px 22px -12px rgba(185,195,209,.6)}
@@ -828,7 +829,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <style>/* podstrona Leszno */.crumbs{font-size:14px;color:var(--muted);margin:0;padding-top:14px;padding-bottom:14px}.crumbs a{color:var(--muted)}.crumbs a:hover{color:var(--gold-hi)}.lz-area{max-width:46em;color:var(--muted);margin:30px 0 0}.lz-area strong{color:var(--ink)}.lz-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}.lz-contact .person{margin-top:24px}@media (max-width:640px){.lz-cta .btn{width:100%;text-align:center}}</style>
 <style>/* 2026-12-21: link do wizytówki Google */.person a.gbp{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}.person a.gbp svg{width:16px;height:16px;flex:none}.person a.gbp:hover{color:var(--gold-hi)}</style>
-<style>/* podstrony usług */.prices.p3{grid-template-columns:repeat(3,1fr)}.prices .card p a,.lz-area a,.sub a{color:var(--blue-hi)}.prices .card p.amt.txt{font-size:26px}@media (max-width:860px){.prices.p3{grid-template-columns:1fr}.prices .card p.amt.txt{font-size:24px}}</style>
+<style>/* podstrony usług */.prices.p3{grid-template-columns:repeat(3,1fr)}.prices .card p a,.lz-area a,.sub a{color:var(--blue-hi)}.prices .card p.amt.txt{font-size:26px}.grid.g2{grid-template-columns:repeat(2,1fr)}.card p.soon{display:inline-block;margin:0 0 14px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;line-height:1.4;color:var(--gold)}@media (max-width:860px){.grid.g2,.prices.p3{grid-template-columns:1fr}.prices .card p.amt.txt{font-size:24px}}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -903,7 +904,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="card"><h3>Strona firmowa</h3><p class="amt">od 2&nbsp;990&nbsp;zł</p><p>Do 5 podstron, Google Maps, wizytówka Google i polityka prywatności. Realizacja do 14 dni.</p></div>
     <div class="card"><h3>Opieka nad stroną</h3><p class="amt">49&nbsp;zł/mies.<small>lub 490&nbsp;zł/rok</small></p><p>Domena, hosting, certyfikat, kopia zapasowa i drobne zmiany do 30 minut w miesiącu.</p></div>
   </div>
-  <p class="lz-area">Czas liczę od otrzymania tekstów i zdjęć, dla podstawowego zakresu. Dodatkowa wersja językowa: +490&nbsp;zł. Większe strony i sklepy: wycena indywidualna. Szczegóły są w <a href="/#cennik">pełnym cenniku</a>.</p>
+  <p class="lz-area">Czas liczę od otrzymania tekstów i zdjęć, dla podstawowego zakresu. Dodatkowa wersja językowa: +490&nbsp;zł. Pakiet: Wizytówka i <a href="/automatyzacje-ai-dla-firm">„Szybka odpowiedź”</a> razem od 1&nbsp;990&nbsp;zł + 59&nbsp;zł/mies. Większe strony i sklepy: wycena indywidualna. Szczegóły są w <a href="/#cennik">pełnym cenniku</a>.</p>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -915,7 +916,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <details><summary>Czy możesz odświeżyć moją obecną stronę?</summary><p>Wyślij mi jej adres. Sprawdzę, czy wystarczą poprawki, czy lepiej zrobić ją od nowa, i powiem, ile to będzie kosztować.</p></details>
     <details><summary>Co muszę przygotować?</summary><p>Na początek wystarczy lista usług z cenami, godziny otwarcia i dane kontaktowe. Zdjęcia z telefonu też się przydadzą. Z resztą pomogę.</p></details>
     <details><summary>Czy strona zagwarantuje mi pierwsze miejsce w Google?</summary><p>Nie i nikt uczciwie tego nie obieca. Dbam o to, żeby strona była czytelna, szybka i dobrze opisana dla wyszukiwarki, ale o kolejności wyników decyduje Google.</p></details>
-    <details><summary>Czy mogę później coś dołożyć?</summary><p>Tak. Możesz dodać podstronę, kolejny język, asystenta AI albo automatyzację, np. przypomnienia o wizytach. Cenę zawsze podaję wcześniej.</p></details>
+    <details><summary>Czy mogę później coś dołożyć?</summary><p>Tak. Możesz dodać podstronę, kolejny język, asystenta AI albo „Szybką odpowiedź”, dzięki której zapytania z formularza od razu trafiają na Twój telefon. Cenę zawsze podaję wcześniej.</p></details>
     <details><summary>Kiedy płacę?</summary><p>Rozmowa i próbka są bezpłatne. Jeśli zdecydujesz się na stronę, płacisz 50% przed rozpoczęciem prac i 50% przed publikacją.</p></details>
   </div>
 </div></section>
@@ -948,10 +949,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var TIME='Wizytówkę robię do 7 dni, a stronę firmową do 14 dni (podstawowy zakres, liczone od otrzymania tekstów i zdjęć). Bezpłatną próbkę strony przygotowuję zwykle szybko, po krótkiej rozmowie.';
   var FAQ=[
     [/ile\s+(to\s+)?(trwa|potrwa|zajmie|zajmuje|czasu|dni|tygodni)|jak\s+d[lł]ugo|w\s+jakim\s+czasie|jak\s+szybko/i,TIME],
-    [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Cennik (ceny końcowe): wizytówka (jedna strona) od 1 490 zł, realizacja do 7 dni; strona firmowa (do 5 podstron) od 2 990 zł, do 14 dni; asystent AI na stronie od 990 zł + 79 zł/mies.; jedna konkretna automatyzacja od 1 490 zł; opieka nad stroną 49 zł/mies. Pierwszym 6 klientom daję −20%. Szczegóły są w sekcji „Cennik”, a dokładna wycena po rozmowie jest bezpłatna. '+CONTACT],
+    [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Cennik (ceny końcowe): wizytówka (jedna strona) od 1 490 zł, realizacja do 7 dni; strona firmowa (do 5 podstron) od 2 990 zł, do 14 dni; asystent AI na stronie od 990 zł + 79 zł/mies.; „Szybka odpowiedź” (zapytania z formularza od razu na telefonie) od 690 zł + 59 zł/mies.; automatyzacja na zamówienie od 1 490 zł; opieka nad stroną 49 zł/mies. Pierwszym 6 klientom daję −20%. Szczegóły są w sekcji „Cennik”, a dokładna wycena po rozmowie jest bezpłatna. '+CONTACT],
     [/wsp[oó]łprac|jak to wygl|etap|krok|proces|jak zacz/i,'Wygląda to tak: 1) bezpłatna rozmowa o Twojej firmie, 2) bezpłatna próbka strony, 3) uruchomienie, czyli domena, hosting i formularz, 4) zapytania od klientów trafiają prosto na Twój e-mail i telefon.'],
     [/asystent|czat|chat|ai|sztuczn|bot/i,'Asystent AI odpowiada Twoim klientom na stronie o każdej porze: zna cennik, godziny i dojazd, zbiera dane kontaktowe i pomaga umówić wizytę. Chętnie pokażę, jak to działa, na bezpłatnej rozmowie.'],
-    [/automaty|agent|e-?mail|przypomn/i,'Agenci AI i automatyzacje przejmują powtarzalne zadania: odpowiadają na wiadomości, wysyłają przypomnienia o wizytach i porządkują zapytania. Opowiedz mi o swojej firmie, a podpowiem, co da się zautomatyzować. Jedna konkretna automatyzacja kosztuje od 1 490 zł, dokładną cenę podaję po rozmowie. Większe wdrożenia i agentów AI wyceniam indywidualnie.'],
+    [/automaty|agent|e-?mail|przypomn/i,'Gotowa usługa to „Szybka odpowiedź” (od 690 zł + 59 zł/mies.): zapytanie z formularza od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła. Inne automatyzacje robię na zamówienie, od 1 490 zł, a dokładną cenę podaję po rozmowie. Większe wdrożenia i agentów AI wyceniam indywidualnie. Przypomnienia o wizytach i asystent maili będą dostępne wkrótce.'],
     [/czas|termin|kiedy|szybko/i,TIME],
     [/przyk[lł]ad|portfolio|wzor|realizac/i,'Moje realizacje zobaczysz na stronie głównej w sekcji „Realizacje”. Pierwszym 6 klientom daję −20% w zamian za opinię i zgodę na pokazanie strony. Mogę też przygotować bezpłatną próbkę Twojej strony.'],
     [/domen|hosting|serwer/i,'Domenę i hosting załatwiam za Ciebie, nie musisz się tym zajmować.'],

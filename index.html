@@ -21,7 +21,7 @@
  "image": "https://jdstudio.pl/podglad.jpg",
  "description": "Strony internetowe i automatyzacje AI dla lokalnych firm usługowych: salonów, gabinetów, warsztatów i restauracji. Bezpłatna rozmowa i próbka strony.",
  "telephone": "+48669947339",
- "priceRange": "od 1490 zł",
+ "priceRange": "od 690 zł",
  "email": "kontakt@jdstudio.pl",
  "sameAs": [
   "https://share.google/w8a0rnlUHTIVGoIFV"
@@ -91,7 +91,27 @@
     "@type": "Offer",
     "itemOffered": {
      "@type": "Service",
-     "name": "Automatyzacja AI (jedna konkretna automatyzacja)"
+     "name": "Szybka odpowiedź (zapytania z formularza od razu na telefonie)"
+    },
+    "priceSpecification": [
+     {
+      "@type": "PriceSpecification",
+      "minPrice": 690,
+      "priceCurrency": "PLN"
+     },
+     {
+      "@type": "UnitPriceSpecification",
+      "price": 59,
+      "priceCurrency": "PLN",
+      "unitCode": "MON"
+     }
+    ]
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Automatyzacja na zamówienie"
     },
     "priceSpecification": {
      "@type": "PriceSpecification",
@@ -561,6 +581,7 @@ body{background:transparent}
 .prices.p5{grid-template-columns:repeat(6,1fr)}.prices.p5>.card{grid-column:span 2}.prices.p5>.card:nth-child(n+4){grid-column:span 3}
 @media (max-width:1180px){.prices.p5{grid-template-columns:repeat(2,1fr)}.prices.p5>.card,.prices.p5>.card:nth-child(n+4){grid-column:auto}.prices.p5>.card:last-child{grid-column:1/-1}}
 @media (max-width:860px){.prices.p5{grid-template-columns:1fr}}
+.prices .card .note a{color:var(--blue-hi)}
 .card p.more{margin:14px 0 0;font-size:15px}.card p.more a{display:inline-block;padding:8px 0;color:var(--blue-hi);font-weight:700;text-decoration:none}.card p.more a:hover{color:var(--gold-hi)}
 
 /* header CTA: solid silver, no frame (2026-12-10) */
@@ -610,6 +631,12 @@ header nav a{white-space:nowrap}
 @media (max-width:860px){.work-main{grid-template-columns:1fr}.work-main .work-img{border-right:0;border-bottom:1px solid var(--line)}.work-main .work-body{padding:24px 26px 28px}}
 header .wrap nav a:nth-child(9){animation-delay:.79s}header nav.tabs a:nth-child(8){animation-delay:.86s}
 /* faq */.kicker{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi);margin:0 0 10px}.faq{display:grid;gap:12px;max-width:900px}.faq details{background:var(--surface);border:1px solid var(--line);border-radius:22px;transition:border-color .2s}.faq details[open]{border-color:var(--gold-lo)}.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 24px;font-weight:700;font-size:18px;line-height:1.35}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #4A4A4E;display:grid;place-items:center;font-weight:500;font-size:20px;line-height:1;color:var(--gold-hi);transition:transform .2s}.faq details[open] summary::after{transform:rotate(45deg)}.faq summary:hover{color:var(--gold-hi)}.faq details p{margin:0;padding:0 24px 22px;color:var(--muted);max-width:760px}@media (max-width:640px){.faq summary{padding:16px 18px;font-size:16px}.faq details p{padding:0 18px 18px}}
+/* automatyzacje:css */
+.prices.p3{grid-template-columns:repeat(3,1fr)}
+#automatyzacje .soon{align-self:flex-start;margin:0 0 18px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;line-height:1.4;color:var(--gold)}
+@media (max-width:1000px){.prices.p3{grid-template-columns:1fr}}
+@media (max-width:340px){#automatyzacje h2{font-size:27px}}
+/* /automatyzacje:css */
 </style>
 <script>
 (function(){
@@ -694,7 +721,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    "name": "Ile kosztuje strona internetowa?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Wizytówka (jedna przewijana strona) kosztuje od 1 490 zł, a strona firmowa do 5 podstron od 2 990 zł. Każda dodatkowa wersja językowa to +490 zł. Asystent AI na stronie: od 990 zł + 79 zł/mies. Jedna konkretna automatyzacja: od 1 490 zł. Opieka nad stroną: 49 zł/mies. lub 490 zł/rok. Ceny są końcowe, bez ukrytych kosztów. Płacisz 50% przed rozpoczęciem prac i 50% przed publikacją."
+    "text": "Wizytówka (jedna przewijana strona) kosztuje od 1 490 zł, a strona firmowa do 5 podstron od 2 990 zł. Każda dodatkowa wersja językowa to +490 zł. Asystent AI na stronie: od 990 zł + 79 zł/mies. „Szybka odpowiedź” (zapytania z formularza od razu na telefonie): od 690 zł + 59 zł/mies. Automatyzacja na zamówienie: od 1 490 zł. Opieka nad stroną: 49 zł/mies. lub 490 zł/rok. Ceny są końcowe, bez ukrytych kosztów. Płacisz 50% przed rozpoczęciem prac i 50% przed publikacją."
    }
   },
   {
@@ -750,7 +777,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    "name": "Ile kosztuje automatyzacja?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Jedna konkretna automatyzacja, np. zapytania od klientów, przypomnienia o wizytach albo maile, kosztuje od 1 490 zł. Dokładną cenę podaję po rozmowie, zanim zaczniemy. Większe wdrożenia i agentów AI wyceniam indywidualnie."
+    "text": "Zależy, czy wybierasz gotową usługę, czy coś robionego specjalnie dla Ciebie. Gotowa „Szybka odpowiedź” kosztuje od 690 zł + 59 zł/mies.: zapytanie z formularza od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła. Automatyzacja na zamówienie, przygotowana od zera pod Twój sposób pracy, kosztuje od 1 490 zł, a dokładną cenę podaję po rozmowie, zanim zaczniemy. Większe wdrożenia i agentów AI wyceniam indywidualnie. Przypomnienia o wizytach i asystent maili będą dostępne wkrótce."
    }
   },
   {
@@ -939,7 +966,7 @@ section,footer{border-top:0!important}
   <canvas id="codefx" aria-hidden="true"></canvas>
   <div class="hero">
     <h1>Strony internetowe i <span class="blue">automatyzacje AI</span> <span class="l2"><span class="gold">dla Twojej firmy.</span></span></h1>
-    <p class="lead">Nowoczesna strona dla Twojej firmy, a do tego AI, które przejmuje powtarzalne zadania: odpowiada klientom, zbiera zapytania i przypomina o wizytach. Bezpłatna próbka strony, a decyzję podejmujesz dopiero potem.</p>
+    <p class="lead">Nowoczesna strona dla Twojej firmy, a do tego AI, które przejmuje powtarzalne zadania: odpowiada klientom i zbiera zapytania. Bezpłatna próbka strony, a decyzję podejmujesz dopiero potem.</p>
     <div class="cta"><a class="btn" href="#kontakt">Chcę bezpłatną rozmowę</a><a class="btn line" href="#oferta">Zobacz ofertę</a></div>
     <ul class="ticks"><li>Pomagam z tekstami</li><li>Pomagam ze zdjęciami</li><li>Domena i hosting na mojej głowie</li></ul>
   </div>
@@ -1020,6 +1047,10 @@ header .wrap nav a:nth-child(7){animation-delay:.63s}header .wrap nav a:nth-chil
 @keyframes bzswap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (max-width:860px){.bz-body{scroll-margin-top:76px}}
 @media (prefers-reduced-motion:reduce){.bz-body,.bz-inner{transition:none}.bz-inner.swap .bz-rows,.bz-inner.swap .bz-bottom,.bz-inner.swap .bz-calc,.bz-pills.nudge .bz-pill{animation:none}}
+/* „Wkrótce” */
+.bz-soon{display:inline-block;font-size:11px;line-height:1.5;color:var(--gold-hi);border-color:var(--gold-lo);vertical-align:2px;white-space:nowrap}
+.bz-sumsoon{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--muted)}.bz-sumsoon[hidden]{display:none}
+.bz-calcsoon{margin:0;padding:10px 14px;border:1px solid var(--gold-lo);border-radius:14px;font-size:14px;line-height:1.5;color:var(--ink)}
 </style>
 <section id="branze"><div class="wrap">
   <p class="bz-kicker">Twoja branża</p>
@@ -1029,7 +1060,7 @@ header .wrap nav a:nth-child(7){animation-delay:.63s}header .wrap nav a:nth-chil
   <p class="bz-pick" role="status" hidden></p>
   <div class="bz-body" id="bz-body"><div class="bz-inner" inert>
   <div class="bz-rows" aria-live="polite"></div>
-  <div class="bz-bottom"><p class="bz-sum">Zaznaczone rozwiązania mogą oddać Ci <b>~0 h</b> tygodniowo</p><p class="bz-hint" hidden>Zaznacz przynajmniej jedną rzecz</p><button type="button" class="btn bz-ask">Chcę taką propozycję</button></div>
+  <div class="bz-bottom"><p class="bz-sum">Zaznaczone rozwiązania mogą oddać Ci <b>~0 h</b> tygodniowo<small class="bz-sumsoon" hidden></small></p><p class="bz-hint" hidden>Zaznacz przynajmniej jedną rzecz</p><button type="button" class="btn bz-ask">Chcę taką propozycję</button></div>
   <div class="bz-calc" id="kalkulator">
     <div class="bz-in-col">
       <h3>Policz swój <span class="gold">zysk</span></h3><p class="bz-csub">Suwaki ustawiłem pod wybraną branżę. Popraw je tak, jak wygląda Twój zwykły tydzień.</p>
@@ -1038,11 +1069,12 @@ header .wrap nav a:nth-child(7){animation-delay:.63s}header .wrap nav a:nth-chil
     </div>
     <div class="bz-out" aria-live="polite">
       <p class="bz-total"><span data-o="total"></span><small>w ciągu roku: <b data-o="year"></b></small></p>
-      <div class="bz-kpi"><p><b data-o="time"></b>czasu odzyskasz w miesiącu</p><p><b data-o="tval"></b>tyle jest wart ten czas</p><p><b data-o="noshow"></b>wróci dzięki przypomnieniom</p></div>
+      <p class="bz-calcsoon">W tym wyniku są też przypomnienia o wizytach i obsługa maili. Te części będą dostępne wkrótce.</p>
+      <div class="bz-kpi"><p><b data-o="time"></b>czasu odzyskasz w miesiącu</p><p><b data-o="tval"></b>tyle jest wart ten czas</p><p><b data-o="noshow"></b>wróci dzięki przypomnieniom (wkrótce)</p></div>
       <div class="bz-bars"><p>Teraz <span data-o="nowH"></span></p><div class="bz-bar now"><i></i></div><p>Z automatyzacją <span data-o="aftH"></span></p><div class="bz-bar aft"><i></i></div></div>
       <p class="bz-pay" data-o="payback" hidden></p>
       <button type="button" class="btn bz-cta">Chcę odzyskać ten czas</button>
-      <p class="bz-note">Szacunek orientacyjny. Zakładam ok. 3 min na wiadomość i 4 min na umówienie wizyty. Asystent i automatyzacje przejmują 60–70% tych czynności i połowę papierologii, a przypomnienia ratują ok. 40% nieodbytych wizyt.</p>
+      <p class="bz-note">Szacunek orientacyjny. Zakładam ok. 3 min na wiadomość i 4 min na umówienie wizyty. Asystent i automatyzacje przejmują 60–70% tych czynności i połowę papierologii, a przypomnienia (wkrótce) mogą uratować ok. 40% nieodbytych wizyt. Zwrot kosztu asystenta liczę bez przypomnień i papierologii.</p>
     </div>
   </div>
   </div></div>
@@ -1057,7 +1089,9 @@ pl: {
   sumA: "Zaznaczone rozwiązania mogą oddać Ci", sumB: "tygodniowo",
   pick: "Najpierw wybierz branżę powyżej – pokażę rozwiązania i kalkulator.", ask: "Chcę taką propozycję", none: "Zaznacz przynajmniej jedną rzecz",
   tags: { s: "Strona", a: "Asystent AI", z: "Automatyzacja" },
+  soon: "Wkrótce", sumSoon: "W tym ~{h} h z rozwiązań oznaczonych „Wkrótce”. Tych jeszcze nie uruchamiam.",
   calc: {
+    calcSoon: "W tym wyniku są też przypomnienia o wizytach i obsługa maili. Te części będą dostępne wkrótce.",
     h3: 'Policz swój <span class="gold">zysk</span>',
     sub: "Suwaki ustawiłem pod wybraną branżę. Popraw je tak, jak wygląda Twój zwykły tydzień.",
     msgs: "Wiadomości i telefony od klientów dziennie",
@@ -1067,33 +1101,33 @@ pl: {
     visit: "Średnia wartość jednej wizyty lub zlecenia",
     rate: "Ile jest warta Twoja godzina pracy",
     rTime: "czasu odzyskasz w miesiącu", rTimeVal: "tyle jest wart ten czas",
-    rNoshow: "wróci dzięki przypomnieniom", rYear: "w ciągu roku",
+    rNoshow: "wróci dzięki przypomnieniom (wkrótce)", rYear: "w ciągu roku",
     barNow: "Teraz", barAfter: "Z automatyzacją",
     payback: "Asystent AI (990 zł + 79 zł/mies.) zwróci się po około {d} dniach.",
     paybackFast: "Asystent AI (990 zł + 79 zł/mies.) zwróci się w niecały tydzień.",
-    note: "Szacunek orientacyjny. Zakładam ok. 3 min na wiadomość i 4 min na umówienie wizyty. Asystent i automatyzacje przejmują 60–70% tych czynności i połowę papierologii, a przypomnienia ratują ok. 40% nieodbytych wizyt.",
+    note: "Szacunek orientacyjny. Zakładam ok. 3 min na wiadomość i 4 min na umówienie wizyty. Asystent i automatyzacje przejmują 60–70% tych czynności i połowę papierologii, a przypomnienia (wkrótce) mogą uratować ok. 40% nieodbytych wizyt. Zwrot kosztu asystenta liczę bez przypomnień i papierologii.",
     cta: "Chcę odzyskać ten czas",
     h: "h", zl: "zł", perMonth: "zł / mies."
   },
-  form: { topic: "Agenci AI i automatyzacje", lead: "Branża: {b}. Interesuje mnie:", calc: "Z kalkulatora: ok. {h} h i {z} zł miesięcznie." },
+  form: { topic: "Agenci AI i automatyzacje", lead: "Branża: {b}. Interesuje mnie:", calc: "Z kalkulatora: ok. {h} h i {z} zł miesięcznie (razem z częściami dostępnymi wkrótce)." },
   list: [
   { id: "fryzjer", name: "Salon fryzjerski", calc: [15, 40, 3, 6, 120, 80], items: [
     ["z", "Rezerwacje online 24/7", "Odbierasz telefon z nożyczkami w ręce albo oddzwaniasz wieczorem.", "Klient sam wybiera usługę, fryzjera i godzinę, a wizyta trafia do kalendarza.", 3],
-    ["z", "Przypomnienie dzień przed", "Puste fotele, bo ktoś zapomniał o wizycie.", "SMS z przyciskiem „potwierdzam” albo „zmieniam termin”.", 2],
+    ["z", "Przypomnienie dzień przed", "Puste fotele, bo ktoś zapomniał o wizycie.", "SMS z przyciskiem „potwierdzam” albo „zmieniam termin”.", 2, "soon"],
     ["a", "Odpowiedzi na pytania o ceny", "„Ile kosztuje koloryzacja?” po kilkanaście razy dziennie.", "Asystent na stronie odpowiada od razu, także o 23:00, i zapisuje chętnych.", 3],
     ["s", "Cennik i galeria fryzur", "Klienci dzwonią tylko po to, żeby zapytać o ceny.", "Strona z cennikiem i zdjęciami efektów, przycisk „Zadzwoń” i mapa.", 1],
     ["z", "Zaproszenie na kolejną wizytę", "Stały klient „znika” na kilka miesięcy.", "Po 6 tygodniach sam dostaje wiadomość z linkiem do rezerwacji.", 1],
     ["z", "Opinie w Google", "Zadowoleni klienci nie wystawiają opinii, bo nikt ich nie poprosił.", "Po wizycie przychodzi krótka prośba z linkiem do opinii.", 0.5]]},
   { id: "beauty", name: "Salon kosmetyczny", calc: [18, 35, 3, 6, 180, 90], items: [
     ["z", "Rezerwacje zabiegów 24/7", "Ustalanie terminów w wiadomościach na Instagramie zajmuje pół dnia.", "Klientka wybiera zabieg i wolną godzinę, a termin sam zapisuje się w kalendarzu.", 3],
-    ["z", "Przypomnienie z zaleceniami", "Klientka przychodzi nieprzygotowana albo w ogóle nie przychodzi.", "Dzień wcześniej SMS z przypomnieniem i krótkimi zaleceniami przed zabiegiem.", 2],
+    ["z", "Przypomnienie z zaleceniami", "Klientka przychodzi nieprzygotowana albo w ogóle nie przychodzi.", "Dzień wcześniej SMS z przypomnieniem i krótkimi zaleceniami przed zabiegiem.", 2, "soon"],
     ["a", "Asystent znający Twoje zabiegi", "Te same pytania o zabiegi, ceny i czas trwania.", "Asystent odpowiada według Twoich ustaleń i przekazuje Ci nietypowe sprawy.", 3],
     ["z", "Ankieta przed pierwszą wizytą", "Wypełnianie kart klientki na kartce w gabinecie.", "Krótki formularz online przed wizytą trafia prosto do Ciebie.", 1],
     ["s", "Strona z cennikiem i efektami", "Cennik w zdjęciu na Instagramie, którego nikt nie może znaleźć.", "Czytelna strona z zabiegami, cenami i zdjęciami „przed i po”.", 1],
     ["z", "Powrót po serii zabiegów", "Klientka kończy serię i nie umawia się ponownie.", "Automatyczna wiadomość w dobrym momencie z propozycją kolejnego terminu.", 1]]},
   { id: "gabinet", name: "Gabinet", calc: [12, 30, 4, 5, 200, 100], items: [
     ["z", "Rejestracja online", "Telefon dzwoni w trakcie wizyty z pacjentem.", "Pacjent sam wybiera termin, a Ty widzisz go w kalendarzu.", 3],
-    ["z", "Przypomnienia o wizytach", "Puste okienka, których nie da się już wypełnić.", "SMS dzień wcześniej z możliwością odwołania jednym kliknięciem.", 2],
+    ["z", "Przypomnienia o wizytach", "Puste okienka, których nie da się już wypełnić.", "SMS dzień wcześniej z możliwością odwołania jednym kliknięciem.", 2, "soon"],
     ["z", "Lista rezerwowa", "Ktoś odwołuje rano i godzina przepada.", "Wolny termin od razu trafia do osób, które czekają na wcześniejszą wizytę.", 1],
     ["a", "Asystent: ceny, dojazd, przygotowanie", "Odpowiadasz wieczorami na te same wiadomości.", "Asystent odpowiada na pytania organizacyjne, bez porad medycznych.", 2],
     ["z", "Formularz przed pierwszą wizytą", "Wywiad zajmuje pierwsze 15 minut wizyty.", "Pacjent wypełnia go online, a Ty masz go przed spotkaniem.", 1],
@@ -1101,7 +1135,7 @@ pl: {
   { id: "warsztat", name: "Warsztat samochodowy", calc: [10, 15, 5, 2, 400, 80], items: [
     ["z", "Zgłoszenia z opisem i zdjęciami", "Długie rozmowy, żeby ustalić, co się dzieje z autem.", "Formularz: marka, model, usterka, zdjęcia. Wszystko na telefonie, zanim auto przyjedzie.", 2],
     ["z", "SMS „auto gotowe do odbioru”", "Dzwonienie do każdego klienta z osobna.", "Jedno kliknięcie i klient dostaje wiadomość z kwotą do zapłaty.", 2],
-    ["z", "Przypomnienia o przeglądach i oponach", "Klienci przypominają sobie o wymianie opon w ostatniej chwili.", "Sezonowe przypomnienia do Twoich klientów z linkiem do zapisu.", 1],
+    ["z", "Przypomnienia o przeglądach i oponach", "Klienci przypominają sobie o wymianie opon w ostatniej chwili.", "Sezonowe przypomnienia do Twoich klientów z linkiem do zapisu.", 1, "soon"],
     ["a", "Asystent: ceny i terminy", "„Ile kosztuje wymiana klocków?” w trakcie pracy pod autem.", "Asystent podaje ceny orientacyjne i zbiera dane do oddzwonienia.", 2],
     ["z", "Wyceny z gotowego szablonu", "Wieczorne pisanie wycen w zeszycie lub Wordzie.", "Wycena z szablonu wysyła się klientowi mailem w kilka minut.", 2],
     ["s", "Strona z usługami i opiniami", "Nowi klienci nie wiedzą, czym się zajmujesz.", "Strona z usługami, godzinami, mapą i opiniami z Google.", 0.5]]},
@@ -1109,19 +1143,19 @@ pl: {
     ["z", "Zapytania z metrażem i zdjęciami", "Każde zapytanie to kilka telefonów, żeby poznać szczegóły.", "Formularz zbiera metraż, zakres prac, zdjęcia i budżet od razu.", 2],
     ["a", "Asystent umawiający oględziny", "Odbierasz telefony na budowie i gubisz zapytania.", "Asystent zbiera szczegóły i proponuje termin oględzin.", 2],
     ["z", "Oferty z szablonu", "Pisanie oferty od zera zajmuje cały wieczór.", "Oferta z Twojego szablonu jest gotowa do wysłania w kilkanaście minut.", 3],
-    ["z", "Przypomnienie o wysłanej ofercie", "Oferty wiszą bez odpowiedzi i nikt się nie odzywa.", "Po 3 dniach klient sam dostaje uprzejme przypomnienie.", 1],
+    ["z", "Przypomnienie o wysłanej ofercie", "Oferty wiszą bez odpowiedzi i nikt się nie odzywa.", "Po 3 dniach klient sam dostaje uprzejme przypomnienie.", 1, "soon"],
     ["s", "Galeria realizacji", "Zdjęcia prac są tylko w Twoim telefonie.", "Strona z realizacjami „przed i po”, która sprzedaje za Ciebie.", 0.5],
-    ["z", "Informacja o przyjeździe ekipy", "Klienci dzwonią z pytaniem, kiedy przyjedziecie.", "Automatyczny SMS dzień wcześniej z godziną przyjazdu.", 1]]},
+    ["z", "Informacja o przyjeździe ekipy", "Klienci dzwonią z pytaniem, kiedy przyjedziecie.", "Automatyczny SMS dzień wcześniej z godziną przyjazdu.", 1, "soon"]]},
   { id: "silownia", name: "Siłownia i trener", calc: [15, 40, 4, 6, 120, 90], items: [
     ["z", "Zapisy na treningi i zajęcia online", "Ustalasz terminy w wiadomościach, w przerwach między treningami.", "Klient sam wybiera trening personalny albo zajęcia, a grafik uzupełnia się sam.", 3],
     ["a", "Asystent: cennik, karnety, godziny", "Wciąż te same pytania o ceny, karnety i godziny otwarcia.", "Asystent odpowiada od razu, także w nocy, i zaprasza na trening próbny.", 3],
     ["z", "Spersonalizowany plan treningowy", "Rozpisujesz plan ręcznie i wysyłasz zdjęcie kartki.", "Klient wypełnia krótką ankietę (cel, poziom, dni) i dostaje przykładowy plan. Ty tylko go poprawiasz.", 2],
-    ["z", "Przypomnienia i karnety", "Klient zapomina o treningu, a karnet kończy się bez przedłużenia.", "SMS przed treningiem i przypomnienie o końcu karnetu z linkiem do przedłużenia.", 1.5],
+    ["z", "Przypomnienia i karnety", "Klient zapomina o treningu, a karnet kończy się bez przedłużenia.", "SMS przed treningiem i przypomnienie o końcu karnetu z linkiem do przedłużenia.", 1.5, "soon"],
     ["s", "Strona z ofertą i przemianami", "Nowi klienci znają Cię tylko z Instagrama.", "Strona z ofertą, cennikiem, opiniami i zdjęciami przemian podopiecznych.", 1],
     ["z", "Powrót klientów i opinie", "Klient przestaje przychodzić i nikt tego nie zauważa.", "Po dwóch tygodniach przerwy wysyła się wiadomość z zaproszeniem, a zadowoleni dostają prośbę o opinię w Google.", 1]]},
   { id: "gastro", name: "Restauracja i kawiarnia", calc: [25, 30, 3, 8, 150, 70], items: [
     ["z", "Rezerwacje stolików online", "Telefon dzwoni w samym środku obiadowego ruchu.", "Gość sam rezerwuje stolik, a Ty widzisz listę rezerwacji na dziś.", 3],
-    ["z", "Potwierdzenie rezerwacji", "Zarezerwowane stoliki stoją puste.", "SMS z prośbą o potwierdzenie przyjścia kilka godzin wcześniej.", 1],
+    ["z", "Potwierdzenie rezerwacji", "Zarezerwowane stoliki stoją puste.", "SMS z prośbą o potwierdzenie przyjścia kilka godzin wcześniej.", 1, "soon"],
     ["a", "Asystent: menu, alergeny, parking", "Te same pytania w wiadomościach przez cały dzień.", "Asystent odpowiada od razu, także po zamknięciu lokalu.", 3],
     ["z", "Zapytania o imprezy i catering", "Długa wymiana wiadomości, żeby ustalić szczegóły przyjęcia.", "Formularz zbiera datę, liczbę gości i budżet. Dostajesz gotowe zapytanie.", 2],
     ["s", "Menu na stronie", "Nieaktualne menu w PDF albo tylko na zdjęciu.", "Menu na stronie, które zmienisz w minutę, czytelne na telefonie.", 1],
@@ -1136,7 +1170,9 @@ en: {
   sumA: "The selected solutions can give you back", sumB: "a week",
   pick: "First choose your industry above – I will show the solutions and the calculator.", ask: "I want this proposal", none: "Tick at least one item",
   tags: { s: "Website", a: "AI assistant", z: "Automation" },
+  soon: "Coming soon", sumSoon: "Including ~{h} h from solutions marked “Coming soon”. These are not available yet.",
   calc: {
+    calcSoon: "This result also includes appointment reminders and e-mail handling. These parts are coming soon.",
     h3: 'Calculate your <span class="gold">gain</span>',
     sub: "The sliders are set for the selected industry. Adjust them to match your usual week.",
     msgs: "Messages and calls from customers per day",
@@ -1146,15 +1182,15 @@ en: {
     visit: "Average value of one visit or job",
     rate: "What your working hour is worth",
     rTime: "time saved per month", rTimeVal: "what that time is worth",
-    rNoshow: "recovered thanks to reminders", rYear: "per year",
+    rNoshow: "recovered thanks to reminders (coming soon)", rYear: "per year",
     barNow: "Today", barAfter: "With automation",
     payback: "The AI assistant (990 zł + 79 zł/month) pays for itself in about {d} days.",
     paybackFast: "The AI assistant (990 zł + 79 zł/month) pays for itself in less than a week.",
-    note: "A rough estimate. I assume about 3 min per message and 4 min to arrange a visit. The assistant and automations take over 60–70% of these tasks and half of the paperwork, and reminders save about 40% of missed visits.",
+    note: "A rough estimate. I assume about 3 min per message and 4 min to arrange a visit. The assistant and automations take over 60–70% of these tasks and half of the paperwork, and reminders (coming soon) could save about 40% of missed visits. The assistant’s payback is calculated without reminders and paperwork.",
     cta: "I want this time back",
     h: "h", zl: "zł", perMonth: "zł / month"
   },
-  form: { topic: "AI agents and automation", lead: "Industry: {b}. I'm interested in:", calc: "From the calculator: about {h} h and {z} zł per month." },
+  form: { topic: "AI agents and automation", lead: "Industry: {b}. I'm interested in:", calc: "From the calculator: about {h} h and {z} zł per month (including parts coming soon)." },
   list: [
   { id: "fryzjer", name: "Hair salon", items: [
     ["Online booking 24/7", "You answer the phone with scissors in hand or call back in the evening.", "Clients choose the service, stylist and time themselves, and the visit lands in your calendar."],
@@ -1215,7 +1251,9 @@ es: {
   sumA: "Las soluciones marcadas pueden devolverte", sumB: "a la semana",
   pick: "Primero elige tu sector arriba: te mostraré las soluciones y la calculadora.", ask: "Quiero esta propuesta", none: "Marca al menos una opción",
   tags: { s: "Web", a: "Asistente IA", z: "Automatización" },
+  soon: "Próximamente", sumSoon: "Incluye ~{h} h de soluciones marcadas «Próximamente». Todavía no están disponibles.",
   calc: {
+    calcSoon: "Este resultado incluye también los recordatorios de citas y la gestión de correos. Estas partes estarán disponibles próximamente.",
     h3: 'Calcula tu <span class="gold">ahorro</span>',
     sub: "He ajustado los controles al sector elegido. Cámbialos según tu semana habitual.",
     msgs: "Mensajes y llamadas de clientes al día",
@@ -1225,15 +1263,15 @@ es: {
     visit: "Valor medio de una cita o trabajo",
     rate: "Cuánto vale tu hora de trabajo",
     rTime: "de tiempo recuperado al mes", rTimeVal: "lo que vale ese tiempo",
-    rNoshow: "recuperado gracias a los recordatorios", rYear: "al año",
+    rNoshow: "recuperado gracias a los recordatorios (próximamente)", rYear: "al año",
     barNow: "Ahora", barAfter: "Con automatización",
     payback: "El asistente de IA (990 zł + 79 zł/mes) se amortiza en unos {d} días.",
     paybackFast: "El asistente de IA (990 zł + 79 zł/mes) se amortiza en menos de una semana.",
-    note: "Estimación orientativa. Calculo unos 3 min por mensaje y 4 min por cita. El asistente y las automatizaciones asumen el 60–70% de estas tareas y la mitad del papeleo, y los recordatorios salvan cerca del 40% de las citas perdidas.",
+    note: "Estimación orientativa. Calculo unos 3 min por mensaje y 4 min por cita. El asistente y las automatizaciones asumen el 60–70% de estas tareas y la mitad del papeleo, y los recordatorios (próximamente) podrían salvar cerca del 40% de las citas perdidas. La amortización del asistente se calcula sin recordatorios ni papeleo.",
     cta: "Quiero recuperar este tiempo",
     h: "h", zl: "zł", perMonth: "zł / mes"
   },
-  form: { topic: "Agentes de IA y automatizaciones", lead: "Sector: {b}. Me interesa:", calc: "Según la calculadora: unas {h} h y {z} zł al mes." },
+  form: { topic: "Agentes de IA y automatizaciones", lead: "Sector: {b}. Me interesa:", calc: "Según la calculadora: unas {h} h y {z} zł al mes (incluye partes disponibles próximamente)." },
   list: [
   { id: "fryzjer", name: "Peluquería", items: [
     ["Reservas online 24/7", "Coges el teléfono con las tijeras en la mano o devuelves llamadas por la noche.", "El cliente elige servicio, peluquero y hora, y la cita entra en tu calendario."],
@@ -1293,7 +1331,7 @@ es: {
   var root=document.getElementById('branze'); if(!root||!window.JD_BRANZE) return;
   var lang=(document.documentElement.lang||'pl').slice(0,2), D=JD_BRANZE[lang]||JD_BRANZE.pl, P=JD_BRANZE.pl, C=D.calc;
   var list=D.list.map(function(b,i){var pb=P.list[i];return {id:pb.id,name:b.name,calc:pb.calc,items:b.items.map(function(it,j){var p=pb.items[j];
-    return lang==='pl'?{tag:p[0],t:p[1],now:p[2],aft:p[3],h:p[4]}:{tag:p[0],t:it[0],now:it[1],aft:it[2],h:p[4]}})}});
+    return lang==='pl'?{tag:p[0],t:p[1],now:p[2],aft:p[3],h:p[4],soon:!!p[5]}:{tag:p[0],t:it[0],now:it[1],aft:it[2],h:p[4],soon:!!p[5]}})}});
   var cur=-1, sel={}, fmt=function(n,d){return n.toLocaleString(lang==='en'?'en-GB':lang==='es'?'es-ES':'pl-PL',{maximumFractionDigits:d||0})};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var pills=root.querySelector('.bz-pills'), rows=root.querySelector('.bz-rows'), sumH=root.querySelector('.bz-sum b'), ask=root.querySelector('.bz-ask'), hint=root.querySelector('.bz-hint');
@@ -1317,13 +1355,13 @@ es: {
   if(location.hash==='#kalkulator')setTimeout(needPick,300);
   function pick(i){cur=i;sel={};
     var b=list[i];rows.innerHTML=b.items.map(function(it,k){return '<button type="button" class="bz-row" aria-pressed="false" data-k="'+k+'">'+
-      '<span class="bz-head"><span class="bz-tag bz-'+it.tag+'">'+esc(D.tags[it.tag])+'</span><strong>'+esc(it.t)+'</strong><span class="bz-h">−'+fmt(it.h,1)+' '+esc(D.perWeek)+'</span><span class="bz-check" aria-hidden="true"></span></span>'+
+      '<span class="bz-head"><span class="bz-tag bz-'+it.tag+'">'+esc(D.tags[it.tag])+'</span><strong>'+esc(it.t)+(it.soon?' <span class="bz-tag bz-soon">'+esc(D.soon)+'</span>':'')+'</strong><span class="bz-h">−'+fmt(it.h,1)+' '+esc(D.perWeek)+'</span><span class="bz-check" aria-hidden="true"></span></span>'+
       '<span class="bz-cmp"><span class="bz-now"><em>'+esc(D.now)+'</em>'+esc(it.now)+'</span><span class="bz-aft"><em>'+esc(D.after)+'</em>'+esc(it.aft)+'</span></span></button>'}).join('');
-    /* na start zaznaczone 3 pierwsze rozwiązania, żeby od razu było widać przykładowy zysk */
-    [].forEach.call(rows.children,function(r){var k=+r.dataset.k;if(k<3){sel[k]=true;r.setAttribute('aria-pressed','true')}
+    /* na start zaznaczone 3 pierwsze dostępne rozwiązania (bez „wkrótce”), żeby od razu było widać przykładowy zysk */
+    var n=0;[].forEach.call(rows.children,function(r){var k=+r.dataset.k;if(!b.items[k].soon&&n<3){n++;sel[k]=true;r.setAttribute('aria-pressed','true')}
       r.addEventListener('click',function(){sel[k]=!sel[k];r.setAttribute('aria-pressed',sel[k]?'true':'false');sum()})});
     sum();setCalc(b.calc);}
-  function sum(){var b=list[cur],h=0;b.items.forEach(function(it,k){if(sel[k])h+=it.h});sumH.textContent='~'+fmt(h,1)+' '+C.h;hint.hidden=true}
+  function sum(){var b=list[cur],h=0,hs=0,ss=root.querySelector('.bz-sumsoon');b.items.forEach(function(it,k){if(sel[k]){h+=it.h;if(it.soon)hs+=it.h}});ss.hidden=!hs;ss.textContent=D.sumSoon.replace('{h}',fmt(hs,1));sumH.textContent='~'+fmt(h,1)+' '+C.h;hint.hidden=true}
   /* kalkulator */
   var F=['msgs','book','paper','noshow','visit','rate'], inp={};
   F.forEach(function(f){inp[f]=root.querySelector('[name="bz-'+f+'"]');inp[f].addEventListener('input',calc)});
@@ -1338,10 +1376,11 @@ es: {
     out('year').textContent=fmt(Math.round(tot*12/100)*100)+' '+C.zl;
     out('nowH').textContent=fmt(now,1)+' '+D.perWeek; out('aftH').textContent=fmt(aft,1)+' '+D.perWeek;
     root.querySelector('.bz-bar.now i').style.width=now>0?'100%':'0';root.querySelector('.bz-bar.aft i').style.width=now>0?(aft/now*100)+'%':'0';
-    var net=tot-79, pb=out('payback'); if(net>0){var d=Math.ceil(990/(net/30));pb.textContent=d<7?C.paybackFast:C.payback.replace('{d}',fmt(d));pb.hidden=false}else pb.hidden=true;
+    /* zwrot kosztu asystenta: tylko wiadomości i umawianie (bez przypomnień i papierologii) */
+    var net=(mH*.65+bH*.7)*4.33*g('rate')-79, pb=out('payback'); if(net>0){var d=Math.ceil(990/(net/30));pb.textContent=d<7?C.paybackFast:C.payback.replace('{d}',fmt(d));pb.hidden=false}else pb.hidden=true;
     last={h:Math.round(sm),z:Math.round(tot/10)*10}}
   /* przejście do formularza z gotowym opisem */
-  function toForm(withItems){var b=list[cur],picked=b.items.filter(function(it,k){return sel[k]}).map(function(it){return '- '+it.t});
+  function toForm(withItems){var b=list[cur],picked=b.items.filter(function(it,k){return sel[k]}).map(function(it){return '- '+it.t+(it.soon?' ('+D.soon.toLowerCase()+')':'')});
     if(withItems&&!picked.length){hint.hidden=false;return}
     var t=document.getElementById('t'),m=document.getElementById('m');
     if(t)[].forEach.call(t.options,function(o){if(o.text===D.form.topic)t.value=o.value});
@@ -1360,7 +1399,7 @@ es: {
   <div class="grid">
     <div class="card"><h3>Strona internetowa</h3><p>Czytelna, szybka i dobrze wyglądająca na telefonie. Cennik, zdjęcia, mapa dojazdu, przycisk „Zadzwoń” i formularz.</p><p class="for">Dla firm, które nie mają strony lub mają przestarzałą.</p><p class="more"><a href="/strony-internetowe-dla-firm">Więcej o stronach dla firm →</a></p></div>
     <div class="card"><h3>Asystent AI na stronie</h3><p>Odpowiada klientom na pytania o ceny, godziny i usługi, nawet gdy zamykasz salon, i zbiera ich dane do kontaktu.</p><p class="for">Dla firm, które ciągle odpowiadają na te same pytania.</p><p class="more"><a href="/asystent-ai-na-strone">Więcej o asystencie AI →</a></p></div>
-    <div class="card"><h3>Agenci AI i automatyzacje</h3><p>Agent, który sam przyjmuje zapytania, odpowiada na maile i przypomina o wizytach. Mniej ręcznej pracy dla Ciebie.</p><p class="for">Dla firm, którym brakuje czasu na papierologię.</p><p class="more"><a href="/automatyzacje-ai-dla-firm">Więcej o automatyzacjach →</a></p></div>
+    <div class="card"><h3>Agenci AI i automatyzacje</h3><p>Zapytanie z formularza trafia od razu na Twój telefon, a klient dostaje potwierdzenie. Inne powtarzalne zadania automatyzuję na zamówienie.</p><p class="for">Dla firm, którym brakuje czasu na papierologię.</p><p class="more"><a href="/automatyzacje-ai-dla-firm">Więcej o automatyzacjach →</a></p></div>
   </div>
 </div></section>
 
@@ -1388,7 +1427,7 @@ es: {
     <div class="card"><h3>Wizytówka</h3><p class="amt">od 1&nbsp;490&nbsp;zł</p><p>Jedna przewijana strona: oferta, cennik usług, galeria, opinie, mapa dojazdu, przycisk „Zadzwoń” i WhatsApp, formularz kontaktowy, wersja na telefon. Pomagam z tekstami i zdjęciami.</p><div class="meta"><p class="for">Realizacja: do 7 dni</p></div></div>
     <div class="card"><h3>Strona firmowa</h3><p class="amt">od 2&nbsp;990&nbsp;zł</p><p>Do 5 podstron (np. oferta, cennik, galeria, o nas, kontakt), wszystko z pakietu Wizytówka, Google Maps i wizytówka Google, polityka prywatności.</p><div class="meta"><p class="for">Realizacja: do 14 dni</p><p class="note">Każda dodatkowa wersja językowa: +490&nbsp;zł</p></div></div>
     <div class="card"><h3>Asystent AI na stronie</h3><p class="amt">od 990&nbsp;zł<small>+ 79&nbsp;zł/mies.</small></p><p>Uczony na Twoim cenniku i pytaniach klientów. Odpowiada 24/7, zbiera imię i telefon, wysyła zapytania na Twój e-mail. Abonament obejmuje koszty AI i poprawki odpowiedzi.</p></div>
-    <div class="card"><h3>Automatyzacja</h3><p class="amt">od 1&nbsp;490&nbsp;zł</p><p>Jedna konkretna automatyzacja, np. zapytania od klientów, przypomnienia o wizytach albo maile. Dokładną cenę podaję po rozmowie, przed startem.</p><div class="meta"><p class="note">Większe wdrożenia i agenci AI: wycena indywidualna.</p></div></div>
+    <div class="card"><h3>Automatyzacja na zamówienie</h3><p class="amt">od 1&nbsp;490&nbsp;zł</p><p>Przygotowana od zera pod Twój sposób pracy, np. wszystkie zapytania w jednej tabeli albo wyceny z Twojego szablonu. Dokładną cenę podaję po rozmowie, przed startem.</p><div class="meta"><p class="note">Szukasz czegoś prostszego? Gotowa „Szybka odpowiedź” kosztuje od 690&nbsp;zł + 59&nbsp;zł/mies. <a href="#automatyzacje">Zobacz, co robi</a></p></div></div>
     <div class="card"><h3>Opieka nad stroną</h3><p class="amt">49&nbsp;zł/mies.<small>lub 490&nbsp;zł/rok (2 miesiące gratis)</small></p><p>Domena, hosting, certyfikat SSL, kopia zapasowa, pilnowanie czy strona i formularz działają, drobne zmiany do 30 min w miesiącu (ceny, godziny, zdjęcie, komunikat). Odpowiedź w ciągu 2 dni roboczych.</p><div class="meta"><p class="note">Większe zmiany wyceniam osobno, od 150&nbsp;zł.</p></div></div>
   </div>
   <div class="prices-after">
@@ -1414,6 +1453,23 @@ es: {
 </div></section>
 
 <style>.gw-h{font-size:clamp(24px,2.6vw,32px);margin:64px 0 24px}@media (max-width:640px){.gw-h{margin-top:48px}}</style>
+<!-- automatyzacje -->
+<section id="automatyzacje"><div class="wrap">
+  <h2>Automatyzacje, które <span class="blue">pracują za Ciebie</span></h2>
+  <p class="sub">Zaczynasz od jednej rzeczy, która zabiera Ci najwięcej czasu. Resztę dokładasz, gdy zobaczysz efekt.</p>
+  <div class="prices p3">
+    <div class="card"><h3>Szybka odpowiedź</h3><p class="amt">od 690&nbsp;zł<small>+ 59&nbsp;zł/mies.</small></p><p>Zapytanie z formularza od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła. Odpisujesz prosto z telefonu, bez siadania do komputera.</p><div class="meta"><p class="for">Dla firm, którym umykają zapytania.</p></div></div>
+    <div class="card"><h3>Przypomnienia o wizytach</h3><p class="soon">Wkrótce</p><p>Dzień przed wizytą klient dostaje SMS i może ją potwierdzić albo odwołać. Mniej pustych okienek w grafiku.</p><div class="meta"><p class="for">Dla salonów, gabinetów i warsztatów.</p></div></div>
+    <div class="card"><h3>Asystent maili</h3><p class="soon">Wkrótce</p><p>AI czyta maile i przygotowuje odpowiedzi według Twojego cennika. Ty sprawdzasz i klikasz „wyślij”.</p><div class="meta"><p class="for">Dla firm, które co wieczór odpisują na maile.</p></div></div>
+  </div>
+  <div class="prices-after">
+    <p class="promo"><strong>Pakiet na start:</strong> strona Wizytówka i „Szybka odpowiedź” razem od <strong>1&nbsp;990&nbsp;zł</strong> zamiast 2&nbsp;180&nbsp;zł, plus 59&nbsp;zł/mies.</p>
+    <p class="fine">Pakiet nie łączy się ze zniżką −20%. Inną automatyzację, robioną na zamówienie, wyceniam po bezpłatnej rozmowie, od 1&nbsp;490&nbsp;zł.</p>
+    <a class="btn" href="#kontakt">Porozmawiajmy o automatyzacji</a>
+  </div>
+</div></section>
+<!-- /automatyzacje -->
+
 <section id="wspolpraca"><div class="wrap">
   <h2>Jak wygląda <span class="gold">współpraca</span></h2>
   <p class="sub">Cztery proste kroki. Dużą część pracy biorę na siebie.</p>
@@ -1434,7 +1490,7 @@ es: {
 <section id="o-mnie"><div class="wrap about">
   <div class="aboutl"><h2>Cześć, jestem <span class="gold">Jakub</span></h2><img class="aboutimg" alt="Jakub Danek" src="/img/jakub-o-mnie.404c72b8.webp" width="1000" height="750" loading="lazy" decoding="async"></div>
   <div>
-    <p>Tworzę strony internetowe z pełną automatyzacją. Pomagam właścicielom firm zaoszczędzić czas i pieniądze: ustawiam automatyzacje AI, które same odpisują klientom, umawiają wizyty i przypominają o nich – więc mniej klientów Ci ucieka, a Ty zajmujesz się tym, co naprawdę ważne. Na każdą wiadomość odpowiadam w ciągu 24 godzin.</p>
+    <p>Tworzę strony internetowe i automatyzacje AI. Pomagam właścicielom firm zaoszczędzić czas i pieniądze: ustawiam asystentów AI, którzy odpowiadają na pytania klientów, i automatyzacje, które od razu przekazują Ci ich zapytania – więc mniej klientów Ci ucieka, a Ty zajmujesz się tym, co naprawdę ważne. Na każdą wiadomość odpowiadam w ciągu 24 godzin.</p>
   </div>
 </div></section>
 
@@ -1444,14 +1500,14 @@ es: {
   <h2>Najczęstsze <span class="gold">pytania</span></h2>
   <p class="sub">To, o co właściciele firm pytają mnie najczęściej. Nie ma tu Twojego pytania? <a href="#kontakt">Zadzwoń albo napisz</a>.</p>
   <div class="faq">
-    <details><summary>Ile kosztuje strona internetowa?</summary><p>Wizytówka (jedna przewijana strona) kosztuje od 1&nbsp;490&nbsp;zł, a strona firmowa do 5 podstron od 2&nbsp;990&nbsp;zł. Każda dodatkowa wersja językowa to +490&nbsp;zł. Asystent AI na stronie: od 990&nbsp;zł + 79&nbsp;zł/mies. Jedna konkretna automatyzacja: od 1&nbsp;490&nbsp;zł. Opieka nad stroną: 49&nbsp;zł/mies. lub 490&nbsp;zł/rok. Ceny są końcowe, bez ukrytych kosztów. Płacisz 50% przed rozpoczęciem prac i 50% przed publikacją.</p></details>
+    <details><summary>Ile kosztuje strona internetowa?</summary><p>Wizytówka (jedna przewijana strona) kosztuje od 1&nbsp;490&nbsp;zł, a strona firmowa do 5 podstron od 2&nbsp;990&nbsp;zł. Każda dodatkowa wersja językowa to +490&nbsp;zł. Asystent AI na stronie: od 990&nbsp;zł + 79&nbsp;zł/mies. „Szybka odpowiedź” (zapytania z formularza od razu na telefonie): od 690&nbsp;zł + 59&nbsp;zł/mies. Automatyzacja na zamówienie: od 1&nbsp;490&nbsp;zł. Opieka nad stroną: 49&nbsp;zł/mies. lub 490&nbsp;zł/rok. Ceny są końcowe, bez ukrytych kosztów. Płacisz 50% przed rozpoczęciem prac i 50% przed publikacją.</p></details>
     <details><summary>Ile trwa zrobienie strony?</summary><p>Wizytówkę robię do 7 dni, stronę firmową do 14 dni. Czas liczę od otrzymania tekstów i zdjęć, a terminy dotyczą podstawowego zakresu. Bezpłatną próbkę dostajesz wcześniej, zanim cokolwiek zapłacisz.</p></details>
     <details><summary>Czy muszę mieć gotowe teksty i zdjęcia?</summary><p>Nie. Pomagam z tekstami i zdjęciami. Wystarczy, że opowiesz mi o swojej firmie, usługach i cenach, a ja przygotuję z tego treść strony. Twoje własne zdjęcia (np. wnętrza, realizacji, zespołu) zawsze działają najlepiej, więc jeśli je masz, warto je wysłać.</p></details>
     <details><summary>Co z domeną i hostingiem?</summary><p>Załatwiam je za Ciebie. Domena, hosting, certyfikat SSL i kopia zapasowa są w opiece nad stroną (49&nbsp;zł/mies. lub 490&nbsp;zł/rok). Jeśli masz już domenę, powiedz o tym na rozmowie, ustalimy, co z nią zrobić.</p></details>
     <details><summary>Czy mogę sam zmieniać ceny i godziny otwarcia?</summary><p>Nie musisz. W opiece nad stroną drobne zmiany robię ja: ceny, godziny, zdjęcie albo komunikat, do 30 minut w miesiącu. Wystarczy SMS, WhatsApp lub e-mail, odpowiadam w ciągu 2 dni roboczych. Większe zmiany wyceniam osobno, od 150&nbsp;zł.</p></details>
     <details><summary>Co jeśli próbka strony mi się nie spodoba?</summary><p>Próbka jest bezpłatna i do niczego nie zobowiązuje. Możesz powiedzieć, co zmienić, albo zrezygnować i nic nie płacisz. Szczegóły i płatność ustalamy dopiero wtedy, gdy próbka Ci się spodoba.</p></details>
     <details><summary>Jak działa asystent AI na stronie?</summary><p>To okienko czatu na Twojej stronie, które zna Twój cennik, usługi i godziny. Odpowiada klientom o każdej porze, zbiera imię i telefon i wysyła zapytanie na Twój e-mail. To, co mówi, ustalamy razem przed uruchomieniem. Kosztuje od 990&nbsp;zł + 79&nbsp;zł/mies. (abonament obejmuje koszty AI i poprawki odpowiedzi). Okienko „Szybkie pytania” w rogu strony jdstudio.pl to gotowe odpowiedzi, nie asystent AI.</p></details>
-    <details><summary>Ile kosztuje automatyzacja?</summary><p>Jedna konkretna automatyzacja, np. zapytania od klientów, przypomnienia o wizytach albo maile, kosztuje od 1&nbsp;490&nbsp;zł. Dokładną cenę podaję po rozmowie, zanim zaczniemy. Większe wdrożenia i agentów AI wyceniam indywidualnie.</p></details>
+    <details><summary>Ile kosztuje automatyzacja?</summary><p>Zależy, czy wybierasz gotową usługę, czy coś robionego specjalnie dla Ciebie. Gotowa „Szybka odpowiedź” kosztuje od 690&nbsp;zł + 59&nbsp;zł/mies.: zapytanie z formularza od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła. Automatyzacja na zamówienie, przygotowana od zera pod Twój sposób pracy, kosztuje od 1&nbsp;490&nbsp;zł, a dokładną cenę podaję po rozmowie, zanim zaczniemy. Większe wdrożenia i agentów AI wyceniam indywidualnie. Przypomnienia o wizytach i asystent maili będą dostępne wkrótce.</p></details>
     <details><summary>Czy wystawiasz fakturę?</summary><p>Wystawiam rachunek, nie fakturę VAT. Ceny na stronie są cenami końcowymi.</p></details>
     <details><summary>Czy dane moich klientów są bezpieczne?</summary><p>Tak. Asystent i automatyzacje zbierają tylko te dane, które są naprawdę potrzebne, np. imię i telefon do oddzwonienia. Wszystko ustawiam zgodnie z RODO i na Twoich kontach, więc dane zostają u Ciebie. Niczego nie sprzedaję ani nikomu nie udostępniam.</p></details>
     <details><summary>Czy muszę znać się na technologii?</summary><p>Nie. Wszystko ustawiam za Ciebie, a potem pokazuję krok po kroku, jak z tego korzystać. Jeśli coś będzie niejasne, po prostu dzwonisz albo piszesz.</p></details>
@@ -1502,10 +1558,10 @@ es: {
   var TIME='Wizytówkę robię do 7 dni, a stronę firmową do 14 dni (podstawowy zakres, liczone od otrzymania tekstów i zdjęć). Bezpłatną próbkę strony przygotowuję zwykle szybko, po krótkiej rozmowie.';
   var FAQ=[
     [/ile\s+(to\s+)?(trwa|potrwa|zajmie|zajmuje|czasu|dni|tygodni)|jak\s+d[lł]ugo|w\s+jakim\s+czasie|jak\s+szybko/i,TIME],
-    [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Cennik (ceny końcowe): wizytówka (jedna strona) od 1 490 zł, realizacja do 7 dni; strona firmowa (do 5 podstron) od 2 990 zł, do 14 dni; asystent AI na stronie od 990 zł + 79 zł/mies.; jedna konkretna automatyzacja od 1 490 zł; opieka nad stroną 49 zł/mies. Pierwszym 6 klientom daję −20%. Szczegóły są w sekcji „Cennik”, a dokładna wycena po rozmowie jest bezpłatna. '+CONTACT],
+    [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Cennik (ceny końcowe): wizytówka (jedna strona) od 1 490 zł, realizacja do 7 dni; strona firmowa (do 5 podstron) od 2 990 zł, do 14 dni; asystent AI na stronie od 990 zł + 79 zł/mies.; „Szybka odpowiedź” (zapytania z formularza od razu na telefonie) od 690 zł + 59 zł/mies.; automatyzacja na zamówienie od 1 490 zł; opieka nad stroną 49 zł/mies. Pierwszym 6 klientom daję −20%. Szczegóły są w sekcji „Cennik”, a dokładna wycena po rozmowie jest bezpłatna. '+CONTACT],
     [/wsp[oó]łprac|jak to wygl|etap|krok|proces|jak zacz/i,'Wygląda to tak: 1) bezpłatna rozmowa o Twojej firmie, 2) bezpłatna próbka strony, 3) uruchomienie, czyli domena, hosting i formularz, 4) zapytania od klientów trafiają prosto na Twój e-mail i telefon.'],
     [/asystent|czat|chat|ai|sztuczn|bot/i,'Asystent AI odpowiada Twoim klientom na stronie o każdej porze: zna cennik, godziny i dojazd, zbiera dane kontaktowe i pomaga umówić wizytę. Chętnie pokażę, jak to działa, na bezpłatnej rozmowie.'],
-    [/automaty|agent|e-?mail|przypomn/i,'Agenci AI i automatyzacje przejmują powtarzalne zadania: odpowiadają na wiadomości, wysyłają przypomnienia o wizytach i porządkują zapytania. Opowiedz mi o swojej firmie, a podpowiem, co da się zautomatyzować. Jedna konkretna automatyzacja kosztuje od 1 490 zł, dokładną cenę podaję po rozmowie. Większe wdrożenia i agentów AI wyceniam indywidualnie.'],
+    [/automaty|agent|e-?mail|przypomn/i,'Gotowa usługa to „Szybka odpowiedź” (od 690 zł + 59 zł/mies.): zapytanie z formularza od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła. Inne automatyzacje robię na zamówienie, od 1 490 zł, a dokładną cenę podaję po rozmowie. Większe wdrożenia i agentów AI wyceniam indywidualnie. Przypomnienia o wizytach i asystent maili będą dostępne wkrótce.'],
     [/czas|termin|kiedy|szybko/i,TIME],
     [/przyk[lł]ad|portfolio|wzor|realizac/i,'Moje realizacje zobaczysz na tej stronie w sekcji „Realizacje”. Pierwszym 6 klientom daję −20% w zamian za opinię i zgodę na pokazanie strony. Mogę też przygotować bezpłatną próbkę Twojej strony.'],
     [/domen|hosting|serwer/i,'Domenę i hosting załatwiam za Ciebie, nie musisz się tym zajmować.'],

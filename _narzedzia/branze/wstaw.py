@@ -26,7 +26,7 @@ def blok(lang):
   <p class="bz-pick" role="status" hidden></p>
   <div class="bz-body" id="bz-body"><div class="bz-inner" inert>
   <div class="bz-rows" aria-live="polite"></div>
-  <div class="bz-bottom"><p class="bz-sum">{g('sumA')} <b>~0 h</b> {g('sumB')}</p><p class="bz-hint" hidden>{g('none')}</p><button type="button" class="btn bz-ask">{g('ask')}</button></div>
+  <div class="bz-bottom"><p class="bz-sum">{g('sumA')} <b>~0 h</b> {g('sumB')}<small class="bz-sumsoon" hidden></small></p><p class="bz-hint" hidden>{g('none')}</p><button type="button" class="btn bz-ask">{g('ask')}</button></div>
   <div class="bz-calc" id="kalkulator">
     <div class="bz-in-col">
       <h3>{c('h3')}</h3><p class="bz-csub">{c('sub')}</p>
@@ -35,6 +35,7 @@ def blok(lang):
     </div>
     <div class="bz-out" aria-live="polite">
       <p class="bz-total"><span data-o="total"></span><small>{c('rYear')}: <b data-o="year"></b></small></p>
+      <p class="bz-calcsoon">{c('calcSoon')}</p>
       <div class="bz-kpi"><p><b data-o="time"></b>{c('rTime')}</p><p><b data-o="tval"></b>{c('rTimeVal')}</p><p><b data-o="noshow"></b>{c('rNoshow')}</p></div>
       <div class="bz-bars"><p>{c('barNow')} <span data-o="nowH"></span></p><div class="bz-bar now"><i></i></div><p>{c('barAfter')} <span data-o="aftH"></span></p><div class="bz-bar aft"><i></i></div></div>
       <p class="bz-pay" data-o="payback" hidden></p>
