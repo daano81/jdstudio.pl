@@ -3,7 +3,7 @@ window.JD_BRANZE = {
 pl: {
   kicker: "Twoja branża",
   h2: 'Zobacz, co <span class="blue">zyskasz</span> w swojej firmie',
-  sub: "Wybierz branżę. Pokażę, jak dziś wygląda Twój dzień i co może zrobić za Ciebie strona, asystent AI i automatyzacje. Zaznacz, co Ci się przyda.",
+  sub: "Wybierz branżę. Pokażę, jak dziś wygląda Twój dzień i co może zrobić za Ciebie automatyzacje, asystent AI i strona. Zaznacz, co Ci się przyda.",
   now: "Teraz", after: "Z JD Studio", perWeek: "h / tydz.",
   sumA: "Zaznaczone rozwiązania mogą oddać Ci", sumB: "tygodniowo",
   pick: "Najpierw wybierz branżę powyżej – pokażę rozwiązania i kalkulator.", ask: "Chcę taką propozycję", none: "Zaznacz przynajmniej jedną rzecz",
@@ -84,7 +84,7 @@ pl: {
 en: {
   kicker: "Your industry",
   h2: 'See what your business <span class="blue">gains</span>',
-  sub: "Pick your industry. I will show you what your day looks like today and what a website, an AI assistant and automations can do for you. Tick what you would use.",
+  sub: "Pick your industry. I will show you what your day looks like today and what automations, an AI assistant and a website can do for you. Tick what you would use.",
   now: "Today", after: "With JD Studio", perWeek: "h / week",
   sumA: "The selected solutions can give you back", sumB: "a week",
   pick: "First choose your industry above – I will show the solutions and the calculator.", ask: "I want this proposal", none: "Tick at least one item",
@@ -165,7 +165,7 @@ en: {
 es: {
   kicker: "Tu sector",
   h2: 'Mira lo que <span class="blue">gana</span> tu negocio',
-  sub: "Elige tu sector. Te muestro cómo es hoy tu día y qué pueden hacer por ti una web, un asistente de IA y las automatizaciones. Marca lo que te sirva.",
+  sub: "Elige tu sector. Te muestro cómo es hoy tu día y qué pueden hacer por ti las automatizaciones, un asistente de IA y una web. Marca lo que te sirva.",
   now: "Ahora", after: "Con JD Studio", perWeek: "h / sem.",
   sumA: "Las soluciones marcadas pueden devolverte", sumB: "a la semana",
   pick: "Primero elige tu sector arriba: te mostraré las soluciones y la calculadora.", ask: "Quiero esta propuesta", none: "Marca al menos una opción",

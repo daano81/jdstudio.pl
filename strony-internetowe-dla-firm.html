@@ -830,15 +830,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style>/* podstrona Leszno */.crumbs{font-size:14px;color:var(--muted);margin:0;padding-top:14px;padding-bottom:14px}.crumbs a{color:var(--muted)}.crumbs a:hover{color:var(--gold-hi)}.lz-area{max-width:46em;color:var(--muted);margin:30px 0 0}.lz-area strong{color:var(--ink)}.lz-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}.lz-contact .person{margin-top:24px}@media (max-width:640px){.lz-cta .btn{width:100%;text-align:center}}</style>
 <style>/* 2026-12-21: link do wizytówki Google */.person a.gbp{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}.person a.gbp svg{width:16px;height:16px;flex:none}.person a.gbp:hover{color:var(--gold-hi)}</style>
 <style>/* podstrony usług */.prices.p3{grid-template-columns:repeat(3,1fr)}.prices .card p a,.lz-area a,.sub a{color:var(--blue-hi)}.prices .card p.amt.txt{font-size:26px}.grid.g2{grid-template-columns:repeat(2,1fr)}.card p.soon{display:inline-block;margin:0 0 14px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;line-height:1.4;color:var(--gold)}@media (max-width:860px){.grid.g2,.prices.p3{grid-template-columns:1fr}.prices .card p.amt.txt{font-size:24px}}</style>
+<style>
+/* 2026-12-23: menu ma 7 pozycji – do 1279 px układa się w dwóch rzędach, zamiast wchodzić na logo */
+@media (min-width:861px) and (max-width:1279px){
+ header .logo{flex:none;margin-right:16px}
+ header .wrap nav{flex-wrap:wrap;justify-content:flex-end;row-gap:16px}
+ header .wrap nav a:not(.btn){display:inline-block}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="/" aria-label="JDStudio.pl, web and AI automation"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="Logo JDStudio.pl"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Pierścień wokół logo JD"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Automation</small></div></a>
-  <nav><a href="/#branze">Twoja branża</a><a href="/#oferta">Oferta</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#o-mnie">O mnie</a><a href="/#faq">FAQ</a><a class="btn sm" href="/#kontakt">Umów rozmowę</a></nav>
+  <nav><a href="/#automatyzacje">Automatyzacje</a><a href="/#branze">Twoja branża</a><a href="/#oferta">Oferta</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#o-mnie">O mnie</a><a href="/#faq">FAQ</a><a class="btn sm" href="/#kontakt">Umów rozmowę</a></nav>
   <div class="lang" aria-label="Język"><a href="/strony-internetowe-dla-firm" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
-<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="/#branze">Twoja branża</a><a href="/#oferta">Oferta</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#o-mnie">O mnie</a><a href="/#faq">FAQ</a></nav></header>
+<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="/#automatyzacje">Automatyzacje</a><a href="/#branze">Twoja branża</a><a href="/#oferta">Oferta</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#o-mnie">O mnie</a><a href="/#faq">FAQ</a></nav></header>
 
 <main id="top">
 <p class="wrap crumbs"><a href="/">JDStudio.pl</a> › <span aria-current="page">Strony internetowe dla firm</span></p>
