@@ -106,6 +106,18 @@
     "minPrice": 990,
     "priceCurrency": "PLN"
    }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Automatyzacja AI (jedna konkretna automatyzacja)"
+   },
+   "priceSpecification": {
+    "@type": "PriceSpecification",
+    "minPrice": 1490,
+    "priceCurrency": "PLN"
+   }
   }
  ]
 }
@@ -571,6 +583,9 @@ body{background:transparent}
 .prices-after .btn{margin-top:8px}
 @media (max-width:1180px){.prices{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.prices{grid-template-columns:1fr}.prices .card p.amt{font-size:28px}.prices-after .promo{padding:16px 18px;font-size:16px}}
+.prices.p5{grid-template-columns:repeat(6,1fr)}.prices.p5>.card{grid-column:span 2}.prices.p5>.card:nth-child(n+4){grid-column:span 3}
+@media (max-width:1180px){.prices.p5{grid-template-columns:repeat(2,1fr)}.prices.p5>.card,.prices.p5>.card:nth-child(n+4){grid-column:auto}.prices.p5>.card:last-child{grid-column:1/-1}}
+@media (max-width:860px){.prices.p5{grid-template-columns:1fr}}
 
 /* header CTA: solid silver, no frame (2026-12-10) */
 header nav a.btn.sm{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:var(--gold-ink);border:0;padding:11px 25px;opacity:1;box-shadow:0 8px 22px -12px rgba(185,195,209,.6)}
@@ -829,7 +844,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    "name": "Ile kosztuje strona internetowa?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Wizytówka (jedna przewijana strona) kosztuje od 1 490 zł, a strona firmowa do 5 podstron od 2 990 zł. Każda dodatkowa wersja językowa to +490 zł. Asystent AI na stronie: od 990 zł + 79 zł/mies. Opieka nad stroną: 49 zł/mies. lub 490 zł/rok. Ceny są końcowe, bez ukrytych kosztów. Płacisz 50% przed rozpoczęciem prac i 50% przed publikacją."
+    "text": "Wizytówka (jedna przewijana strona) kosztuje od 1 490 zł, a strona firmowa do 5 podstron od 2 990 zł. Każda dodatkowa wersja językowa to +490 zł. Asystent AI na stronie: od 990 zł + 79 zł/mies. Jedna konkretna automatyzacja: od 1 490 zł. Opieka nad stroną: 49 zł/mies. lub 490 zł/rok. Ceny są końcowe, bez ukrytych kosztów. Płacisz 50% przed rozpoczęciem prac i 50% przed publikacją."
    }
   },
   {
@@ -878,6 +893,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "To okienko czatu na Twojej stronie, które zna Twój cennik, usługi i godziny. Odpowiada klientom o każdej porze, zbiera imię i telefon i wysyła zapytanie na Twój e-mail. To, co mówi, ustalamy razem przed uruchomieniem. Kosztuje od 990 zł + 79 zł/mies. (abonament obejmuje koszty AI i poprawki odpowiedzi). Okienko „Szybkie pytania” w rogu strony jdstudio.pl to gotowe odpowiedzi, nie asystent AI."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ile kosztuje automatyzacja?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jedna konkretna automatyzacja, np. zapytania od klientów, przypomnienia o wizytach albo maile, kosztuje od 1 490 zł. Dokładną cenę podaję po rozmowie, zanim zaczniemy. Większe wdrożenia i agentów AI wyceniam indywidualnie."
    }
   },
   {
@@ -964,14 +987,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section id="cennik"><div class="wrap">
   <h2>Ile to <span class="blue">kosztuje</span></h2>
   <p class="sub">Ceny końcowe, bez ukrytych kosztów. Zanim zdecydujesz, dostajesz bezpłatną próbkę strony.</p>
-  <div class="prices">
+  <div class="prices p5">
     <div class="card"><h3>Wizytówka</h3><p class="amt">od 1&nbsp;490&nbsp;zł</p><p>Jedna przewijana strona: oferta, cennik usług, galeria, opinie, mapa dojazdu, przycisk „Zadzwoń” i WhatsApp, formularz kontaktowy, wersja na telefon. Pomagam z tekstami i zdjęciami.</p><div class="meta"><p class="for">Realizacja: do 7 dni</p></div></div>
     <div class="card"><h3>Strona firmowa</h3><p class="amt">od 2&nbsp;990&nbsp;zł</p><p>Do 5 podstron (np. oferta, cennik, galeria, o nas, kontakt), wszystko z pakietu Wizytówka, Google Maps i wizytówka Google, polityka prywatności.</p><div class="meta"><p class="for">Realizacja: do 14 dni</p><p class="note">Każda dodatkowa wersja językowa: +490&nbsp;zł</p></div></div>
     <div class="card"><h3>Asystent AI na stronie</h3><p class="amt">od 990&nbsp;zł<small>+ 79&nbsp;zł/mies.</small></p><p>Uczony na Twoim cenniku i pytaniach klientów. Odpowiada 24/7, zbiera imię i telefon, wysyła zapytania na Twój e-mail. Abonament obejmuje koszty AI i poprawki odpowiedzi.</p></div>
+    <div class="card"><h3>Automatyzacja</h3><p class="amt">od 1&nbsp;490&nbsp;zł</p><p>Jedna konkretna automatyzacja, np. zapytania od klientów, przypomnienia o wizytach albo maile. Dokładną cenę podaję po rozmowie, przed startem.</p><div class="meta"><p class="note">Większe wdrożenia i agenci AI: wycena indywidualna.</p></div></div>
     <div class="card"><h3>Opieka nad stroną</h3><p class="amt">49&nbsp;zł/mies.<small>lub 490&nbsp;zł/rok (2 miesiące gratis)</small></p><p>Domena, hosting, certyfikat SSL, kopia zapasowa, pilnowanie czy strona i formularz działają, drobne zmiany do 30 min w miesiącu (ceny, godziny, zdjęcie, komunikat). Odpowiedź w ciągu 2 dni roboczych.</p><div class="meta"><p class="note">Większe zmiany wyceniam osobno, od 150&nbsp;zł.</p></div></div>
   </div>
   <div class="prices-after">
-    <p class="pline">Większe strony, sklepy, agenci AI i automatyzacje — wycena indywidualna po rozmowie.</p>
+    <p class="pline">Większe strony, sklepy, agenci AI i większe wdrożenia automatyzacji: wycena indywidualna po rozmowie.</p>
     <p class="promo"><strong>Na start:</strong> pierwszym 6 klientom <strong>−20%</strong> w zamian za opinię i zgodę na pokazanie strony w portfolio.</p>
     <p class="fine">Czas realizacji liczę od otrzymania tekstów i zdjęć. Podane terminy dotyczą podstawowego zakresu. Ceny są cenami końcowymi. Płatność: 50% przed rozpoczęciem prac, 50% przed publikacją. Na życzenie wystawiam rachunek.</p>
     <a class="btn" href="#kontakt">Chcę bezpłatną próbkę</a>
@@ -1011,13 +1035,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2>Najczęstsze <span class="gold">pytania</span></h2>
   <p class="sub">To, o co właściciele firm pytają mnie najczęściej. Nie ma tu Twojego pytania? <a href="#kontakt">Zadzwoń albo napisz</a>.</p>
   <div class="faq">
-    <details><summary>Ile kosztuje strona internetowa?</summary><p>Wizytówka (jedna przewijana strona) kosztuje od 1&nbsp;490&nbsp;zł, a strona firmowa do 5 podstron od 2&nbsp;990&nbsp;zł. Każda dodatkowa wersja językowa to +490&nbsp;zł. Asystent AI na stronie: od 990&nbsp;zł + 79&nbsp;zł/mies. Opieka nad stroną: 49&nbsp;zł/mies. lub 490&nbsp;zł/rok. Ceny są końcowe, bez ukrytych kosztów. Płacisz 50% przed rozpoczęciem prac i 50% przed publikacją.</p></details>
+    <details><summary>Ile kosztuje strona internetowa?</summary><p>Wizytówka (jedna przewijana strona) kosztuje od 1&nbsp;490&nbsp;zł, a strona firmowa do 5 podstron od 2&nbsp;990&nbsp;zł. Każda dodatkowa wersja językowa to +490&nbsp;zł. Asystent AI na stronie: od 990&nbsp;zł + 79&nbsp;zł/mies. Jedna konkretna automatyzacja: od 1&nbsp;490&nbsp;zł. Opieka nad stroną: 49&nbsp;zł/mies. lub 490&nbsp;zł/rok. Ceny są końcowe, bez ukrytych kosztów. Płacisz 50% przed rozpoczęciem prac i 50% przed publikacją.</p></details>
     <details><summary>Ile trwa zrobienie strony?</summary><p>Wizytówkę robię do 7 dni, stronę firmową do 14 dni. Czas liczę od otrzymania tekstów i zdjęć, a terminy dotyczą podstawowego zakresu. Bezpłatną próbkę dostajesz wcześniej, zanim cokolwiek zapłacisz.</p></details>
     <details><summary>Czy muszę mieć gotowe teksty i zdjęcia?</summary><p>Nie. Pomagam z tekstami i zdjęciami. Wystarczy, że opowiesz mi o swojej firmie, usługach i cenach, a ja przygotuję z tego treść strony. Twoje własne zdjęcia (np. wnętrza, realizacji, zespołu) zawsze działają najlepiej, więc jeśli je masz, warto je wysłać.</p></details>
     <details><summary>Co z domeną i hostingiem?</summary><p>Załatwiam je za Ciebie. Domena, hosting, certyfikat SSL i kopia zapasowa są w opiece nad stroną (49&nbsp;zł/mies. lub 490&nbsp;zł/rok). Jeśli masz już domenę, powiedz o tym na rozmowie, ustalimy, co z nią zrobić.</p></details>
     <details><summary>Czy mogę sam zmieniać ceny i godziny otwarcia?</summary><p>Nie musisz. W opiece nad stroną drobne zmiany robię ja: ceny, godziny, zdjęcie albo komunikat, do 30 minut w miesiącu. Wystarczy SMS, WhatsApp lub e-mail, odpowiadam w ciągu 2 dni roboczych. Większe zmiany wyceniam osobno, od 150&nbsp;zł.</p></details>
     <details><summary>Co jeśli próbka strony mi się nie spodoba?</summary><p>Próbka jest bezpłatna i do niczego nie zobowiązuje. Możesz powiedzieć, co zmienić, albo zrezygnować i nic nie płacisz. Szczegóły i płatność ustalamy dopiero wtedy, gdy próbka Ci się spodoba.</p></details>
     <details><summary>Jak działa asystent AI na stronie?</summary><p>To okienko czatu na Twojej stronie, które zna Twój cennik, usługi i godziny. Odpowiada klientom o każdej porze, zbiera imię i telefon i wysyła zapytanie na Twój e-mail. To, co mówi, ustalamy razem przed uruchomieniem. Kosztuje od 990&nbsp;zł + 79&nbsp;zł/mies. (abonament obejmuje koszty AI i poprawki odpowiedzi). Okienko „Szybkie pytania” w rogu strony jdstudio.pl to gotowe odpowiedzi, nie asystent AI.</p></details>
+    <details><summary>Ile kosztuje automatyzacja?</summary><p>Jedna konkretna automatyzacja, np. zapytania od klientów, przypomnienia o wizytach albo maile, kosztuje od 1&nbsp;490&nbsp;zł. Dokładną cenę podaję po rozmowie, zanim zaczniemy. Większe wdrożenia i agentów AI wyceniam indywidualnie.</p></details>
     <details><summary>Czy wystawiasz fakturę?</summary><p>Wystawiam rachunek, nie fakturę VAT. Ceny na stronie są cenami końcowymi.</p></details>
     <details><summary>Czy dane moich klientów są bezpieczne?</summary><p>Tak. Asystent i automatyzacje zbierają tylko te dane, które są naprawdę potrzebne, np. imię i telefon do oddzwonienia. Wszystko ustawiam zgodnie z RODO i na Twoich kontach, więc dane zostają u Ciebie. Niczego nie sprzedaję ani nikomu nie udostępniam.</p></details>
     <details><summary>Czy muszę znać się na technologii?</summary><p>Nie. Wszystko ustawiam za Ciebie, a potem pokazuję krok po kroku, jak z tego korzystać. Jeśli coś będzie niejasne, po prostu dzwonisz albo piszesz.</p></details>
@@ -1053,10 +1078,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var TIME='Wizytówkę robię do 7 dni, a stronę firmową do 14 dni (podstawowy zakres, liczone od otrzymania tekstów i zdjęć). Bezpłatną próbkę strony przygotowuję zwykle szybko, po krótkiej rozmowie.';
   var FAQ=[
     [/ile\s+(to\s+)?(trwa|potrwa|zajmie|zajmuje|czasu|dni|tygodni)|jak\s+d[lł]ugo|w\s+jakim\s+czasie|jak\s+szybko/i,TIME],
-    [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Cennik (ceny końcowe): wizytówka (jedna strona) od 1 490 zł, realizacja do 7 dni; strona firmowa (do 5 podstron) od 2 990 zł, do 14 dni; asystent AI na stronie od 990 zł + 79 zł/mies.; opieka nad stroną 49 zł/mies. Pierwszym 6 klientom daję −20%. Szczegóły są w sekcji „Cennik”, a dokładna wycena po rozmowie jest bezpłatna. '+CONTACT],
+    [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Cennik (ceny końcowe): wizytówka (jedna strona) od 1 490 zł, realizacja do 7 dni; strona firmowa (do 5 podstron) od 2 990 zł, do 14 dni; asystent AI na stronie od 990 zł + 79 zł/mies.; jedna konkretna automatyzacja od 1 490 zł; opieka nad stroną 49 zł/mies. Pierwszym 6 klientom daję −20%. Szczegóły są w sekcji „Cennik”, a dokładna wycena po rozmowie jest bezpłatna. '+CONTACT],
     [/wsp[oó]łprac|jak to wygl|etap|krok|proces|jak zacz/i,'Wygląda to tak: 1) bezpłatna rozmowa o Twojej firmie, 2) bezpłatna próbka strony, 3) uruchomienie, czyli domena, hosting i formularz, 4) zapytania od klientów trafiają prosto na Twój e-mail i telefon.'],
     [/asystent|czat|chat|ai|sztuczn|bot/i,'Asystent AI odpowiada Twoim klientom na stronie o każdej porze: zna cennik, godziny i dojazd, zbiera dane kontaktowe i pomaga umówić wizytę. Chętnie pokażę, jak to działa, na bezpłatnej rozmowie.'],
-    [/automaty|agent|e-?mail|przypomn/i,'Agenci AI i automatyzacje przejmują powtarzalne zadania: odpowiadają na wiadomości, wysyłają przypomnienia o wizytach i porządkują zapytania. Opowiedz mi o swojej firmie, a podpowiem, co da się zautomatyzować.'],
+    [/automaty|agent|e-?mail|przypomn/i,'Agenci AI i automatyzacje przejmują powtarzalne zadania: odpowiadają na wiadomości, wysyłają przypomnienia o wizytach i porządkują zapytania. Opowiedz mi o swojej firmie, a podpowiem, co da się zautomatyzować. Jedna konkretna automatyzacja kosztuje od 1 490 zł, dokładną cenę podaję po rozmowie. Większe wdrożenia i agentów AI wyceniam indywidualnie.'],
     [/czas|termin|kiedy|szybko/i,TIME],
     [/przyk[lł]ad|portfolio|wzor|realizac/i,'Moje realizacje zobaczysz na tej stronie w sekcji „Realizacje”. Pierwszym 6 klientom daję −20% w zamian za opinię i zgodę na pokazanie strony. Mogę też przygotować bezpłatną próbkę Twojej strony.'],
     [/domen|hosting|serwer/i,'Domenę i hosting załatwiam za Ciebie, nie musisz się tym zajmować.'],
@@ -1091,7 +1116,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
-<footer><div class="wrap">© 2026 JDStudio.pl. Strony internetowe i automatyzacje AI dla firm. · <a href="/">Strona główna</a> · <a href="/polityka-prywatnosci">Polityka prywatności</a> · <a href="https://share.google/w8a0rnlUHTIVGoIFV" target="_blank" rel="noopener">Wizytówka Google</a> · <a href="/polityka-prywatnosci#cookies" role="button" data-cc-settings>Ustawienia cookies</a></div></footer>
+<footer><div class="wrap">© 2026 JDStudio.pl. Strony internetowe i automatyzacje AI dla firm. · <a href="/">Strona główna</a> · <a href="/automatyzacje-ai-dla-firm">Automatyzacje AI dla firm</a> · <a href="/asystent-ai-na-strone">Asystent AI na stronę</a> · <a href="/strony-internetowe-dla-firm">Strony internetowe dla firm</a> · <a href="/polityka-prywatnosci">Polityka prywatności</a> · <a href="https://share.google/w8a0rnlUHTIVGoIFV" target="_blank" rel="noopener">Wizytówka Google</a> · <a href="/polityka-prywatnosci#cookies" role="button" data-cc-settings>Ustawienia cookies</a></div></footer>
 
 <script>
 (function(){

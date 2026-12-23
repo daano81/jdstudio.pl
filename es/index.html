@@ -91,7 +91,19 @@
     "@type": "Offer",
     "itemOffered": {
      "@type": "Service",
-     "name": "Agentes de IA y automatizaciones"
+     "name": "Automatización con IA (una automatización concreta)"
+    },
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 1490,
+     "priceCurrency": "PLN"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Agentes de IA y proyectos más grandes"
     }
    },
    {
@@ -546,6 +558,9 @@ body{background:transparent}
 .prices-after .btn{margin-top:8px}
 @media (max-width:1180px){.prices{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.prices{grid-template-columns:1fr}.prices .card p.amt{font-size:28px}.prices-after .promo{padding:16px 18px;font-size:16px}}
+.prices.p5{grid-template-columns:repeat(6,1fr)}.prices.p5>.card{grid-column:span 2}.prices.p5>.card:nth-child(n+4){grid-column:span 3}
+@media (max-width:1180px){.prices.p5{grid-template-columns:repeat(2,1fr)}.prices.p5>.card,.prices.p5>.card:nth-child(n+4){grid-column:auto}.prices.p5>.card:last-child{grid-column:1/-1}}
+@media (max-width:860px){.prices.p5{grid-template-columns:1fr}}
 
 /* header CTA: solid silver, no frame (2026-12-10) */
 header nav a.btn.sm{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:var(--gold-ink);border:0;padding:11px 25px;opacity:1;box-shadow:0 8px 22px -12px rgba(185,195,209,.6)}
@@ -678,7 +693,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    "name": "¿Cuánto cuesta una página web?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Una web de una página cuesta desde 1 490 zł, y una web de empresa de hasta 5 subpáginas desde 2 990 zł. Cada versión en otro idioma: +490 zł. Asistente de IA en tu web: desde 990 zł + 79 zł/mes. Mantenimiento: 49 zł/mes o 490 zł/año. Los precios son finales, sin costes ocultos. Pagas el 50% antes de empezar y el 50% antes de publicar."
+    "text": "Una web de una página cuesta desde 1 490 zł, y una web de empresa de hasta 5 subpáginas desde 2 990 zł. Cada versión en otro idioma: +490 zł. Asistente de IA en tu web: desde 990 zł + 79 zł/mes. Una automatización concreta: desde 1 490 zł. Mantenimiento: 49 zł/mes o 490 zł/año. Los precios son finales, sin costes ocultos. Pagas el 50% antes de empezar y el 50% antes de publicar."
    }
   },
   {
@@ -727,6 +742,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Es una ventana de chat en tu web que conoce tus precios, servicios y horarios. Responde a los clientes a cualquier hora, recoge su nombre y teléfono y envía la consulta a tu e-mail. Lo que dice lo acordamos juntos antes de ponerlo en marcha. Cuesta desde 990 zł + 79 zł/mes (la suscripción incluye los costes de IA y los ajustes de las respuestas). La ventana «Preguntas rápidas» en la esquina de jdstudio.pl muestra respuestas preparadas; no es un asistente de IA."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuánto cuesta una automatización?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Una automatización concreta, por ejemplo consultas de clientes, recordatorios de citas o correos, cuesta desde 1 490 zł. Te doy el precio exacto tras una conversación, antes de empezar. Los proyectos más grandes y los agentes de IA llevan presupuesto a medida."
    }
   },
   {
@@ -1360,14 +1383,15 @@ es: {
 <section id="cennik"><div class="wrap">
   <h2>Precios <span class="blue">claros</span></h2>
   <p class="sub">Precios finales, sin costes ocultos. Antes de decidir, recibes una muestra gratuita de tu página.</p>
-  <div class="prices">
+  <div class="prices p5">
     <div class="card"><h3>Web de una página</h3><p class="amt">desde 1&nbsp;490&nbsp;zł</p><p>Una sola página con scroll: servicios, lista de precios, galería, opiniones, mapa para llegar, botones «Llamar» y WhatsApp, formulario de contacto y versión para móvil. Te ayudo con los textos y las fotos.</p><div class="meta"><p class="for">Plazo: hasta 7 días</p></div></div>
     <div class="card"><h3>Web de empresa</h3><p class="amt">desde 2&nbsp;990&nbsp;zł</p><p>Hasta 5 subpáginas (p. ej. servicios, precios, galería, sobre nosotros, contacto), todo lo del paquete Web de una página, Google Maps y perfil de empresa en Google, política de privacidad.</p><div class="meta"><p class="for">Plazo: hasta 14 días</p><p class="note">Cada versión en otro idioma: +490&nbsp;zł</p></div></div>
     <div class="card"><h3>Asistente de IA en tu web</h3><p class="amt">desde 990&nbsp;zł<small>+ 79&nbsp;zł/mes</small></p><p>Entrenado con tu lista de precios y las preguntas de tus clientes. Responde 24/7, recoge el nombre y el teléfono y envía las consultas a tu e-mail. La suscripción incluye los costes de IA y los ajustes de las respuestas.</p></div>
+    <div class="card"><h3>Automatización</h3><p class="amt">desde 1&nbsp;490&nbsp;zł</p><p>Una automatización concreta, por ejemplo consultas de clientes, recordatorios de citas o correos. Te doy el precio exacto tras una conversación, antes de empezar.</p><div class="meta"><p class="note">Proyectos más grandes y agentes de IA: presupuesto a medida.</p></div></div>
     <div class="card"><h3>Mantenimiento de la web</h3><p class="amt">49&nbsp;zł/mes<small>o 490&nbsp;zł/año (2 meses gratis)</small></p><p>Dominio, hosting, certificado SSL, copia de seguridad, comprobación de que la página y el formulario funcionan, pequeños cambios de hasta 30 min al mes (precios, horarios, una foto, un aviso). Respuesta en 2 días laborables.</p><div class="meta"><p class="note">Los cambios mayores los presupuesto aparte, desde 150&nbsp;zł.</p></div></div>
   </div>
   <div class="prices-after">
-    <p class="pline">Webs más grandes, tiendas online, agentes de IA y automatizaciones — presupuesto a medida tras una conversación.</p>
+    <p class="pline">Webs más grandes, tiendas online, agentes de IA y proyectos de automatización más grandes: presupuesto a medida tras una conversación.</p>
     <p class="promo"><strong>Para empezar:</strong> <strong>−20%</strong> para mis 6 primeros clientes a cambio de una opinión y permiso para mostrar la página en mi portfolio.</p>
     <p class="fine">El plazo cuenta desde que recibo los textos y las fotos. Los plazos indicados se refieren al alcance básico. Los precios son finales. Pago: 50% antes de empezar, 50% antes de publicar. Si lo necesitas, emito un recibo.</p>
     <a class="btn" href="#kontakt">Quiero una muestra gratuita</a>
@@ -1419,13 +1443,14 @@ es: {
   <h2>Preguntas <span class="gold">frecuentes</span></h2>
   <p class="sub">Lo que más me preguntan los dueños de negocios. ¿No está tu pregunta? <a href="#kontakt">Llámame o escríbeme</a>.</p>
   <div class="faq">
-    <details><summary>¿Cuánto cuesta una página web?</summary><p>Una web de una página cuesta desde 1&nbsp;490&nbsp;zł, y una web de empresa de hasta 5 subpáginas desde 2&nbsp;990&nbsp;zł. Cada versión en otro idioma: +490&nbsp;zł. Asistente de IA en tu web: desde 990&nbsp;zł + 79&nbsp;zł/mes. Mantenimiento: 49&nbsp;zł/mes o 490&nbsp;zł/año. Los precios son finales, sin costes ocultos. Pagas el 50% antes de empezar y el 50% antes de publicar.</p></details>
+    <details><summary>¿Cuánto cuesta una página web?</summary><p>Una web de una página cuesta desde 1&nbsp;490&nbsp;zł, y una web de empresa de hasta 5 subpáginas desde 2&nbsp;990&nbsp;zł. Cada versión en otro idioma: +490&nbsp;zł. Asistente de IA en tu web: desde 990&nbsp;zł + 79&nbsp;zł/mes. Una automatización concreta: desde 1&nbsp;490&nbsp;zł. Mantenimiento: 49&nbsp;zł/mes o 490&nbsp;zł/año. Los precios son finales, sin costes ocultos. Pagas el 50% antes de empezar y el 50% antes de publicar.</p></details>
     <details><summary>¿Cuánto se tarda?</summary><p>Una web de una página, hasta 7 días; una web de empresa, hasta 14 días. El plazo cuenta desde que recibo los textos y las fotos y se refiere al alcance básico. La muestra gratuita la recibes antes, sin pagar nada.</p></details>
     <details><summary>¿Necesito tener los textos y las fotos?</summary><p>No. Te ayudo con los textos y las fotos. Basta con que me cuentes sobre tu negocio, tus servicios y precios, y yo preparo el contenido. Tus propias fotos (del local, de tu trabajo, del equipo) siempre funcionan mejor, así que si las tienes, envíalas.</p></details>
     <details><summary>¿Qué pasa con el dominio y el hosting?</summary><p>Me encargo yo. El dominio, el hosting, el certificado SSL y la copia de seguridad están incluidos en el mantenimiento (49&nbsp;zł/mes o 490&nbsp;zł/año). Si ya tienes un dominio, dímelo en la conversación y decidimos qué hacer con él.</p></details>
     <details><summary>¿Puedo cambiar yo mismo los precios y el horario?</summary><p>No hace falta. Con el mantenimiento hago yo los pequeños cambios: precios, horarios, una foto o un aviso, hasta 30 minutos al mes. Basta con un SMS, WhatsApp o e-mail; respondo en 2 días laborables. Los cambios mayores los presupuesto aparte, desde 150&nbsp;zł.</p></details>
     <details><summary>¿Y si no me gusta la muestra?</summary><p>La muestra es gratuita y sin compromiso. Puedes decirme qué cambiar o dejarlo sin pagar nada. Los detalles y el pago los acordamos solo cuando la muestra te guste.</p></details>
     <details><summary>¿Cómo funciona el asistente de IA?</summary><p>Es una ventana de chat en tu web que conoce tus precios, servicios y horarios. Responde a los clientes a cualquier hora, recoge su nombre y teléfono y envía la consulta a tu e-mail. Lo que dice lo acordamos juntos antes de ponerlo en marcha. Cuesta desde 990&nbsp;zł + 79&nbsp;zł/mes (la suscripción incluye los costes de IA y los ajustes de las respuestas). La ventana «Preguntas rápidas» en la esquina de jdstudio.pl muestra respuestas preparadas; no es un asistente de IA.</p></details>
+    <details><summary>¿Cuánto cuesta una automatización?</summary><p>Una automatización concreta, por ejemplo consultas de clientes, recordatorios de citas o correos, cuesta desde 1&nbsp;490&nbsp;zł. Te doy el precio exacto tras una conversación, antes de empezar. Los proyectos más grandes y los agentes de IA llevan presupuesto a medida.</p></details>
     <details><summary>¿Emites factura?</summary><p>Emito un recibo (rachunek), no una factura con IVA. Los precios de esta web son finales.</p></details>
     <details><summary>¿Están seguros los datos de mis clientes?</summary><p>Sí. El asistente y las automatizaciones recogen solo los datos realmente necesarios, por ejemplo el nombre y el teléfono para devolver la llamada. Lo configuro todo conforme al RGPD y en tus propias cuentas, así que los datos se quedan contigo. No los vendo ni los comparto con nadie.</p></details>
     <details><summary>¿Tengo que saber de tecnología?</summary><p>No. Lo configuro todo yo y luego te enseño paso a paso cómo usarlo. Si algo no está claro, me llamas o me escribes.</p></details>
@@ -1476,10 +1501,10 @@ es: {
   var TIME='Una web de una página la hago en hasta 7 días y una web de empresa en hasta 14 días (alcance básico, contando desde que recibo los textos y las fotos). La muestra gratuita de tu página suelo prepararla rápido, después de una breve conversación.';
   var FAQ=[
     [/cu[aá]nto\s+(tiempo|se\s+tarda|tarda|dura)|cu[aá]ntos\s+d[ií]as|en\s+cu[aá]nto\s+tiempo|qu[eé]\s+tan\s+r[aá]pido/i,TIME],
-    [/preci|cuest|caro|barat|pagar|pago|presupuest|tarifa/i,'Precios (finales): web de una página desde 1 490 zł, plazo hasta 7 días; web de empresa (hasta 5 subpáginas) desde 2 990 zł, hasta 14 días; asistente de IA en tu web desde 990 zł + 79 zł/mes; mantenimiento de la web 49 zł/mes. Mis 6 primeros clientes tienen −20%. Los detalles están en la sección «Precios», y el presupuesto exacto tras una conversación es gratuito. '+CONTACT],
+    [/preci|cuest|caro|barat|pagar|pago|presupuest|tarifa/i,'Precios (finales): web de una página desde 1 490 zł, plazo hasta 7 días; web de empresa (hasta 5 subpáginas) desde 2 990 zł, hasta 14 días; asistente de IA en tu web desde 990 zł + 79 zł/mes; una automatización concreta desde 1 490 zł; mantenimiento de la web 49 zł/mes. Mis 6 primeros clientes tienen −20%. Los detalles están en la sección «Precios», y el presupuesto exacto tras una conversación es gratuito. '+CONTACT],
     [/colabor|cómo funciona|como funciona|paso|proceso|empez|trabaj/i,'Funciona así: 1) una conversación gratuita sobre tu negocio, 2) una muestra gratuita de tu página, 3) puesta en marcha: dominio, hosting y formulario, 4) las consultas de tus clientes llegan directamente a tu e-mail y teléfono.'],
     [/asistente|chat|\bia\b|inteligencia|bot/i,'El asistente de IA responde a tus clientes en tu página a cualquier hora: conoce tus precios, horarios y cómo llegar, recoge datos de contacto y ayuda a reservar citas. Te enseño encantado cómo funciona en una llamada gratuita.'],
-    [/automati|agente|e-?mail|correo|recordat/i,'Los agentes de IA y las automatizaciones se encargan de las tareas repetitivas: responden mensajes, envían recordatorios de citas y ordenan las consultas. Cuéntame sobre tu negocio y te diré qué se puede automatizar.'],
+    [/automati|agente|e-?mail|correo|recordat/i,'Los agentes de IA y las automatizaciones se encargan de las tareas repetitivas: responden mensajes, envían recordatorios de citas y ordenan las consultas. Cuéntame sobre tu negocio y te diré qué se puede automatizar. Una automatización concreta cuesta desde 1 490 zł, con el precio exacto tras una conversación. Los proyectos más grandes y los agentes de IA llevan presupuesto a medida.'],
     [/tiempo|tarda|plazo|cuándo|cuando|rápid|rapid/i,TIME],
     [/ejemplo|portfolio|portafolio|plantilla|modelo/i,'Puedes ver mis proyectos en esta página, en la sección «Proyectos». Mis 6 primeros clientes tienen −20% a cambio de una opinión y permiso para mostrar su página. También puedo prepararte una muestra gratuita de tu página.'],
     [/dominio|hosting|servidor|alojamiento/i,'Del dominio y el hosting me encargo yo, tú no tienes que preocuparte.'],

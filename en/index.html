@@ -91,7 +91,19 @@
     "@type": "Offer",
     "itemOffered": {
      "@type": "Service",
-     "name": "AI agents and automation"
+     "name": "AI automation (one specific automation)"
+    },
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 1490,
+     "priceCurrency": "PLN"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "AI agents and larger projects"
     }
    },
    {
@@ -546,6 +558,9 @@ body{background:transparent}
 .prices-after .btn{margin-top:8px}
 @media (max-width:1180px){.prices{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.prices{grid-template-columns:1fr}.prices .card p.amt{font-size:28px}.prices-after .promo{padding:16px 18px;font-size:16px}}
+.prices.p5{grid-template-columns:repeat(6,1fr)}.prices.p5>.card{grid-column:span 2}.prices.p5>.card:nth-child(n+4){grid-column:span 3}
+@media (max-width:1180px){.prices.p5{grid-template-columns:repeat(2,1fr)}.prices.p5>.card,.prices.p5>.card:nth-child(n+4){grid-column:auto}.prices.p5>.card:last-child{grid-column:1/-1}}
+@media (max-width:860px){.prices.p5{grid-template-columns:1fr}}
 
 /* header CTA: solid silver, no frame (2026-12-10) */
 header nav a.btn.sm{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:var(--gold-ink);border:0;padding:11px 25px;opacity:1;box-shadow:0 8px 22px -12px rgba(185,195,209,.6)}
@@ -678,7 +693,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    "name": "How much does a website cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "A one-page website costs from 1,490 zł, and a business website with up to 5 subpages from 2,990 zł. Each additional language version is +490 zł. An AI assistant on your website: from 990 zł + 79 zł/month. Website care: 49 zł/month or 490 zł/year. All prices are final, with no hidden costs. You pay 50% before work starts and 50% before publication."
+    "text": "A one-page website costs from 1,490 zł, and a business website with up to 5 subpages from 2,990 zł. Each additional language version is +490 zł. An AI assistant on your website: from 990 zł + 79 zł/month. One specific automation: from 1,490 zł. Website care: 49 zł/month or 490 zł/year. All prices are final, with no hidden costs. You pay 50% before work starts and 50% before publication."
    }
   },
   {
@@ -727,6 +742,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "It is a chat window on your website that knows your prices, services and opening hours. It answers customers at any time, collects their name and phone number and sends the enquiry to your e-mail. We agree together on what it says before it goes live. It costs from 990 zł + 79 zł/month (the subscription covers AI costs and adjustments to its answers). The “Quick questions” window in the corner of jdstudio.pl shows ready-made answers; it is not an AI assistant."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does an automation cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One specific automation, e.g. customer enquiries, appointment reminders or e-mails, costs from 1,490 zł. I give you the exact price after a conversation, before we start. Larger projects and AI agents are quoted individually."
    }
   },
   {
@@ -1360,14 +1383,15 @@ es: {
 <section id="cennik"><div class="wrap">
   <h2>Clear <span class="blue">pricing</span></h2>
   <p class="sub">Final prices, no hidden costs. Before you decide, you get a free sample of your website.</p>
-  <div class="prices">
+  <div class="prices p5">
     <div class="card"><h3>One-page website</h3><p class="amt">from 1&nbsp;490&nbsp;zł</p><p>A single scrolling page: your services, price list, gallery, reviews, directions map, “Call” and WhatsApp buttons, contact form and a mobile version. I help with the copy and photos.</p><div class="meta"><p class="for">Delivery: up to 7 days</p></div></div>
     <div class="card"><h3>Business website</h3><p class="amt">from 2&nbsp;990&nbsp;zł</p><p>Up to 5 subpages (e.g. services, prices, gallery, about us, contact), everything from the One-page website package, Google Maps and your Google Business Profile, a privacy policy.</p><div class="meta"><p class="for">Delivery: up to 14 days</p><p class="note">Each additional language version: +490&nbsp;zł</p></div></div>
     <div class="card"><h3>AI assistant on your website</h3><p class="amt">from 990&nbsp;zł<small>+ 79&nbsp;zł/month</small></p><p>Trained on your price list and your customers’ questions. Answers 24/7, collects names and phone numbers, and sends enquiries to your e-mail. The subscription covers AI costs and adjustments to its answers.</p></div>
+    <div class="card"><h3>Automation</h3><p class="amt">from 1&nbsp;490&nbsp;zł</p><p>One specific automation, e.g. customer enquiries, appointment reminders or e-mails. I give you the exact price after a conversation, before we start.</p><div class="meta"><p class="note">Larger projects and AI agents: individual quote.</p></div></div>
     <div class="card"><h3>Website care</h3><p class="amt">49&nbsp;zł/month<small>or 490&nbsp;zł/year (2 months free)</small></p><p>Domain, hosting, SSL certificate, backups, checking that the website and form work, small changes up to 30 min a month (prices, opening hours, a photo, an announcement). Reply within 2 working days.</p><div class="meta"><p class="note">Larger changes are quoted separately, from 150&nbsp;zł.</p></div></div>
   </div>
   <div class="prices-after">
-    <p class="pline">Larger websites, online shops, AI agents and automation — individual quote after a conversation.</p>
+    <p class="pline">Larger websites, online shops, AI agents and larger automation projects: individual quote after a conversation.</p>
     <p class="promo"><strong>Launch offer:</strong> <strong>−20%</strong> for my first 6 clients in exchange for a review and permission to show the website in my portfolio.</p>
     <p class="fine">Delivery time is counted from when I receive your texts and photos. The stated delivery times apply to the basic scope. All prices are final. Payment: 50% before work starts, 50% before publication. I can issue a bill on request.</p>
     <a class="btn" href="#kontakt">I want a free sample</a>
@@ -1419,13 +1443,14 @@ es: {
   <h2>Frequently asked <span class="gold">questions</span></h2>
   <p class="sub">What business owners ask me most often. Your question is not here? <a href="#kontakt">Call or write to me</a>.</p>
   <div class="faq">
-    <details><summary>How much does a website cost?</summary><p>A one-page website costs from 1,490&nbsp;zł, and a business website with up to 5 subpages from 2,990&nbsp;zł. Each additional language version is +490&nbsp;zł. An AI assistant on your website: from 990&nbsp;zł + 79&nbsp;zł/month. Website care: 49&nbsp;zł/month or 490&nbsp;zł/year. All prices are final, with no hidden costs. You pay 50% before work starts and 50% before publication.</p></details>
+    <details><summary>How much does a website cost?</summary><p>A one-page website costs from 1,490&nbsp;zł, and a business website with up to 5 subpages from 2,990&nbsp;zł. Each additional language version is +490&nbsp;zł. An AI assistant on your website: from 990&nbsp;zł + 79&nbsp;zł/month. One specific automation: from 1,490&nbsp;zł. Website care: 49&nbsp;zł/month or 490&nbsp;zł/year. All prices are final, with no hidden costs. You pay 50% before work starts and 50% before publication.</p></details>
     <details><summary>How long does it take?</summary><p>A one-page website takes up to 7 days, a business website up to 14 days. The time is counted from when I receive your texts and photos, and applies to the basic scope. You get the free sample earlier, before you pay anything.</p></details>
     <details><summary>Do I need to have texts and photos ready?</summary><p>No. I help with the copy and photos. Just tell me about your business, services and prices, and I will turn that into the website content. Your own photos (e.g. your premises, your work, your team) always work best, so if you have some, send them.</p></details>
     <details><summary>What about the domain and hosting?</summary><p>I take care of them for you. Domain, hosting, SSL certificate and backups are included in website care (49&nbsp;zł/month or 490&nbsp;zł/year). If you already have a domain, tell me during our conversation and we will decide what to do with it.</p></details>
     <details><summary>Can I change prices and opening hours myself?</summary><p>You do not have to. With website care I make small changes for you: prices, opening hours, a photo or an announcement, up to 30 minutes a month. Just send a text, WhatsApp or e-mail; I reply within 2 working days. Larger changes are quoted separately, from 150&nbsp;zł.</p></details>
     <details><summary>What if I do not like the sample?</summary><p>The sample is free and comes with no obligation. You can tell me what to change, or walk away and pay nothing. We agree on the details and payment only once you like the sample.</p></details>
     <details><summary>How does the AI assistant work?</summary><p>It is a chat window on your website that knows your prices, services and opening hours. It answers customers at any time, collects their name and phone number and sends the enquiry to your e-mail. We agree together on what it says before it goes live. It costs from 990&nbsp;zł + 79&nbsp;zł/month (the subscription covers AI costs and adjustments to its answers). The “Quick questions” window in the corner of jdstudio.pl shows ready-made answers; it is not an AI assistant.</p></details>
+    <details><summary>How much does an automation cost?</summary><p>One specific automation, e.g. customer enquiries, appointment reminders or e-mails, costs from 1,490&nbsp;zł. I give you the exact price after a conversation, before we start. Larger projects and AI agents are quoted individually.</p></details>
     <details><summary>Do you issue invoices?</summary><p>I issue a bill (rachunek), not a VAT invoice. The prices on this website are final.</p></details>
     <details><summary>Is my customers’ data safe?</summary><p>Yes. The assistant and automations collect only what is really needed, such as a name and phone number for a call back. I set everything up in line with GDPR and on your own accounts, so the data stays with you. I never sell or share it with anyone.</p></details>
     <details><summary>Do I need to be good with technology?</summary><p>No. I set everything up for you and then show you, step by step, how to use it. If anything is unclear, just call or message me.</p></details>
@@ -1476,10 +1501,10 @@ es: {
   var TIME='A one-page website takes up to 7 days and a business website up to 14 days (basic scope, counted from when I receive your texts and photos). I usually prepare a free website sample quickly, after a short conversation.';
   var FAQ=[
     [/how\s+long|how\s+much\s+time|how\s+many\s+(days|weeks)|how\s+(fast|quickly)|turnaround/i,TIME],
-    [/price|cost|how much|expens|cheap|pay|budget/i,'Prices (final prices): one-page website from 1 490 zł, delivery up to 7 days; business website (up to 5 subpages) from 2 990 zł, up to 14 days; AI assistant on your website from 990 zł + 79 zł/month; website care 49 zł/month. My first 6 clients get −20%. Details are in the “Pricing” section, and an exact quote after a conversation is free. '+CONTACT],
+    [/price|cost|how much|expens|cheap|pay|budget/i,'Prices (final prices): one-page website from 1 490 zł, delivery up to 7 days; business website (up to 5 subpages) from 2 990 zł, up to 14 days; AI assistant on your website from 990 zł + 79 zł/month; one specific automation from 1 490 zł; website care 49 zł/month. My first 6 clients get −20%. Details are in the “Pricing” section, and an exact quote after a conversation is free. '+CONTACT],
     [/work together|cooperat|process|step|how does it work|get started/i,'It works like this: 1) a free conversation about your business, 2) a free sample of your website, 3) launch: domain, hosting and contact form, 4) enquiries from customers go straight to your e-mail and phone.'],
     [/assistant|chat|\bai\b|artificial|bot/i,'The AI assistant answers your customers on your website at any time: it knows your prices, opening hours and directions, collects contact details and helps book appointments. I am happy to show you how it works in a free call.'],
-    [/automat|agent|e-?mail|remind/i,'AI agents and automation take over repetitive tasks: they answer messages, send appointment reminders and organise enquiries. Tell me about your business and I will suggest what can be automated.'],
+    [/automat|agent|e-?mail|remind/i,'AI agents and automation take over repetitive tasks: they answer messages, send appointment reminders and organise enquiries. Tell me about your business and I will suggest what can be automated. One specific automation costs from 1 490 zł, with the exact price after a conversation. Larger projects and AI agents are quoted individually.'],
     [/time|deadline|when|fast|quick/i,TIME],
     [/example|portfolio|template|previous/i,'You can see my work on this page in the “Work” section. My first 6 clients get −20% in exchange for a review and permission to show their website. I can also prepare a free sample of your website.'],
     [/domain|hosting|server/i,'I take care of the domain and hosting for you, so you do not have to deal with it.'],
