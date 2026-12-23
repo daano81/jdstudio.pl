@@ -1034,6 +1034,15 @@ section,footer{border-top:0!important}
  .herobg .shot .bgimg{-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.3) 22%,#000 37%,#000 80%,transparent),linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.3) 22%,#000 37%,#000 80%,transparent),linear-gradient(to bottom,#000 70%,transparent)}
 }
 </style>
+<style>
+/* 2026-12-23: najwęższe telefony (320 px) – logo i przycisk ciaśniej, żeby ☰ mieścił się w całości */
+@media (max-width:359px){
+ header .logo{gap:6px}header .logo .mark,header.scrolled .logo .mark{width:42px;height:42px}
+ header .logo .nm{font-size:11px;letter-spacing:.06em}header .logo small{font-size:8px;letter-spacing:0}
+ header .wrap nav a.btn.sm{padding:0 10px;font-size:12.5px}
+ header .menu-btn{margin-left:6px}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -1893,6 +1902,6 @@ document.getElementById('f').addEventListener('submit',function(ev){
   setTimeout(clean,0)});
 })();
 </script>
-<script src="/zgoda.js?v=1" defer></script>
+<script src="/zgoda.js?v=2" defer></script>
 </body>
 </html>

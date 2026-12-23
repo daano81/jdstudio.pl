@@ -841,6 +841,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* 2026-12-23: tło gradientu sięga niżej niż linia tekstu, żeby nie ucinało dołu liter (J, Ą, p, g) */
 .gold,.blue{padding-bottom:.24em;margin-bottom:-.24em}
 </style>
+<style>
+/* 2026-12-23: najwęższe telefony (320 px) – logo i przycisk ciaśniej, żeby ☰ mieścił się w całości */
+@media (max-width:359px){
+ header .logo{gap:6px}header .logo .mark,header.scrolled .logo .mark{width:42px;height:42px}
+ header .logo .nm{font-size:11px;letter-spacing:.06em}header .logo small{font-size:8px;letter-spacing:0}
+ header .wrap nav a.btn.sm{padding:0 10px;font-size:12.5px}
+ header .menu-btn{margin-left:6px}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -1108,6 +1117,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c12a588a7f134dc4b12cdb49f3f5ce11"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/zgoda.js?v=1" defer></script>
+<script src="/zgoda.js?v=2" defer></script>
 </body>
 </html>

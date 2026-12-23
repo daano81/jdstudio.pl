@@ -11,6 +11,7 @@
     pl: {
       title: 'Statystyki i pliki cookies',
       text: 'Za Twoją zgodą korzystam z Google Analytics, żeby sprawdzać, jak odwiedzający korzystają ze strony. To tylko zbiorcze statystyki, bez reklam. Bez zgody strona działa tak samo.',
+      short: 'Zgoda na cookies Google Analytics? Tylko zbiorcze statystyki, bez reklam.',
       more: 'Polityka prywatności', href: '/polityka-prywatnosci',
       yes: 'Akceptuję', no: 'Odrzucam',
       now: { granted: 'Obecnie: zgoda udzielona.', denied: 'Obecnie: zgoda odrzucona.' },
@@ -19,6 +20,7 @@
     en: {
       title: 'Statistics and cookies',
       text: 'With your consent I use Google Analytics to see how visitors use this website. Only aggregated statistics, no advertising. Without consent the website works exactly the same.',
+      short: 'Allow Google Analytics cookies? Only aggregated statistics, no advertising.',
       more: 'Privacy policy', href: '/en/privacy',
       yes: 'Accept', no: 'Reject',
       now: { granted: 'Current choice: accepted.', denied: 'Current choice: rejected.' },
@@ -27,6 +29,7 @@
     es: {
       title: 'Estadísticas y cookies',
       text: 'Con tu consentimiento uso Google Analytics para ver cómo se utiliza la página. Solo estadísticas agregadas, sin publicidad. Sin consentimiento la página funciona igual.',
+      short: '¿Aceptas cookies de Google Analytics? Solo estadísticas, sin publicidad.',
       more: 'Política de privacidad', href: '/es/privacidad',
       yes: 'Acepto', no: 'Rechazo',
       now: { granted: 'Elección actual: aceptado.', denied: 'Elección actual: rechazado.' },
@@ -102,10 +105,17 @@
     '.cc-box :focus-visible{outline:2px solid #8FBCFF;outline-offset:2px}' +
     'html.cc-on .ai-btn,html.cc-on .fab,html.cc-on .cmenu{translate:0 calc(-1 * var(--cc-h,0px))}' +
     'html.cc-on body{padding-bottom:var(--cc-h,0px)}' +
-    '@media (max-width:699px){.cc-box{padding:14px 16px}.cc-box p{font-size:13.5px;line-height:1.5;margin-bottom:10px}}' +
+    '.cc-s{display:none}' +
     '.cc-msg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
     '@keyframes cc-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}' +
     '@media (min-width:700px){.cc-box{left:20px;right:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}html.cc-on .ai-btn,html.cc-on .fab,html.cc-on .cmenu{translate:none}html.cc-on body{padding-bottom:0}}' +
+    // telefon (także poziomo): niski pasek przy dolnej krawędzi, krótki tekst, nagłówek tylko dla czytników
+    '@media (max-width:699px),(max-height:500px){.cc-box{left:0;right:0;bottom:0;max-width:none;border-width:1px 0 0;border-radius:16px 16px 0 0;' +
+    'padding:9px max(16px,env(safe-area-inset-right,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -12px 30px -14px rgba(0,0,0,.9)}' +
+    '.cc-box h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+    '.cc-box p{font-size:13px;line-height:1.4;margin-bottom:8px}.cc-l{display:none}.cc-s{display:inline}.cc-st{margin-top:2px}' +
+    '.cc-row button{padding:8px 12px}' +
+    'html.cc-on .ai-btn,html.cc-on .fab,html.cc-on .cmenu{translate:0 calc(-1 * var(--cc-h,0px))}html.cc-on body{padding-bottom:var(--cc-h,0px)}}' +
     '@media (prefers-reduced-motion:reduce){.cc-box{animation:none}.cc-row button{transition:none}}';
 
   var box, status, live, opener, ro;
@@ -121,10 +131,11 @@
     box.setAttribute('aria-describedby', 'cc-text');
     box.hidden = true;
     box.innerHTML =
-      '<h2 id="cc-title"></h2><p id="cc-text"><span></span> <a></a><span class="cc-st"></span></p>' +
+      '<h2 id="cc-title"></h2><p id="cc-text"><span class="cc-l"></span><span class="cc-s"></span> <a></a><span class="cc-st"></span></p>' +
       '<div class="cc-row"><button type="button" data-v="granted"></button><button type="button" data-v="denied"></button></div>';
     box.querySelector('h2').textContent = t.title;
-    box.querySelector('#cc-text span').textContent = t.text;
+    box.querySelector('.cc-l').textContent = t.text;
+    box.querySelector('.cc-s').textContent = t.short;
     var a = box.querySelector('a'); a.textContent = t.more; a.href = t.href;
     status = box.querySelector('.cc-st');
     var b = box.querySelectorAll('button');
