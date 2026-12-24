@@ -83,4 +83,5 @@ header .wrap nav a:nth-child(7){animation-delay:.63s}header .wrap nav a:nth-chil
 .bz-body{grid-template-columns:minmax(0,1fr)}.bz-in-col,.bz-out{min-width:0}
 .bz-calc{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
 @media (max-width:1180px){.bz-calc{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:389px){.bz-h{grid-column:1/-1;grid-row:3}.bz-total span{font-size:27px}.bz-in-col,.bz-out{padding:18px}}
+@media (max-width:389px){.bz-h{grid-column:1/-1;grid-row:3}.bz-total span{font-size:27px}.bz-in-col,.bz-out{padding:18px}.bz-bottom{padding:18px 16px}.bz-kpi b{min-width:4.6em}.bz-body .btn{padding-left:16px;padding-right:16px}}
+@media (max-width:420px){.bz-head{column-gap:6px}.bz-tag{font-size:11px;padding:3px 8px}}
