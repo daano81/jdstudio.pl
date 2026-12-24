@@ -1270,22 +1270,14 @@ pl: {
   },
   form: { topic: "Agenci AI i automatyzacje", lead: "Branża: {b}. Interesuje mnie:", calc: "Z kalkulatora: ok. {h} h i {z} zł miesięcznie (razem z częściami dostępnymi wkrótce)." },
   list: [
-  { id: "fryzjer", name: "Salon fryzjerski", calc: [15, 40, 3, 6, 120, 80], items: [
-    ["z", "Rezerwacje online 24/7", "Odbierasz telefon z nożyczkami w ręce albo oddzwaniasz wieczorem.", "Klient sam wybiera usługę, fryzjera i godzinę, a wizyta trafia do kalendarza.", 3],
-    ["z", "Przypomnienie dzień przed", "Puste fotele, bo ktoś zapomniał o wizycie.", "SMS z przyciskiem „potwierdzam” albo „zmieniam termin”.", 2, "soon"],
-    ["a", "Odpowiedzi na pytania o ceny", "„Ile kosztuje koloryzacja?” po kilkanaście razy dziennie.", "Asystent na stronie odpowiada od razu, także o 23:00, i zapisuje chętnych.", 3],
-    ["s", "Cennik i galeria fryzur", "Klienci dzwonią tylko po to, żeby zapytać o ceny.", "Strona z cennikiem i zdjęciami efektów, przycisk „Zadzwoń” i mapa.", 1],
-    ["z", "Zaproszenie na kolejną wizytę", "Stały klient „znika” na kilka miesięcy.", "Po 6 tygodniach sam dostaje wiadomość z linkiem do rezerwacji.", 1],
+  { id: "fryzjer", name: "Fryzjer i kosmetyka", calc: [15, 40, 3, 6, 120, 80], items: [
+    ["z", "Rezerwacje online 24/7", "Odbierasz telefon w trakcie strzyżenia lub zabiegu albo oddzwaniasz wieczorem.", "Klient sam wybiera usługę, osobę i godzinę, a wizyta trafia do kalendarza.", 3],
+    ["z", "Przypomnienie dzień przed", "Puste miejsca w grafiku, bo ktoś zapomniał o wizycie.", "SMS z przyciskiem „potwierdzam” albo „zmieniam termin”.", 2, "soon"],
+    ["a", "Odpowiedzi na pytania o ceny", "„Ile kosztuje koloryzacja?”, „Ile trwa zabieg?” po kilkanaście razy dziennie.", "Asystent na stronie odpowiada od razu, także o 23:00, i zapisuje chętnych.", 3],
+    ["s", "Cennik i galeria efektów", "Klienci dzwonią tylko po to, żeby zapytać o ceny.", "Strona z cennikiem i zdjęciami efektów, przycisk „Zadzwoń” i mapa.", 1],
+    ["z", "Zaproszenie na kolejną wizytę", "Stały klient „znika” na kilka miesięcy.", "Po kilku tygodniach sam dostaje wiadomość z linkiem do rezerwacji.", 1],
     ["z", "Opinie w Google", "Zadowoleni klienci nie wystawiają opinii, bo nikt ich nie poprosił.", "Po wizycie przychodzi krótka prośba z linkiem do opinii.", 0.5],
     ["z", "Osobisty asystent AI w telefonie", "Maile z hurtowni i od klientów czytasz dopiero po zamknięciu salonu.", "Rano dostajesz na Telegramie skrót nowych maili. W ciągu dnia nagrywasz notatkę, a asystent pamięta ustalenia.", 1]]},
-  { id: "beauty", name: "Salon kosmetyczny", calc: [18, 35, 3, 6, 180, 90], items: [
-    ["z", "Rezerwacje zabiegów 24/7", "Ustalanie terminów w wiadomościach na Instagramie zajmuje pół dnia.", "Klientka wybiera zabieg i wolną godzinę, a termin sam zapisuje się w kalendarzu.", 3],
-    ["z", "Przypomnienie z zaleceniami", "Klientka przychodzi nieprzygotowana albo w ogóle nie przychodzi.", "Dzień wcześniej SMS z przypomnieniem i krótkimi zaleceniami przed zabiegiem.", 2, "soon"],
-    ["a", "Asystent znający Twoje zabiegi", "Te same pytania o zabiegi, ceny i czas trwania.", "Asystent odpowiada według Twoich ustaleń i przekazuje Ci nietypowe sprawy.", 3],
-    ["z", "Ankieta przed pierwszą wizytą", "Wypełnianie kart klientki na kartce w gabinecie.", "Krótki formularz online przed wizytą trafia prosto do Ciebie.", 1],
-    ["s", "Strona z cennikiem i efektami", "Cennik w zdjęciu na Instagramie, którego nikt nie może znaleźć.", "Czytelna strona z zabiegami, cenami i zdjęciami „przed i po”.", 1],
-    ["z", "Powrót po serii zabiegów", "Klientka kończy serię i nie umawia się ponownie.", "Automatyczna wiadomość w dobrym momencie z propozycją kolejnego terminu.", 1],
-    ["z", "Osobisty asystent AI w telefonie", "Po ostatnim zabiegu siadasz jeszcze do maili.", "Rano dostajesz na Telegramie skrót maili. Prosisz asystenta o szkic odpowiedzi, sprawdzasz go, a wysyłasz Ty.", 1]]},
   { id: "gabinet", name: "Gabinet", calc: [12, 30, 4, 5, 200, 100], items: [
     ["z", "Rejestracja online", "Telefon dzwoni w trakcie wizyty z pacjentem.", "Pacjent sam wybiera termin, a Ty widzisz go w kalendarzu.", 3],
     ["z", "Przypomnienia o wizytach", "Puste okienka, których nie da się już wypełnić.", "SMS dzień wcześniej z możliwością odwołania jednym kliknięciem.", 2, "soon"],
@@ -1326,6 +1318,14 @@ pl: {
     ["s", "Menu na stronie", "Nieaktualne menu w PDF albo tylko na zdjęciu.", "Menu na stronie, które zmienisz w minutę, czytelne na telefonie.", 1],
     ["z", "Opinie po wizycie", "Opinie piszą głównie niezadowoleni goście.", "Zadowoleni goście dostają prośbę o opinię w Google.", 0.5],
     ["z", "Osobisty asystent AI w telefonie", "Maile od dostawców i gości giną w ciągu dnia.", "Rano dostajesz ich skrót na Telegramie. Asystent znajdzie też starszego maila i przygotuje szkic odpowiedzi, a wysyłasz Ty.", 1]]},
+  { id: "kancelaria", name: "Kancelaria prawna", calc: [6, 8, 5, 1, 250, 120], items: [
+    ["z", "Zgłoszenie sprawy przez formularz", "Pierwszy telefon odbierasz między spotkaniami i zapisujesz dane na kartce.", "Klient podaje dziedzinę, pilność i kontakt, a zgłoszenie od razu trafia na Twój telefon. Formularz prosi, by nie wpisywać poufnych szczegółów.", 2],
+    ["z", "Umawianie konsultacji online", "Ustalenie jednego terminu to kilka telefonów i maili.", "Klient sam wybiera wolną godzinę, a konsultacja trafia do Twojego kalendarza.", 2],
+    ["z", "Pisma i pełnomocnictwa z szablonu", "Te same dane klienta przepisujesz do kilku dokumentów.", "Dane wpisujesz raz, a projekt dokumentu powstaje z Twojego szablonu. Prawnik go sprawdza i podpisuje.", 2],
+    ["z", "Lista dokumentów przed spotkaniem", "Klient przychodzi bez potrzebnych dokumentów i trzeba spotkać się jeszcze raz.", "Po umówieniu spotkania klient dostaje maila z listą, co przygotować.", 1],
+    ["a", "Asystent: godziny, dojazd, zakres spraw", "Te same pytania organizacyjne przez telefon i w mailach.", "Asystent na stronie odpowiada na nie od razu i mówi, jak umówić konsultację. Nie udziela porad prawnych.", 1.5],
+    ["z", "Przypomnienia o spotkaniach i dokumentach", "Klient zapomina o spotkaniu albo o brakującym dokumencie.", "SMS dzień przed spotkaniem i krótkie przypomnienie o brakującym dokumencie. Nie obejmuje terminów procesowych.", 1, "soon"],
+    ["z", "Osobisty asystent AI w telefonie", "Maile organizacyjne i notatki czekają do wieczora.", "Rano dostajesz na Telegramie skrót maili organizacyjnych, a w ciągu dnia nagrywasz notatki. Bez akt i treści spraw klientów.", 1]]},
   { id: "inna", name: "Inna firma", calc: [10, 10, 5, 2, 200, 80], items: [
     ["z", "Osobisty asystent AI w telefonie", "Maile, notatki i ustalenia masz w kilku miejscach.", "Rano skrót maili na Telegramie, w ciągu dnia notatki głosowe i szkice odpowiedzi. Do klientów wysyłasz Ty.", 1.5],
     ["z", "Zapytania z formularza na telefon", "Zapytania ze strony czekają, aż siądziesz do komputera.", "„Szybka odpowiedź”: zapytanie od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła.", 2],
@@ -1365,22 +1365,14 @@ en: {
   },
   form: { topic: "AI agents and automation", lead: "Industry: {b}. I'm interested in:", calc: "From the calculator: about {h} h and {z} zł per month (including parts coming soon)." },
   list: [
-  { id: "fryzjer", name: "Hair salon", items: [
-    ["Online booking 24/7", "You answer the phone with scissors in hand or call back in the evening.", "Clients choose the service, stylist and time themselves, and the visit lands in your calendar."],
-    ["Reminder the day before", "Empty chairs because someone forgot their appointment.", "A text with a “confirm” or “reschedule” button."],
-    ["Answers about prices", "“How much is colouring?” a dozen times a day.", "The assistant on your website answers right away, even at 11 pm, and takes down interested clients."],
-    ["Price list and gallery", "People call just to ask about prices.", "A website with prices, photos of your work, a “Call” button and a map."],
-    ["Invitation to the next visit", "A regular client “disappears” for months.", "After 6 weeks they get a message with a booking link."],
+  { id: "fryzjer", name: "Hair & beauty", items: [
+    ["Online booking 24/7", "You answer the phone during a haircut or treatment, or call back in the evening.", "Clients choose the service, person and time themselves, and the visit lands in your calendar."],
+    ["Reminder the day before", "Gaps in the schedule because someone forgot their appointment.", "A text with a “confirm” or “reschedule” button."],
+    ["Answers about prices", "“How much is colouring?”, “How long is the treatment?” a dozen times a day.", "The assistant on your website answers right away, even at 11 pm, and takes down interested clients."],
+    ["Price list and results gallery", "People call just to ask about prices.", "A website with prices, photos of your work, a “Call” button and a map."],
+    ["Invitation to the next visit", "A regular client “disappears” for months.", "After a few weeks they get a message with a booking link."],
     ["Google reviews", "Happy clients don't leave reviews because nobody asked.", "After the visit they get a short request with a review link."],
     ["A personal AI assistant on your phone", "You only read emails from suppliers and clients after closing the salon.", "In the morning you get a summary of new emails on Telegram. During the day you record a voice note and the assistant remembers what was agreed."]]},
-  { id: "beauty", name: "Beauty salon", items: [
-    ["Treatment booking 24/7", "Arranging dates in Instagram messages takes half the day.", "Clients choose a treatment and a free slot, and it saves to your calendar."],
-    ["Reminder with instructions", "Clients come unprepared or don't come at all.", "A text the day before with a reminder and short pre-treatment tips."],
-    ["An assistant that knows your treatments", "The same questions about treatments, prices and duration.", "The assistant answers as you agreed and passes unusual cases to you."],
-    ["Form before the first visit", "Filling in client cards on paper in the salon.", "A short online form before the visit goes straight to you."],
-    ["Website with prices and results", "A price list as a photo on Instagram nobody can find.", "A clear website with treatments, prices and before/after photos."],
-    ["Return after a series", "A client finishes a series and doesn't book again.", "An automatic message at the right moment suggesting the next date."],
-    ["A personal AI assistant on your phone", "After the last treatment you still have emails to deal with.", "In the morning you get an email summary on Telegram. You ask the assistant for a draft reply, check it and send it yourself."]]},
   { id: "gabinet", name: "Clinic", items: [
     ["Online registration", "The phone rings during an appointment.", "Patients choose a date themselves and you see it in your calendar."],
     ["Appointment reminders", "Empty slots that can no longer be filled.", "A text the day before with one-click cancellation."],
@@ -1421,6 +1413,14 @@ en: {
     ["Menu on the website", "An outdated PDF menu or just a photo.", "A menu on the website you can change in a minute, easy to read on a phone."],
     ["Reviews after the visit", "Mostly unhappy guests write reviews.", "Happy guests get a request for a Google review."],
     ["A personal AI assistant on your phone", "Emails from suppliers and guests get lost during the day.", "In the morning you get a summary of them on Telegram. The assistant also finds older emails and drafts replies, and you send them."]]},
+  { id: "kancelaria", name: "Law firm", items: [
+    ["New matter form", "You take the first call between meetings and write the details on paper.", "The client gives the area of law, urgency and contact details, and the request goes straight to your phone. The form asks them not to enter confidential details."],
+    ["Online consultation booking", "Agreeing on one date takes several calls and emails.", "The client picks a free time, and the consultation lands in your calendar."],
+    ["Documents and powers of attorney from a template", "You copy the same client details into several documents.", "You enter the details once and a draft is made from your template. A lawyer checks it and signs it."],
+    ["Document list before the meeting", "The client comes without the documents you need, so you have to meet again.", "After booking a meeting, the client gets an email listing what to prepare."],
+    ["Assistant: hours, directions, areas of law", "The same organisational questions by phone and email.", "The assistant on your website answers them right away and explains how to book a consultation. It gives no legal advice."],
+    ["Meeting and document reminders", "The client forgets a meeting or a missing document.", "A text the day before the meeting and a short reminder about a missing document. Court deadlines are not covered."],
+    ["A personal AI assistant on your phone", "Organisational emails and notes wait until the evening.", "In the morning you get a summary of organisational emails on Telegram, and during the day you record notes. No case files or client matters."]]},
   { id: "inna", name: "Other business", items: [
     ["A personal AI assistant on your phone", "Your emails, notes and agreements are in several places.", "An email summary on Telegram in the morning, voice notes and draft replies during the day. You send everything to customers yourself."],
     ["Form enquiries on your phone", "Enquiries from your website wait until you sit down at a computer.", "“Quick reply”: the enquiry goes straight to your phone, and the customer gets an e-mail confirming it arrived."],
@@ -1460,22 +1460,14 @@ es: {
   },
   form: { topic: "Agentes de IA y automatizaciones", lead: "Sector: {b}. Me interesa:", calc: "Según la calculadora: unas {h} h y {z} zł al mes (incluye partes disponibles próximamente)." },
   list: [
-  { id: "fryzjer", name: "Peluquería", items: [
-    ["Reservas online 24/7", "Coges el teléfono con las tijeras en la mano o devuelves llamadas por la noche.", "El cliente elige servicio, peluquero y hora, y la cita entra en tu calendario."],
-    ["Recordatorio el día antes", "Sillones vacíos porque alguien se olvidó de su cita.", "Un SMS con botón «confirmo» o «cambio la cita»."],
-    ["Respuestas sobre precios", "«¿Cuánto cuesta un tinte?» una docena de veces al día.", "El asistente de tu web responde al momento, también a las 23:00, y anota a los interesados."],
-    ["Precios y galería", "Te llaman solo para preguntar precios.", "Una web con precios, fotos de tus trabajos, botón «Llamar» y mapa."],
-    ["Invitación a la próxima cita", "Un cliente habitual «desaparece» durante meses.", "A las 6 semanas recibe un mensaje con enlace para reservar."],
+  { id: "fryzjer", name: "Peluquería y estética", items: [
+    ["Reservas online 24/7", "Coges el teléfono en pleno corte o tratamiento, o devuelves llamadas por la noche.", "El cliente elige servicio, profesional y hora, y la cita entra en tu calendario."],
+    ["Recordatorio el día antes", "Huecos en la agenda porque alguien se olvidó de su cita.", "Un SMS con botón «confirmo» o «cambio la cita»."],
+    ["Respuestas sobre precios", "«¿Cuánto cuesta un tinte?», «¿Cuánto dura el tratamiento?» una docena de veces al día.", "El asistente de tu web responde al momento, también a las 23:00, y anota a los interesados."],
+    ["Precios y galería de resultados", "Te llaman solo para preguntar precios.", "Una web con precios, fotos de tus trabajos, botón «Llamar» y mapa."],
+    ["Invitación a la próxima cita", "Un cliente habitual «desaparece» durante meses.", "A las pocas semanas recibe un mensaje con enlace para reservar."],
     ["Reseñas en Google", "Los clientes contentos no dejan reseña porque nadie se lo pidió.", "Después de la cita reciben una breve petición con el enlace."],
     ["Asistente personal de IA en tu móvil", "Lees los correos de proveedores y clientes cuando ya has cerrado.", "Por la mañana recibes en Telegram un resumen de los correos nuevos. Durante el día grabas una nota de voz y el asistente recuerda lo acordado."]]},
-  { id: "beauty", name: "Centro de estética", items: [
-    ["Reservas de tratamientos 24/7", "Cerrar citas por mensajes de Instagram te lleva medio día.", "La clienta elige tratamiento y hueco libre, y se guarda en tu calendario."],
-    ["Recordatorio con indicaciones", "La clienta llega sin prepararse o no llega.", "Un SMS el día antes con recordatorio y consejos previos al tratamiento."],
-    ["Un asistente que conoce tus tratamientos", "Siempre las mismas preguntas sobre tratamientos, precios y duración.", "El asistente responde según lo acordado y te pasa los casos especiales."],
-    ["Formulario antes de la primera cita", "Rellenar fichas de clientas en papel.", "Un breve formulario online antes de la cita te llega directamente."],
-    ["Web con precios y resultados", "Una lista de precios en una foto de Instagram que nadie encuentra.", "Una web clara con tratamientos, precios y fotos de antes y después."],
-    ["Vuelta tras una serie", "La clienta termina la serie y no vuelve a reservar.", "Un mensaje automático en el momento justo proponiendo nueva fecha."],
-    ["Asistente personal de IA en tu móvil", "Después del último tratamiento todavía te esperan los correos.", "Por la mañana recibes en Telegram un resumen de los correos. Pides al asistente un borrador, lo revisas y lo envías tú."]]},
   { id: "gabinet", name: "Consulta", items: [
     ["Citas online", "El teléfono suena en mitad de una consulta.", "El paciente elige la fecha y tú la ves en tu calendario."],
     ["Recordatorios de citas", "Huecos vacíos que ya no se pueden llenar.", "Un SMS el día antes con cancelación en un clic."],
@@ -1516,6 +1508,14 @@ es: {
     ["Carta en la web", "Una carta en PDF desactualizada o solo en foto.", "Una carta en la web que cambias en un minuto, fácil de leer en el móvil."],
     ["Reseñas tras la visita", "Las reseñas las escriben sobre todo los clientes descontentos.", "Los clientes contentos reciben una petición de reseña en Google."],
     ["Asistente personal de IA en tu móvil", "Los correos de proveedores y clientes se pierden durante el día.", "Por la mañana recibes un resumen en Telegram. El asistente también encuentra correos antiguos y prepara borradores, y los envías tú."]]},
+  { id: "kancelaria", name: "Despacho de abogados", items: [
+    ["Formulario para nuevos asuntos", "Atiendes la primera llamada entre reuniones y apuntas los datos en un papel.", "El cliente indica la materia, la urgencia y su contacto, y la solicitud llega al instante a tu móvil. El formulario pide no escribir detalles confidenciales."],
+    ["Reserva de consultas online", "Acordar una sola fecha son varias llamadas y correos.", "El cliente elige una hora libre y la consulta entra en tu calendario."],
+    ["Escritos y poderes con plantilla", "Copias los mismos datos del cliente en varios documentos.", "Introduces los datos una vez y el borrador se crea con tu plantilla. Un abogado lo revisa y lo firma."],
+    ["Lista de documentos antes de la reunión", "El cliente viene sin los documentos necesarios y hay que volver a reunirse.", "Al reservar la reunión, el cliente recibe un correo con lo que debe preparar."],
+    ["Asistente: horario, cómo llegar, materias", "Las mismas preguntas de organización por teléfono y por correo.", "El asistente de tu web las responde al momento y explica cómo reservar una consulta. No da asesoramiento jurídico."],
+    ["Recordatorios de reuniones y documentos", "El cliente olvida una reunión o un documento pendiente.", "Un SMS el día antes de la reunión y un breve recordatorio del documento que falta. No incluye plazos procesales."],
+    ["Asistente personal de IA en tu móvil", "Los correos de organización y las notas esperan hasta la noche.", "Por la mañana recibes en Telegram un resumen de los correos de organización y durante el día grabas notas. Sin expedientes ni contenido de los asuntos."]]},
   { id: "inna", name: "Otro negocio", items: [
     ["Asistente personal de IA en tu móvil", "Tienes correos, notas y acuerdos en varios sitios.", "Por la mañana, un resumen de los correos en Telegram; durante el día, notas de voz y borradores. A los clientes les escribes tú."],
     ["Consultas del formulario en tu móvil", "Las consultas de la web esperan a que te sientes al ordenador.", "«Respuesta rápida»: la consulta llega al instante a tu móvil y el cliente recibe un e-mail que confirma que ha llegado."],
@@ -1715,7 +1715,7 @@ es: {
     [/ejemplo|portfolio|portafolio|plantilla|modelo/i,'Puedes ver mis proyectos en esta página, en la sección «Proyectos». Mis 6 primeros clientes tienen −20% a cambio de permiso para mostrar su página. También puedo prepararte una muestra gratuita de tu página.'],
     [/dominio|hosting|servidor|alojamiento/i,'Del dominio y el hosting me encargo yo, tú no tienes que preocuparte.'],
     [/foto|texto|contenido/i,'Te ayudo con los textos y las fotos, así que no necesitas tenerlo todo listo para empezar.'],
-    [/taller|salón|salon|peluquer|estétic|estetic|clínica|clinica|consulta|restaurante|cafeter|bar\b|construc|tienda|negocio|empresa/i,'¡Sí! Hago páginas web y asistentes de IA justo para negocios locales: salones, consultas, talleres, empresas de construcción, restaurantes y cafeterías. La página puede tener lista de precios, fotos, mapa para llegar, botón «Llamar» y formulario. Te preparo encantado una muestra gratuita para tu negocio. '+CONTACT],
+    [/taller|salón|salon|peluquer|estétic|estetic|clínica|clinica|consulta|restaurante|cafeter|bar\b|construc|abogad|despacho|bufete|tienda|negocio|empresa/i,'¡Sí! Hago páginas web y asistentes de IA justo para negocios locales: salones, consultas, talleres, empresas de construcción, despachos de abogados, restaurantes y cafeterías. La página puede tener lista de precios, fotos, mapa para llegar, botón «Llamar» y formulario. Te preparo encantado una muestra gratuita para tu negocio. '+CONTACT],
     [/contact|teléfono|telefono|número|numero|llam|whats|mail|hablar|reuni/i,CONTACT],
     [/^(hola|buenas|buenos días|buenos dias|hello|hi)\b/i,'¡Hola! ¿En qué te puedo ayudar? Puedo contarte sobre páginas web, el asistente de IA o cómo trabajamos.']
   ];
