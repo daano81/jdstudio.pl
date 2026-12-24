@@ -137,10 +137,10 @@
   },
   {
    "@type": "Question",
-   "name": "Czy mogę już zamówić przypomnienia o wizytach albo asystenta maili?",
+   "name": "Czy mogę już zamówić przypomnienia o wizytach albo automatyczną obsługę maili?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Jeszcze nie. Obie usługi będą dostępne wkrótce. Nie podaję na razie terminu ani ceny."
+    "text": "Jeszcze nie. Obie usługi będą dostępne wkrótce. Nie podaję na razie terminu ani ceny. Na zamówienie mogę natomiast zrobić osobistego asystenta, który streszcza Twoje maile i na prośbę pisze szkic odpowiedzi."
    }
   },
   {
@@ -910,6 +910,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="card"><h3>Przykład: jedna tabela</h3><p>Zapytania z kilku miejsc trafiają do jednej tabeli. Widzisz, kto pisał, w jakiej sprawie i komu trzeba jeszcze odpowiedzieć.</p></div>
     <div class="card"><h3>Przykład: wyceny</h3><p>Wpisujesz kilka danych, a wycena powstaje z Twojego szablonu. Sprawdzasz ją i dopiero wtedy przekazujesz klientowi.</p></div>
     <div class="card"><h3>Przykład: dane od klienta</h3><p>Klient podaje potrzebne informacje w formularzu przed spotkaniem, a Ty masz je w jednym miejscu, bez przepisywania z kartki.</p></div>
+    <div class="card" style="grid-column:1/-1"><h3>Osobisty asystent AI właściciela</h3><p>Rozmawiasz z nim w Telegramie. Rano przysyła skrót maili, wyszukuje i streszcza wiadomości, przyjmuje notatki głosowe i pamięta ustalenia. Na Twoją prośbę pisze szkic odpowiedzi, ale do klientów sam niczego nie wysyła. Robisz to Ty.</p></div>
   </div>
   <p class="lz-area">Nie każdą pracę warto automatyzować. Jeśli coś zajmuje Ci kilka minut w miesiącu albo za każdym razem wygląda inaczej, powiem Ci to na rozmowie.</p>
 </div></section>
@@ -951,7 +952,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="sub">Tych usług nie można jeszcze zamówić, dlatego nie podaję ich cen.</p>
   <div class="grid g2">
     <div class="card"><h3>Przypomnienia o wizytach</h3><p class="soon">Wkrótce</p><p>Dzień przed wizytą klient ma dostawać SMS, w którym może ją potwierdzić albo odwołać.</p></div>
-    <div class="card"><h3>Asystent maili</h3><p class="soon">Wkrótce</p><p>AI ma czytać maile i przygotowywać odpowiedzi według Twojego cennika. Ty je sprawdzasz i wysyłasz.</p></div>
+    <div class="card"><h3>Automatyczna obsługa maili</h3><p class="soon">Wkrótce</p><p>Każde zapytanie mailem ma od razu dostawać gotowy szkic odpowiedzi według Twojego cennika. Ty go sprawdzasz i wysyłasz.</p></div>
   </div>
 </div></section>
 
@@ -965,7 +966,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <details><summary>Co wpływa na cenę automatyzacji na zamówienie?</summary><p>To, ile kroków ma wykonać i z jakimi programami ma się połączyć. Cena zaczyna się od 1&nbsp;490&nbsp;zł, a dokładną kwotę podaję po rozmowie, przed rozpoczęciem prac.</p></details>
     <details><summary>Czy potrzebuję do tego strony internetowej?</summary><p>Do „Szybkiej odpowiedzi” potrzebny jest formularz na stronie. Jeśli nie masz strony, możesz wybrać pakiet z Wizytówką od 1&nbsp;990&nbsp;zł + 59&nbsp;zł/mies. Automatyzacja na zamówienie nie zawsze wymaga strony.</p></details>
     <details><summary>Czy AI będzie pisać do klientów bez mojej wiedzy?</summary><p>Nie. W „Szybkiej odpowiedzi” klient automatycznie dostaje tylko potwierdzenie, że wiadomość doszła. Właściwą odpowiedź piszesz Ty.</p></details>
-    <details><summary>Czy mogę już zamówić przypomnienia o wizytach albo asystenta maili?</summary><p>Jeszcze nie. Obie usługi będą dostępne wkrótce. Nie podaję na razie terminu ani ceny.</p></details>
+    <details><summary>Czy mogę już zamówić przypomnienia o wizytach albo automatyczną obsługę maili?</summary><p>Jeszcze nie. Obie usługi będą dostępne wkrótce. Nie podaję na razie terminu ani ceny. Na zamówienie mogę natomiast zrobić osobistego asystenta, który streszcza Twoje maile i na prośbę pisze szkic odpowiedzi.</p></details>
     <details><summary>Czym różni się automatyzacja od agenta AI?</summary><p>Automatyzacja wykonuje ustalone kroki, zawsze w ten sam sposób. Agent AI sam dobiera kolejne kroki w ramach zasad, które ustalimy, dlatego wymaga więcej przygotowania i testów. Agentów wyceniam indywidualnie.</p></details>
   </div>
 </div></section>
@@ -998,10 +999,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var TIME='Wizytówkę robię do 7 dni, a stronę firmową do 14 dni (podstawowy zakres, liczone od otrzymania tekstów i zdjęć). Bezpłatną próbkę strony przygotowuję zwykle szybko, po krótkiej rozmowie.';
   var FAQ=[
     [/ile\s+(to\s+)?(trwa|potrwa|zajmie|zajmuje|czasu|dni|tygodni)|jak\s+d[lł]ugo|w\s+jakim\s+czasie|jak\s+szybko/i,TIME],
+    [/osobist\S*\s+asyst|asyst\S*\s+(osobist|w[lł]a[sś]cic|dla\s+(mnie|w[lł]a[sś]cic)|w\s+telefon|mail)|telegram|g[lł]os[oó]w|skr[oó]t\S*\s+mail/i,'Osobistego asystenta AI dla właściciela firmy robię na zamówienie, od 1 490 zł, a dokładną cenę podaję po rozmowie. Działa w Telegramie: rano przysyła skrót maili, wyszukuje i streszcza wiadomości, przyjmuje notatki głosowe, pamięta ustalenia i na Twoją prośbę pisze szkic odpowiedzi. Do klientów sam niczego nie wysyła, robisz to Ty.'],
     [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Cennik (ceny końcowe): wizytówka (jedna strona) od 1 490 zł, realizacja do 7 dni; strona firmowa (do 5 podstron) od 2 990 zł, do 14 dni; asystent AI na stronie od 990 zł + 79 zł/mies.; „Szybka odpowiedź” (zapytania z formularza od razu na telefonie) od 690 zł + 59 zł/mies.; automatyzacja na zamówienie od 1 490 zł; opieka nad stroną 49 zł/mies. Pierwszym 6 klientom daję −20%. Szczegóły są w sekcji „Cennik”, a dokładna wycena po rozmowie jest bezpłatna. '+CONTACT],
     [/wsp[oó]łprac|jak to wygl|etap|krok|proces|jak zacz/i,'Wygląda to tak: 1) bezpłatna rozmowa o Twojej firmie, 2) bezpłatna próbka strony, 3) uruchomienie, czyli domena, hosting i formularz, 4) zapytania od klientów trafiają prosto na Twój e-mail i telefon.'],
     [/asystent|czat|chat|ai|sztuczn|bot/i,'Asystent AI odpowiada Twoim klientom na stronie o każdej porze: zna cennik, godziny i dojazd, zbiera dane kontaktowe i pomaga umówić wizytę. Chętnie pokażę, jak to działa, na bezpłatnej rozmowie.'],
-    [/automaty|agent|e-?mail|przypomn/i,'Gotowa usługa to „Szybka odpowiedź” (od 690 zł + 59 zł/mies.): zapytanie z formularza od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła. Inne automatyzacje robię na zamówienie, od 1 490 zł, a dokładną cenę podaję po rozmowie. Większe wdrożenia i agentów AI wyceniam indywidualnie. Przypomnienia o wizytach i asystent maili będą dostępne wkrótce.'],
+    [/automaty|agent|e-?mail|przypomn/i,'Gotowa usługa to „Szybka odpowiedź” (od 690 zł + 59 zł/mies.): zapytanie z formularza od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła. Inne automatyzacje robię na zamówienie, od 1 490 zł, a dokładną cenę podaję po rozmowie. Większe wdrożenia i agentów AI wyceniam indywidualnie. Przypomnienia o wizytach i automatyczna obsługa maili będą dostępne wkrótce.'],
     [/czas|termin|kiedy|szybko/i,TIME],
     [/przyk[lł]ad|portfolio|wzor|realizac/i,'Moje realizacje zobaczysz na stronie głównej w sekcji „Realizacje”. Pierwszym 6 klientom daję −20% w zamian za zgodę na pokazanie strony. Mogę też przygotować bezpłatną próbkę Twojej strony.'],
     [/domen|hosting|serwer/i,'Domenę i hosting załatwiam za Ciebie, nie musisz się tym zajmować.'],

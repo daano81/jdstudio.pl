@@ -49,6 +49,9 @@
 .bz-pay{margin:0;font-weight:700;color:#9fe0c2}
 .bz-cta{align-self:flex-start}
 .bz-note{margin:0;font-size:13px;color:#8a8780;line-height:1.5}
+/* nieparzysta liczba kart: ostatnia na całą szerokość, bez dziury w siatce */
+@media (min-width:1181px){.bz-pills{gap:8px}.bz-pill{padding:9px 15px}}
+@media (min-width:861px){.bz-row:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:1180px){.bz-calc{grid-template-columns:1fr}}
 @media (max-width:860px){.bz-rows{grid-template-columns:1fr}.bz-kpi{grid-template-columns:1fr}.bz-kpi p{display:flex;align-items:baseline;gap:10px}.bz-kpi b{margin:0;min-width:5.5em}}
 @media (max-width:640px){.bz-cmp{grid-template-columns:1fr}.bz-in-col,.bz-out{padding:22px}.bz-row{padding:18px}.bz-nums{grid-template-columns:1fr}.bz-bottom .btn{width:100%;text-align:center}}
@@ -76,3 +79,8 @@ header .wrap nav a:nth-child(7){animation-delay:.63s}header .wrap nav a:nth-chil
 .bz-soon{display:inline-block;font-size:11px;line-height:1.5;color:var(--gold-hi);border-color:var(--gold-lo);vertical-align:2px;white-space:nowrap}
 .bz-sumsoon{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--muted)}.bz-sumsoon[hidden]{display:none}
 .bz-calcsoon{margin:0;padding:10px 14px;border:1px solid var(--gold-lo);border-radius:14px;font-size:14px;line-height:1.5;color:var(--ink)}
+/* wąskie telefony (320–389 px): godziny pod tytułem i mniejsza kwota, żeby nic nie wystawało w bok */
+.bz-body{grid-template-columns:minmax(0,1fr)}.bz-in-col,.bz-out{min-width:0}
+.bz-calc{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+@media (max-width:1180px){.bz-calc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:389px){.bz-h{grid-column:1/-1;grid-row:3}.bz-total span{font-size:27px}.bz-in-col,.bz-out{padding:18px}}
