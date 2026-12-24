@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://jdstudio.pl/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://jdstudio.pl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://jdstudio.pl/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://jdstudio.pl/es/"/>
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://jdstudio.pl/automatyzacje-ai-dla-firm</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://jdstudio.pl/asystent-ai-na-strone</loc>
@@ -63,5 +63,9 @@
   <url>
     <loc>https://jdstudio.pl/strony-internetowe-dla-firm</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://jdstudio.pl/przyklad-asystent-kancelaria</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>

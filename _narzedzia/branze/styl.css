@@ -51,7 +51,7 @@
 .bz-note{margin:0;font-size:13px;color:#8a8780;line-height:1.5}
 /* nieparzysta liczba kart: ostatnia na całą szerokość, bez dziury w siatce */
 @media (min-width:1181px){.bz-pills{gap:8px}.bz-pill{padding:9px 15px}}
-@media (min-width:861px){.bz-row:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:861px){.bz-rows>:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:1180px){.bz-calc{grid-template-columns:1fr}}
 @media (max-width:860px){.bz-rows{grid-template-columns:1fr}.bz-kpi{grid-template-columns:1fr}.bz-kpi p{display:flex;align-items:baseline;gap:10px}.bz-kpi b{margin:0;min-width:5.5em}}
 @media (max-width:640px){.bz-cmp{grid-template-columns:1fr}.bz-in-col,.bz-out{padding:22px}.bz-row{padding:18px}.bz-nums{grid-template-columns:1fr}.bz-bottom .btn{width:100%;text-align:center}}
@@ -85,3 +85,7 @@ header .wrap nav a:nth-child(7){animation-delay:.63s}header .wrap nav a:nth-chil
 @media (max-width:1180px){.bz-calc{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:389px){.bz-h{grid-column:1/-1;grid-row:3}.bz-total span{font-size:27px}.bz-in-col,.bz-out{padding:18px}.bz-bottom{padding:18px 16px}.bz-kpi b{min-width:4.6em}.bz-body .btn{padding-left:16px;padding-right:16px}}
 @media (max-width:420px){.bz-head{column-gap:6px}.bz-tag{font-size:11px;padding:3px 8px}}
+/* karta z linkiem „Zobacz przykład” */
+.bz-cell{position:relative;display:grid}.bz-cell .bz-row{padding-bottom:58px}
+.bz-more{position:absolute;left:22px;bottom:8px;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--blue-hi)}
+@media (max-width:640px){.bz-more{left:18px}}

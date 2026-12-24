@@ -1176,7 +1176,7 @@ section,footer{border-top:0!important}
 .bz-note{margin:0;font-size:13px;color:#8a8780;line-height:1.5}
 /* nieparzysta liczba kart: ostatnia na całą szerokość, bez dziury w siatce */
 @media (min-width:1181px){.bz-pills{gap:8px}.bz-pill{padding:9px 15px}}
-@media (min-width:861px){.bz-row:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:861px){.bz-rows>:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:1180px){.bz-calc{grid-template-columns:1fr}}
 @media (max-width:860px){.bz-rows{grid-template-columns:1fr}.bz-kpi{grid-template-columns:1fr}.bz-kpi p{display:flex;align-items:baseline;gap:10px}.bz-kpi b{margin:0;min-width:5.5em}}
 @media (max-width:640px){.bz-cmp{grid-template-columns:1fr}.bz-in-col,.bz-out{padding:22px}.bz-row{padding:18px}.bz-nums{grid-template-columns:1fr}.bz-bottom .btn{width:100%;text-align:center}}
@@ -1210,6 +1210,10 @@ header .wrap nav a:nth-child(7){animation-delay:.63s}header .wrap nav a:nth-chil
 @media (max-width:1180px){.bz-calc{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:389px){.bz-h{grid-column:1/-1;grid-row:3}.bz-total span{font-size:27px}.bz-in-col,.bz-out{padding:18px}.bz-bottom{padding:18px 16px}.bz-kpi b{min-width:4.6em}.bz-body .btn{padding-left:16px;padding-right:16px}}
 @media (max-width:420px){.bz-head{column-gap:6px}.bz-tag{font-size:11px;padding:3px 8px}}
+/* karta z linkiem „Zobacz przykład” */
+.bz-cell{position:relative;display:grid}.bz-cell .bz-row{padding-bottom:58px}
+.bz-more{position:absolute;left:22px;bottom:8px;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--blue-hi)}
+@media (max-width:640px){.bz-more{left:18px}}
 </style>
 <section id="branze"><div class="wrap">
   <p class="bz-kicker">Tu sector</p>
@@ -1325,7 +1329,7 @@ pl: {
     ["z", "Lista dokumentów przed spotkaniem", "Klient przychodzi bez potrzebnych dokumentów i trzeba spotkać się jeszcze raz.", "Po umówieniu spotkania klient dostaje maila z listą, co przygotować.", 1],
     ["a", "Asystent: godziny, dojazd, zakres spraw", "Te same pytania organizacyjne przez telefon i w mailach.", "Asystent na stronie odpowiada na nie od razu i mówi, jak umówić konsultację. Nie udziela porad prawnych.", 1.5],
     ["z", "Przypomnienia o spotkaniach i dokumentach", "Klient zapomina o spotkaniu albo o brakującym dokumencie.", "SMS dzień przed spotkaniem i krótkie przypomnienie o brakującym dokumencie. Nie obejmuje terminów procesowych.", 1, "soon"],
-    ["z", "Osobisty asystent AI w telefonie", "Maile organizacyjne i notatki czekają do wieczora.", "Rano dostajesz na Telegramie skrót maili organizacyjnych, a w ciągu dnia nagrywasz notatki. Bez akt i treści spraw klientów.", 1]]},
+    ["z", "Osobisty asystent AI w telefonie", "Maile organizacyjne i notatki czekają do wieczora.", "Rano dostajesz na Telegramie skrót maili organizacyjnych, a w ciągu dnia nagrywasz notatki. Bez akt i treści spraw klientów.", 1, "", "/przyklad-asystent-kancelaria"]]},
   { id: "inna", name: "Inna firma", calc: [10, 10, 5, 2, 200, 80], items: [
     ["z", "Osobisty asystent AI w telefonie", "Maile, notatki i ustalenia masz w kilku miejscach.", "Rano skrót maili na Telegramie, w ciągu dnia notatki głosowe i szkice odpowiedzi. Do klientów wysyłasz Ty.", 1.5],
     ["z", "Zapytania z formularza na telefon", "Zapytania ze strony czekają, aż siądziesz do komputera.", "„Szybka odpowiedź”: zapytanie od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła.", 2],
@@ -1532,7 +1536,7 @@ es: {
   var root=document.getElementById('branze'); if(!root||!window.JD_BRANZE) return;
   var lang=(document.documentElement.lang||'pl').slice(0,2), D=JD_BRANZE[lang]||JD_BRANZE.pl, P=JD_BRANZE.pl, C=D.calc;
   var list=D.list.map(function(b,i){var pb=P.list[i];return {id:pb.id,name:b.name,calc:pb.calc,items:b.items.map(function(it,j){var p=pb.items[j];
-    return lang==='pl'?{tag:p[0],t:p[1],now:p[2],aft:p[3],h:p[4],soon:!!p[5]}:{tag:p[0],t:it[0],now:it[1],aft:it[2],h:p[4],soon:!!p[5]}})}});
+    return lang==='pl'?{tag:p[0],t:p[1],now:p[2],aft:p[3],h:p[4],soon:!!p[5],link:p[6]}:{tag:p[0],t:it[0],now:it[1],aft:it[2],h:p[4],soon:!!p[5]}})}});
   var cur=-1, sel={}, fmt=function(n,d){return n.toLocaleString(lang==='en'?'en-GB':lang==='es'?'es-ES':'pl-PL',{maximumFractionDigits:d||0})};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var pills=root.querySelector('.bz-pills'), rows=root.querySelector('.bz-rows'), sumH=root.querySelector('.bz-sum b'), ask=root.querySelector('.bz-ask'), hint=root.querySelector('.bz-hint');
@@ -1555,11 +1559,12 @@ es: {
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#kalkulator"]');if(a&&!body.classList.contains('open')){e.preventDefault();needPick()}});
   if(location.hash==='#kalkulator')setTimeout(needPick,300);
   function pick(i){cur=i;sel={};
-    var b=list[i];rows.innerHTML=b.items.map(function(it,k){return '<button type="button" class="bz-row" aria-pressed="false" data-k="'+k+'">'+
+    var b=list[i];/* link do przykładu leży obok przycisku karty (nie w nim), więc jego kliknięcie nie zaznacza karty */
+    rows.innerHTML=b.items.map(function(it,k){return (it.link?'<div class="bz-cell">':'')+'<button type="button" class="bz-row" aria-pressed="false" data-k="'+k+'">'+
       '<span class="bz-head"><span class="bz-tag bz-'+it.tag+'">'+esc(D.tags[it.tag])+'</span><strong>'+esc(it.t)+(it.soon?' <span class="bz-tag bz-soon">'+esc(D.soon)+'</span>':'')+'</strong><span class="bz-h">−'+fmt(it.h,1)+' '+esc(D.perWeek)+'</span><span class="bz-check" aria-hidden="true"></span></span>'+
-      '<span class="bz-cmp"><span class="bz-now"><em>'+esc(D.now)+'</em>'+esc(it.now)+'</span><span class="bz-aft"><em>'+esc(D.after)+'</em>'+esc(it.aft)+'</span></span></button>'}).join('');
+      '<span class="bz-cmp"><span class="bz-now"><em>'+esc(D.now)+'</em>'+esc(it.now)+'</span><span class="bz-aft"><em>'+esc(D.after)+'</em>'+esc(it.aft)+'</span></span></button>'+(it.link?'<a class="bz-more" href="'+esc(it.link)+'" aria-label="Zobacz przykład: '+esc(it.t)+'">Zobacz przykład</a></div>':'')}).join('');
     /* na start zaznaczone 3 pierwsze dostępne rozwiązania (bez „wkrótce”), żeby od razu było widać przykładowy zysk */
-    var n=0;[].forEach.call(rows.children,function(r){var k=+r.dataset.k;if(!b.items[k].soon&&n<3){n++;sel[k]=true;r.setAttribute('aria-pressed','true')}
+    var n=0;[].forEach.call(rows.querySelectorAll('.bz-row'),function(r){var k=+r.dataset.k;if(!b.items[k].soon&&n<3){n++;sel[k]=true;r.setAttribute('aria-pressed','true')}
       r.addEventListener('click',function(){sel[k]=!sel[k];r.setAttribute('aria-pressed',sel[k]?'true':'false');sum()})});
     sum();setCalc(b.calc);}
   function sum(){var b=list[cur],h=0,hs=0,ss=root.querySelector('.bz-sumsoon');b.items.forEach(function(it,k){if(sel[k]){h+=it.h;if(it.soon)hs+=it.h}});ss.hidden=!hs;ss.textContent=D.sumSoon.replace('{h}',fmt(hs,1));sumH.textContent='~'+fmt(h,1)+' '+C.h;hint.hidden=true}

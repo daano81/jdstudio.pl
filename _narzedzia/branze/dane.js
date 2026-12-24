@@ -85,7 +85,7 @@ pl: {
     ["z", "Lista dokumentów przed spotkaniem", "Klient przychodzi bez potrzebnych dokumentów i trzeba spotkać się jeszcze raz.", "Po umówieniu spotkania klient dostaje maila z listą, co przygotować.", 1],
     ["a", "Asystent: godziny, dojazd, zakres spraw", "Te same pytania organizacyjne przez telefon i w mailach.", "Asystent na stronie odpowiada na nie od razu i mówi, jak umówić konsultację. Nie udziela porad prawnych.", 1.5],
     ["z", "Przypomnienia o spotkaniach i dokumentach", "Klient zapomina o spotkaniu albo o brakującym dokumencie.", "SMS dzień przed spotkaniem i krótkie przypomnienie o brakującym dokumencie. Nie obejmuje terminów procesowych.", 1, "soon"],
-    ["z", "Osobisty asystent AI w telefonie", "Maile organizacyjne i notatki czekają do wieczora.", "Rano dostajesz na Telegramie skrót maili organizacyjnych, a w ciągu dnia nagrywasz notatki. Bez akt i treści spraw klientów.", 1]]},
+    ["z", "Osobisty asystent AI w telefonie", "Maile organizacyjne i notatki czekają do wieczora.", "Rano dostajesz na Telegramie skrót maili organizacyjnych, a w ciągu dnia nagrywasz notatki. Bez akt i treści spraw klientów.", 1, "", "/przyklad-asystent-kancelaria"]]},
   { id: "inna", name: "Inna firma", calc: [10, 10, 5, 2, 200, 80], items: [
     ["z", "Osobisty asystent AI w telefonie", "Maile, notatki i ustalenia masz w kilku miejscach.", "Rano skrót maili na Telegramie, w ciągu dnia notatki głosowe i szkice odpowiedzi. Do klientów wysyłasz Ty.", 1.5],
     ["z", "Zapytania z formularza na telefon", "Zapytania ze strony czekają, aż siądziesz do komputera.", "„Szybka odpowiedź”: zapytanie od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła.", 2],
