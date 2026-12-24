@@ -556,6 +556,13 @@ body{background:transparent}
 .prices .amt small{display:block;font-family:Manrope,system-ui,sans-serif;font-size:15px;font-weight:600;line-height:1.4;letter-spacing:0;color:var(--gold);margin-top:6px}
 .prices .meta{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
 .prices .card .meta p{font-size:15px;margin:0}
+.pokaz{margin-top:20px;display:grid;grid-template-columns:minmax(0,384px) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.pokaz img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;object-position:0 100%}
+.pokaz>div{padding:22px 28px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+.pokaz p{margin:0}
+.pokaz .pokaz-tag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-hi)}
+.pokaz .pokaz-autor{font-size:12px;line-height:1.5;color:var(--muted)}.pokaz .pokaz-autor a{color:inherit}
+@media (max-width:860px){.pokaz{grid-template-columns:1fr}.pokaz img{aspect-ratio:2/1}.pokaz>div{padding:18px 18px 16px;gap:10px}.pokaz .btn{padding:12px 18px;font-size:15px}.pokaz .pokaz-autor{font-size:11px;line-height:1.4}}
 .prices-after{margin-top:34px;display:grid;gap:18px;justify-items:start}
 .prices-after p{margin:0}
 .prices-after .promo{width:100%;box-sizing:border-box;padding:18px 24px;border-radius:18px;border:1px solid rgba(143,188,255,.35);background:linear-gradient(90deg,rgba(62,139,255,.14),rgba(185,195,209,.06));color:var(--ink);font-size:17px}
@@ -1093,6 +1100,15 @@ section,footer{border-top:0!important}
     </div>
     <figcaption><strong>Przykład działania</strong> usługi „Szybka odpowiedź”</figcaption>
   </figure>
+  </div>
+  <div class="pokaz">
+    <img src="/img/przyklad-warsztat.a98853b7.webp" width="960" height="600" alt="Strona przykładowego warsztatu: czerwone auto w hali i przycisk „Umów wizytę”" loading="lazy" decoding="async">
+    <div>
+      <p class="pokaz-tag">Firma przykładowa</p>
+      <p>Przykładowy warsztat: klient umawia wizytę, właściciel widzi powiadomienie i przyjmuje ją jednym dotknięciem, a mail z potwierdzeniem tworzy się sam.</p>
+      <a class="btn line" href="https://warsztat.jdstudio.pl/" target="_blank" rel="noopener">Zobacz przykładowy warsztat</a>
+      <p class="pokaz-autor">Auto: <a href="https://sketchfab.com/3d-models/volvo-s90-recharge-free-9462b07c10244fd4a28d86846dc9e3a9" rel="noopener">model 3D</a>, lazercar; podwozie: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" rel="noopener">Car Concept</a>, Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH; <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="noopener license">CC BY 4.0</a>, zmienione.</p>
+    </div>
   </div>
   <div class="prices-after">
     <p class="promo"><strong>Pakiet na start:</strong> strona Wizytówka i „Szybka odpowiedź” razem od <strong>1&nbsp;990&nbsp;zł</strong> zamiast 2&nbsp;180&nbsp;zł, plus 59&nbsp;zł/mies.</p>
