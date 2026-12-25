@@ -3,10 +3,10 @@
   var root=document.getElementById('branze'); if(!root||!window.JD_BRANZE) return;
   var lang=(document.documentElement.lang||'pl').slice(0,2), D=JD_BRANZE[lang]||JD_BRANZE.pl, P=JD_BRANZE.pl, C=D.calc;
   var list=D.list.map(function(b,i){var pb=P.list[i];return {id:pb.id,name:b.name,calc:pb.calc,items:b.items.map(function(it,j){var p=pb.items[j];
-    return lang==='pl'?{tag:p[0],t:p[1],now:p[2],aft:p[3],h:p[4],soon:!!p[5],link:p[6]}:{tag:p[0],t:it[0],now:it[1],aft:it[2],h:p[4],soon:!!p[5]}})}});
-  var cur=-1, sel={}, fmt=function(n,d){return n.toLocaleString(lang==='en'?'en-GB':lang==='es'?'es-ES':'pl-PL',{maximumFractionDigits:d||0})};
+    return lang==='pl'?{tag:p[0],t:p[1],now:p[2],aft:p[3],soon:!!p[4],link:p[5]}:{tag:p[0],t:it[0],now:it[1],aft:it[2],soon:!!p[4]}})}});
+  var cur=-1, sel={}, fmt=function(n,d){return n.toLocaleString(lang==='en'?'en-GB':lang==='es'?'es-ES':'pl-PL',{maximumFractionDigits:d||0,useGrouping:'always'})};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  var pills=root.querySelector('.bz-pills'), rows=root.querySelector('.bz-rows'), sumH=root.querySelector('.bz-sum b'), ask=root.querySelector('.bz-ask'), hint=root.querySelector('.bz-hint');
+  var pills=root.querySelector('.bz-pills'), rows=root.querySelector('.bz-rows'), ask=root.querySelector('.bz-ask'), hint=root.querySelector('.bz-hint');
   /* 2026-12-19: na start widać tylko przyciski branż; treść (karty + podsumowanie + kalkulator) rozwija się po kliknięciu.
      Ponowne kliknięcie aktywnej branży zwija treść. */
   var body=root.querySelector('.bz-body'), inner=root.querySelector('.bz-inner'), pickHint=root.querySelector('.bz-pick');
@@ -28,30 +28,30 @@
   function pick(i){cur=i;sel={};
     var b=list[i];/* link do przykładu leży obok przycisku karty (nie w nim), więc jego kliknięcie nie zaznacza karty */
     rows.innerHTML=b.items.map(function(it,k){return (it.link?'<div class="bz-cell">':'')+'<button type="button" class="bz-row" aria-pressed="false" data-k="'+k+'">'+
-      '<span class="bz-head"><span class="bz-tag bz-'+it.tag+'">'+esc(D.tags[it.tag])+'</span><strong>'+esc(it.t)+(it.soon?' <span class="bz-tag bz-soon">'+esc(D.soon)+'</span>':'')+'</strong><span class="bz-h">−'+fmt(it.h,1)+' '+esc(D.perWeek)+'</span><span class="bz-check" aria-hidden="true"></span></span>'+
+      '<span class="bz-head"><span class="bz-tag bz-'+it.tag+'">'+esc(D.tags[it.tag])+'</span><strong>'+esc(it.t)+(it.soon?' <span class="bz-tag bz-soon">'+esc(D.soon)+'</span>':'')+'</strong><span class="bz-check" aria-hidden="true"></span></span>'+
       '<span class="bz-cmp"><span class="bz-now"><em>'+esc(D.now)+'</em>'+esc(it.now)+'</span><span class="bz-aft"><em>'+esc(D.after)+'</em>'+esc(it.aft)+'</span></span></button>'+(it.link?'<a class="bz-more" href="'+esc(it.link)+'" aria-label="Zobacz przykład: '+esc(it.t)+'">Zobacz przykład</a></div>':'')}).join('');
-    /* na start zaznaczone 3 pierwsze dostępne rozwiązania (bez „wkrótce”), żeby od razu było widać przykładowy zysk */
+    /* na start zaznaczone 3 pierwsze dostępne rozwiązania (bez „wkrótce”) */
     var n=0;[].forEach.call(rows.querySelectorAll('.bz-row'),function(r){var k=+r.dataset.k;if(!b.items[k].soon&&n<3){n++;sel[k]=true;r.setAttribute('aria-pressed','true')}
-      r.addEventListener('click',function(){sel[k]=!sel[k];r.setAttribute('aria-pressed',sel[k]?'true':'false');sum()})});
-    sum();setCalc(b.calc);}
-  function sum(){var b=list[cur],h=0,hs=0,ss=root.querySelector('.bz-sumsoon');b.items.forEach(function(it,k){if(sel[k]){h+=it.h;if(it.soon)hs+=it.h}});ss.hidden=!hs;ss.textContent=D.sumSoon.replace('{h}',fmt(hs,1));sumH.textContent='~'+fmt(h,1)+' '+C.h;hint.hidden=true}
-  /* kalkulator */
-  var F=['msgs','book','paper','noshow','visit','rate'], inp={};
+      r.addEventListener('click',function(){sel[k]=!sel[k];r.setAttribute('aria-pressed',sel[k]?'true':'false');hint.hidden=true})});
+    hint.hidden=true;setCalc(b.calc);}
+  /* kalkulator: liczy tylko asystenta AI na stronie (usługa w sprzedaży).
+     godziny/tydz. = wiadomości × 6 dni × 3 min + wizyty × 4 min; asystent przejmuje 30%;
+     zysk/mies. = godziny × 4,33 tyg. × stawka − 79 zł abonamentu; pierwszy rok = 12 × zysk − 990 zł startu */
+  var F=['msgs','book','rate'], inp={}, START=990, ABO=79, CZESC=.3;
   F.forEach(function(f){inp[f]=root.querySelector('[name="bz-'+f+'"]');inp[f].addEventListener('input',calc)});
   function setCalc(v){F.forEach(function(f,i){inp[f].value=v[i]});calc()}
   var out=function(n){return root.querySelector('[data-o="'+n+'"]')}, last={h:0,z:0};
-  function calc(){var g=function(f){var x=parseFloat(inp[f].value);return isFinite(x)&&x>0?x:0};
-    F.slice(0,4).forEach(function(f){var o=root.querySelector('[data-v="'+f+'"]');if(o)o.textContent=fmt(g(f))+(f==='paper'?' '+C.h:'')});
-    var mH=g('msgs')*6*3/60, bH=g('book')*4/60, pH=g('paper'), now=mH+bH+pH, aft=mH*.35+bH*.3+pH*.5, sw=now-aft, sm=sw*4.33;
-    var tv=sm*g('rate'), nr=g('noshow')*.4*g('visit'), tot=tv+nr;
-    out('time').textContent=fmt(sm)+' '+C.h; out('tval').textContent=fmt(Math.round(tv/10)*10)+' '+C.zl;
-    out('noshow').textContent=fmt(Math.round(nr/10)*10)+' '+C.zl; out('total').textContent=fmt(Math.round(tot/10)*10)+' '+C.perMonth;
-    out('year').textContent=fmt(Math.round(tot*12/100)*100)+' '+C.zl;
-    out('nowH').textContent=fmt(now,1)+' '+D.perWeek; out('aftH').textContent=fmt(aft,1)+' '+D.perWeek;
-    root.querySelector('.bz-bar.now i').style.width=now>0?'100%':'0';root.querySelector('.bz-bar.aft i').style.width=now>0?(aft/now*100)+'%':'0';
-    /* zwrot kosztu asystenta: tylko wiadomości i umawianie (bez przypomnień i papierologii) */
-    var net=(mH*.65+bH*.7)*4.33*g('rate')-79, pb=out('payback'); if(net>0){var d=Math.ceil(990/(net/30));pb.textContent=d<7?C.paybackFast:C.payback.replace('{d}',fmt(d));pb.hidden=false}else pb.hidden=true;
-    last={h:Math.round(sm),z:Math.round(tot/10)*10}}
+  function calc(){var g=function(f){var x=parseFloat(inp[f].value);return isFinite(x)&&x>0?x:0}, r10=function(x){return Math.max(0,Math.round(x/10)*10)};
+    F.forEach(function(f){var o=root.querySelector('[data-v="'+f+'"]'),v=fmt(g(f))+(f==='rate'?' '+C.zl:'');o.textContent=v;inp[f].setAttribute('aria-valuetext',v)});
+    var now=g('msgs')*6*3/60+g('book')*4/60, sm=now*CZESC*4.33, tv=sm*g('rate'), net=tv-ABO, year=net*12-START;
+    out('time').textContent=fmt(sm)+' '+C.h; out('tval').textContent=fmt(r10(tv))+' '+C.zl;
+    out('total').textContent=fmt(r10(net))+' '+C.perMonth;
+    out('year').textContent=fmt(Math.max(0,Math.round(year/100)*100))+' '+C.zl;
+    out('nowH').textContent=fmt(now,1)+' '+D.perWeek; out('aftH').textContent=fmt(now*(1-CZESC),1)+' '+D.perWeek;
+    root.querySelector('.bz-bar.now i').style.width=now>0?'100%':'0';root.querySelector('.bz-bar.aft i').style.width=now>0?((1-CZESC)*100)+'%':'0';
+    /* zwrot kosztu startu w pełnych miesiącach, zaokrąglony w górę; powyżej roku mówimy wprost, że się nie zwróci */
+    var m=net>0?Math.ceil(START/net):99;out('payback').textContent=m>12?C.paybackNo:m<2?C.paybackFast:C.payback.replace('{d}',fmt(m));
+    last={h:Math.round(sm),z:r10(net)}}
   /* przejście do formularza z gotowym opisem */
   function toForm(withItems){var b=list[cur],picked=b.items.filter(function(it,k){return sel[k]}).map(function(it){return '- '+it.t+(it.soon?' ('+D.soon.toLowerCase()+')':'')});
     if(withItems&&!picked.length){hint.hidden=false;return}

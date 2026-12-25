@@ -968,12 +968,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var FAQ=[
     [/ile\s+(to\s+)?(trwa|potrwa|zajmie|zajmuje|czasu|dni|tygodni)|jak\s+d[lł]ugo|w\s+jakim\s+czasie|jak\s+szybko/i,TIME],
     [/osobist\S*\s+asyst|asyst\S*\s+(osobist|w[lł]a[sś]cic|dla\s+(mnie|w[lł]a[sś]cic)|w\s+telefon|mail)|telegram|g[lł]os[oó]w|skr[oó]t\S*\s+mail/i,'Osobistego asystenta AI dla właściciela firmy robię na zamówienie, od 1 490 zł, a dokładną cenę podaję po rozmowie. Działa w Telegramie: rano przysyła skrót maili, wyszukuje i streszcza wiadomości, przyjmuje notatki głosowe, pamięta ustalenia i na Twoją prośbę pisze szkic odpowiedzi. Do klientów sam niczego nie wysyła, robisz to Ty.'],
-    [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Cennik (ceny końcowe): wizytówka (jedna strona) od 1 490 zł, realizacja do 7 dni; strona firmowa (do 5 podstron) od 2 990 zł, do 14 dni; asystent AI na stronie od 990 zł + 79 zł/mies.; „Szybka odpowiedź” (zapytania z formularza od razu na telefonie) od 690 zł + 59 zł/mies.; automatyzacja na zamówienie od 1 490 zł; opieka nad stroną 49 zł/mies. Pierwszym 6 klientom daję −20%. Szczegóły są w sekcji „Cennik”, a dokładna wycena po rozmowie jest bezpłatna. '+CONTACT],
+    [/cen|koszt|ile|drog|tani|płac|plac|budżet|budzet/i,'Cennik (ceny końcowe): wizytówka (jedna strona) od 1 490 zł, realizacja do 7 dni; strona firmowa (do 5 podstron) od 2 990 zł, do 14 dni; asystent AI na stronie od 990 zł + 79 zł/mies.; „Szybka odpowiedź” (zapytania z formularza od razu na telefonie) od 690 zł + 59 zł/mies.; automatyzacja na zamówienie od 1 490 zł; opieka nad stroną 49 zł/mies. Szczegóły są w sekcji „Cennik”, a dokładna wycena po rozmowie jest bezpłatna. '+CONTACT],
     [/wsp[oó]łprac|jak to wygl|etap|krok|proces|jak zacz/i,'Wygląda to tak: 1) bezpłatna rozmowa o Twojej firmie, 2) bezpłatna próbka strony, 3) uruchomienie, czyli domena, hosting i formularz, 4) zapytania od klientów trafiają prosto na Twój e-mail i telefon.'],
     [/asystent|czat|chat|ai|sztuczn|bot/i,'Asystent AI odpowiada Twoim klientom na stronie o każdej porze: zna cennik, godziny i dojazd, zbiera dane kontaktowe i pomaga umówić wizytę. Chętnie pokażę, jak to działa, na bezpłatnej rozmowie.'],
     [/automaty|agent|e-?mail|przypomn/i,'Gotowa usługa to „Szybka odpowiedź” (od 690 zł + 59 zł/mies.): zapytanie z formularza od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła. Inne automatyzacje robię na zamówienie, od 1 490 zł, a dokładną cenę podaję po rozmowie. Większe wdrożenia i agentów AI wyceniam indywidualnie. Przypomnienia o wizytach i automatyczna obsługa maili będą dostępne wkrótce.'],
     [/czas|termin|kiedy|szybko/i,TIME],
-    [/przyk[lł]ad|portfolio|wzor|realizac/i,'Moje realizacje zobaczysz na stronie głównej w sekcji „Realizacje”. Pierwszym 6 klientom daję −20% w zamian za zgodę na pokazanie strony. Mogę też przygotować bezpłatną próbkę Twojej strony.'],
+    [/przyk[lł]ad|portfolio|wzor|realizac/i,'Moje realizacje zobaczysz na stronie głównej w sekcji „Realizacje”. Mogę też przygotować bezpłatną próbkę Twojej strony.'],
     [/domen|hosting|serwer/i,'Domenę i hosting załatwiam za Ciebie, nie musisz się tym zajmować.'],
     [/zdj|tekst|tre[sś]/i,'Pomagam z tekstami i zdjęciami, więc nie musisz mieć wszystkiego gotowe na start.'],
     [/warszt|salon|fryzj|kosmet|gabinet|restaur|kawiar|budowl|kancelar|prawni|adwokat|sklep|firm/i,'Tak! Robię strony i asystentów AI właśnie dla lokalnych firm: salonów, gabinetów, warsztatów, firm budowlanych, kancelarii, restauracji i kawiarni. Strona może mieć cennik, zdjęcia, mapę dojazdu, przycisk „Zadzwoń” i formularz. Chętnie przygotuję bezpłatną próbkę dla Twojej firmy. '+CONTACT],
@@ -1049,7 +1049,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var mq=window.matchMedia?matchMedia('(max-width:860px)'):null;
   var set=function(o,focus){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false');if(o&&focus){var a=m.querySelector('a');if(a)a.focus()}};
   b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';set(o,o)});
-  m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false)});
+  /* każdy link w nagłówku (także „Umów rozmowę” i logo) zamyka menu */
+  h.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('menu-open')){set(false);b.focus()}});
   document.addEventListener('click',function(e){if(h.classList.contains('menu-open')&&!h.contains(e.target))set(false)});
   if(mq){var c=function(){if(!mq.matches)set(false)};if(mq.addEventListener)mq.addEventListener('change',c);else if(mq.addListener)mq.addListener(c)}

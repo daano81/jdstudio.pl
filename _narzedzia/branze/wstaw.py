@@ -15,7 +15,6 @@ def blok(lang):
     cb = re.search(r"\n  calc: \{(.*?)\n  \}", re.search(r"\n" + lang + r": \{(.*?)\n\}", dane, re.S).group(1), re.S).group(1)
     c = lambda k: (lambda v: v[1:-1])(re.search(r"\b" + k + r': ("(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\')', cb).group(1))
     sl = lambda n, mx, st=1: f'<label class="bz-sl"><span>{c(n)}<output data-v="{n}"></output></span><input type="range" name="bz-{n}" min="0" max="{mx}" step="{st}"></label>'
-    nm = lambda n, mx, st: f'<label class="bz-num"><span>{c(n)}</span><span class="bz-in"><input type="number" inputmode="numeric" name="bz-{n}" min="0" max="{mx}" step="{st}"><i>zł</i></span></label>'
     return f"""<!-- branze:start (generuje _narzedzia/branze/wstaw.py) -->
 <style>{CSS}</style>
 <section id="branze"><div class="wrap">
@@ -26,19 +25,17 @@ def blok(lang):
   <p class="bz-pick" role="status" hidden></p>
   <div class="bz-body" id="bz-body"><div class="bz-inner" inert>
   <div class="bz-rows" aria-live="polite"></div>
-  <div class="bz-bottom"><p class="bz-sum">{g('sumA')} <b>~0 h</b> {g('sumB')}<small class="bz-sumsoon" hidden></small></p><p class="bz-hint" hidden>{g('none')}</p><button type="button" class="btn bz-ask">{g('ask')}</button></div>
+  <div class="bz-bottom"><p class="bz-legend">{g('legend')}</p><p class="bz-hint" hidden>{g('none')}</p><button type="button" class="btn bz-ask">{g('ask')}</button></div>
   <div class="bz-calc" id="kalkulator">
     <div class="bz-in-col">
       <h3>{c('h3')}</h3><p class="bz-csub">{c('sub')}</p>
-      {sl('msgs', 80)}{sl('book', 150)}{sl('paper', 25)}{sl('noshow', 40)}
-      <div class="bz-nums">{nm('visit', 100000, 10)}{nm('rate', 1000, 5)}</div>
+      {sl('msgs', 80)}{sl('book', 150)}{sl('rate', 300, 5)}
     </div>
     <div class="bz-out" aria-live="polite">
-      <p class="bz-total"><span data-o="total"></span><small>{c('rYear')}: <b data-o="year"></b></small></p>
-      <p class="bz-calcsoon">{c('calcSoon')}</p>
-      <div class="bz-kpi"><p><b data-o="time"></b>{c('rTime')}</p><p><b data-o="tval"></b>{c('rTimeVal')}</p><p><b data-o="noshow"></b>{c('rNoshow')}</p></div>
+      <p class="bz-total"><small>{c('total')}</small><span data-o="total"></span><small><b data-o="year"></b> {c('rYear')}</small></p>
+      <div class="bz-kpi"><p><b data-o="time"></b>{c('rTime')}</p><p><b data-o="tval"></b>{c('rTimeVal')}</p></div>
       <div class="bz-bars"><p>{c('barNow')} <span data-o="nowH"></span></p><div class="bz-bar now"><i></i></div><p>{c('barAfter')} <span data-o="aftH"></span></p><div class="bz-bar aft"><i></i></div></div>
-      <p class="bz-pay" data-o="payback" hidden></p>
+      <p class="bz-pay" data-o="payback"></p>
       <button type="button" class="btn bz-cta">{c('cta')}</button>
       <p class="bz-note">{c('note')}</p>
     </div>
