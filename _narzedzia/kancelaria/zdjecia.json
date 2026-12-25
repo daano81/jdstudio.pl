@@ -1,0 +1,246 @@
+{
+ "gabinet": {
+  "w": 2000,
+  "h": 1125,
+  "webp": [
+   [
+    "/img/kancelaria-gabinet-1000.2d564db5.webp",
+    1000
+   ],
+   [
+    "/img/kancelaria-gabinet-1500.3745d543.webp",
+    1500
+   ],
+   [
+    "/img/kancelaria-gabinet-2000.6336c215.webp",
+    2000
+   ]
+  ]
+ },
+ "gabinet-tel": {
+  "w": 1125,
+  "h": 2000,
+  "webp": [
+   [
+    "/img/kancelaria-gabinet-tel-480.2aeaaef8.webp",
+    480
+   ],
+   [
+    "/img/kancelaria-gabinet-tel-800.78eb6550.webp",
+    800
+   ],
+   [
+    "/img/kancelaria-gabinet-tel-1125.f7d80ad5.webp",
+    1125
+   ]
+  ]
+ },
+ "lampa-tel": {
+  "w": 1125,
+  "h": 790,
+  "webp": [
+   [
+    "/img/kancelaria-lampa-tel-480.0204110b.webp",
+    480
+   ],
+   [
+    "/img/kancelaria-lampa-tel-800.7a5a1e5a.webp",
+    800
+   ],
+   [
+    "/img/kancelaria-lampa-tel-1125.1c52db4b.webp",
+    1125
+   ]
+  ]
+ },
+ "noc": {
+  "w": 1400,
+  "h": 788,
+  "webp": [
+   [
+    "/img/kancelaria-noc-1400.3b51e07f.webp",
+    1400
+   ]
+  ]
+ },
+ "noc-tel": {
+  "w": 800,
+  "h": 562,
+  "webp": [
+   [
+    "/img/kancelaria-noc-tel-800.12eaf66b.webp",
+    800
+   ]
+  ]
+ },
+ "fotel": {
+  "w": 1300,
+  "h": 1086,
+  "webp": [
+   [
+    "/img/kancelaria-fotel-730.5b488c5c.webp",
+    730
+   ],
+   [
+    "/img/kancelaria-fotel-1300.7c167508.webp",
+    1300
+   ]
+  ]
+ },
+ "blat": {
+  "w": 1100,
+  "h": 497,
+  "webp": [
+   [
+    "/img/kancelaria-blat-620.388585dd.webp",
+    620
+   ],
+   [
+    "/img/kancelaria-blat-1100.bbb245b5.webp",
+    1100
+   ]
+  ]
+ },
+ "lamele": {
+  "w": 472,
+  "h": 340,
+  "webp": [
+   [
+    "/img/kancelaria-lamele-472.ad91afe2.webp",
+    472
+   ]
+  ]
+ },
+ "sciana": {
+  "w": 640,
+  "h": 880,
+  "webp": [
+   [
+    "/img/kancelaria-sciana-640.f8a6584f.webp",
+    640
+   ]
+  ]
+ },
+ "noc-pion": {
+  "w": 900,
+  "h": 1600,
+  "webp": [
+   [
+    "/img/kancelaria-noc-pion-900.2b4a4369.webp",
+    900
+   ]
+  ]
+ },
+ "rodzina": {
+  "w": 1100,
+  "h": 477,
+  "webp": [
+   [
+    "/img/kancelaria-rodzina-620.56f3059e.webp",
+    620
+   ],
+   [
+    "/img/kancelaria-rodzina-1100.4619ad7c.webp",
+    1100
+   ]
+  ]
+ },
+ "spadek": {
+  "w": 1100,
+  "h": 477,
+  "webp": [
+   [
+    "/img/kancelaria-spadek-620.934d1cc9.webp",
+    620
+   ],
+   [
+    "/img/kancelaria-spadek-1100.fcad86b9.webp",
+    1100
+   ]
+  ]
+ },
+ "umowa": {
+  "w": 1100,
+  "h": 477,
+  "webp": [
+   [
+    "/img/kancelaria-umowa-620.9591d3dc.webp",
+    620
+   ],
+   [
+    "/img/kancelaria-umowa-1100.c54d976d.webp",
+    1100
+   ]
+  ]
+ },
+ "faktura": {
+  "w": 1100,
+  "h": 477,
+  "webp": [
+   [
+    "/img/kancelaria-faktura-620.c152e457.webp",
+    620
+   ],
+   [
+    "/img/kancelaria-faktura-1100.a5b0fdda.webp",
+    1100
+   ]
+  ]
+ },
+ "rodzina-tel": {
+  "w": 520,
+  "h": 358,
+  "webp": [
+   [
+    "/img/kancelaria-rodzina-tel-260.2ca1d4a9.webp",
+    260
+   ],
+   [
+    "/img/kancelaria-rodzina-tel-520.0feb1e82.webp",
+    520
+   ]
+  ]
+ },
+ "spadek-tel": {
+  "w": 520,
+  "h": 358,
+  "webp": [
+   [
+    "/img/kancelaria-spadek-tel-260.0a01cb51.webp",
+    260
+   ],
+   [
+    "/img/kancelaria-spadek-tel-520.340be06a.webp",
+    520
+   ]
+  ]
+ },
+ "umowa-tel": {
+  "w": 520,
+  "h": 358,
+  "webp": [
+   [
+    "/img/kancelaria-umowa-tel-260.aac11bd8.webp",
+    260
+   ],
+   [
+    "/img/kancelaria-umowa-tel-520.004f2648.webp",
+    520
+   ]
+  ]
+ },
+ "faktura-tel": {
+  "w": 520,
+  "h": 358,
+  "webp": [
+   [
+    "/img/kancelaria-faktura-tel-260.23aeb271.webp",
+    260
+   ],
+   [
+    "/img/kancelaria-faktura-tel-520.06b52bb1.webp",
+    520
+   ]
+  ]
+ }
+}
