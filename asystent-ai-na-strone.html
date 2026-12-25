@@ -651,6 +651,7 @@ footer a{padding:11px 0}
  body:not(.past-hero) .fab{opacity:0!important;visibility:hidden;pointer-events:none!important}
  header nav.tabs{display:none}
  header.menu-open nav.tabs#menu-mob{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 16px;max-height:calc(100vh - 110px);overflow:auto}
+ header nav.tabs#menu-mob a:last-child:nth-child(odd){grid-column:1/-1}
  header nav.tabs#menu-mob a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 10px;font-size:15px}
  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none;width:46px;height:46px;margin-left:8px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
@@ -685,8 +686,6 @@ header nav a.btn.sm{padding:9px 21px;font-size:14px}
 @media (max-width:860px){
  header{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px)}
  header+main{padding-top:var(--hh,85px)}
- /* pływające WhatsApp/telefon nie zasłaniają przycisków branż przy prawej krawędzi */
- #branze .bz-pills{padding-right:60px}
 }
 </style>
 <style>
@@ -698,7 +697,6 @@ header nav a.btn.sm{padding:9px 21px;font-size:14px}
  /* tytuł sekcji bez przesunięcia o 24 px przy pojawianiu się (było widać pustkę pod nagłówkiem) – zostaje samo rozjaśnienie */
  section h2.fx-h{transform:none}
  .fab{display:none!important}
- #branze .bz-pills{padding-right:0}
  .cmenu{position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:0;padding:0;list-style:none}
  .cmenu[hidden]{display:none}
  .cmenu a,.cmenu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid #2f2f33;background:var(--surface);color:var(--ink);font:700 15px Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,.8);animation:cmIn .18s ease-out}
@@ -711,11 +709,11 @@ header nav a.btn.sm{padding:9px 21px;font-size:14px}
 }
 /* komputer: poświata za kursorem (#fx-glow) gaśnie nad kafelkiem – kafelek ma własne światło wewnątrz (::after), więc nic nie przelewa się na sąsiadów */
 #fx-glow{transition:opacity .35s}
-body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hover,.bz-in-col:hover,.bz-out:hover) #fx-glow{opacity:0}
+body:has(.card:hover,.phone:hover,.steps li:hover,.faq details:hover,.bz-in-col:hover,.bz-out:hover) #fx-glow{opacity:0}
 .card:hover,.phone:hover{z-index:2}
 /* kroki współpracy: srebrna poświata po animacji była zewnętrznym cieniem (0 0 26px) i wchodziła na sąsiednie kafelki – teraz świeci do środka karty */
 @keyframes done{to{border-color:rgba(232,237,244,.45);box-shadow:inset 0 0 26px -6px rgba(232,237,244,.35)}}
-.steps li:hover,.bz-row:not([aria-pressed="true"]):hover,.faq details:hover,.bz-in-col:hover{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(62,139,255,.085),rgba(62,139,255,.03) 35%,transparent 65%)}
+.steps li:hover,.faq details:hover,.bz-in-col:hover{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(62,139,255,.085),rgba(62,139,255,.03) 35%,transparent 65%)}
 /* 2026-12-19 (4): menu od 861 px zawsze widoczne, 5 pozycji, normalna czcionka 15 px.
    Srebrna obwódka linku (::before) wystaje 8 px na boki, odstęp >= 2×8 + zapas, więc nigdy nie dotyka sąsiada. */
 @media (min-width:861px){
@@ -749,13 +747,11 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
  section{padding:56px 0 72px;scroll-margin-top:calc(var(--hc,76px) - 29px)}
  section h2.fx-h{transform:none}
  #ai .demo{align-items:start}
- .bz-calc{scroll-margin-top:calc(var(--hc,76px) + 24px)}
 }
 /* bez poziomych linii między sekcjami i nad stopką – oddziela je sam odstęp (linia pod nagłówkiem zostaje) */
 section,footer{border-top:0!important}
 /* kafelki: większe odstępy, żeby poświata/obwódka/pochylenie karty pod kursorem nigdy nie sięgały sąsiada */
 .grid,.works,.prices,.bz-calc{gap:32px}
-.bz-rows{gap:20px}
 .steps{gap:36px}
 .faq{gap:14px}
 @keyframes cmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -854,11 +850,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <body>
 <header><div class="wrap">
   <a class="logo" href="/" aria-label="JDStudio.pl, web and AI automation"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="Logo JDStudio.pl"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Pierścień wokół logo JD"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Automation</small></div></a>
-  <nav><a href="/#automatyzacje">Automatyzacje</a><a href="/#o-mnie">O mnie</a><a href="/#branze">Twoja branża</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#faq">FAQ</a><a class="btn sm" href="/#kontakt">Umów rozmowę</a></nav>
+  <nav><a href="/#automatyzacje">Automatyzacje</a><a href="/#o-mnie">O mnie</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#faq">FAQ</a><a class="btn sm" href="/#kontakt">Umów rozmowę</a></nav>
   <div class="lang" aria-label="Język"><a href="/asystent-ai-na-strone" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
-<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="/#automatyzacje">Automatyzacje</a><a href="/#o-mnie">O mnie</a><a href="/#branze">Twoja branża</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#faq">FAQ</a></nav></header>
+<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="/#automatyzacje">Automatyzacje</a><a href="/#o-mnie">O mnie</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#faq">FAQ</a></nav></header>
 
 <main id="top">
 <p class="wrap crumbs"><a href="/">JDStudio.pl</a> › <span aria-current="page">Asystent AI na stronę</span></p>
@@ -924,6 +920,80 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
   <p class="lz-area">Wszystkie ceny znajdziesz w <a href="/#cennik">pełnym cenniku</a>.</p>
 </div></section>
+
+<!-- kalkulator:start -->
+<style>
+.bz-calc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px}
+.bz-in-col,.bz-out{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px}
+.bz-sl{display:grid;gap:8px;margin-bottom:18px;font-weight:600}
+.bz-sl>span{display:flex;justify-content:space-between;gap:14px;font-size:15px}
+.bz-sl output{font-weight:800;color:var(--blue-hi);white-space:nowrap}
+.bz-sl input{padding:0;border:0;background:transparent;accent-color:var(--blue);height:24px;cursor:pointer}
+.bz-out{display:flex;flex-direction:column;gap:18px;background:radial-gradient(120% 80% at 100% 0,rgba(62,139,255,.12),transparent 60%),var(--surface)}
+.bz-total{margin:0;display:grid}
+.bz-total span{font-size:clamp(34px,4.4vw,54px);font-weight:800;line-height:1.1;background:linear-gradient(95deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bz-total small{color:var(--muted);font-size:15px}.bz-total small b{color:var(--ink)}
+.bz-kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.bz-kpi p{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--muted);line-height:1.35}
+.bz-kpi b{display:block;font-size:19px;color:var(--ink);margin-bottom:4px}
+.bz-bars p{display:flex;justify-content:space-between;margin:0 0 6px;font-size:14px;color:var(--muted)}.bz-bars span{color:var(--ink);font-weight:700}
+.bz-bar{height:10px;border-radius:999px;background:var(--bg);overflow:hidden;margin-bottom:14px}
+.bz-bar i{display:block;height:100%;border-radius:inherit;transition:width .4s}
+.bz-bar.now i{background:#4A4A4E}.bz-bar.aft i{background:linear-gradient(90deg,var(--blue),var(--blue-hi))}
+.bz-pay{margin:0;font-weight:700;color:#9fe0c2}
+.bz-cta{align-self:flex-start}
+.bz-note{margin:0;font-size:13px;color:#8a8780;line-height:1.5}
+.bz-in-col,.bz-out{min-width:0}
+.bz-in-col{align-self:start}
+@media (max-width:1180px){.bz-calc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.bz-kpi{grid-template-columns:1fr}.bz-kpi p{display:flex;align-items:baseline;gap:10px}.bz-kpi b{margin:0;min-width:5.5em}}
+@media (max-width:640px){.bz-in-col,.bz-out{padding:22px}}
+/* wąskie telefony (320–389 px): mniejsza kwota, żeby nic nie wystawało w bok */
+@media (max-width:389px){.bz-total span{font-size:27px}.bz-in-col,.bz-out{padding:18px}.bz-kpi b{min-width:4.6em}}
+@media (prefers-reduced-motion:reduce){.bz-bar i{transition:none}}
+</style>
+<section id="kalkulator"><div class="wrap">
+  <h2>Policz swój <span class="gold">zysk</span></h2>
+  <p class="sub">Ustaw suwaki tak, jak wygląda Twój zwykły tydzień.</p>
+  <div class="bz-calc">
+    <div class="bz-in-col">
+      <label class="bz-sl"><span>Wiadomości i telefony dziennie<output data-v="msgs">10</output></span><input type="range" name="bz-msgs" min="0" max="80" step="1" value="10"></label>
+      <label class="bz-sl"><span>Wizyty lub wyceny tygodniowo<output data-v="book">10</output></span><input type="range" name="bz-book" min="0" max="150" step="1" value="10"></label>
+      <label class="bz-sl"><span>Wartość godziny Twojej pracy<output data-v="rate">80 zł</output></span><input type="range" name="bz-rate" min="0" max="300" step="5" value="80"></label>
+    </div>
+    <div class="bz-out" aria-live="polite">
+      <p class="bz-total"><small>Szacowany zysk z asystentem AI</small><span data-o="total">300 zł / mies.</span><small><b data-o="year">2&nbsp;600 zł</b> w pierwszym roku, po odjęciu kosztu startu</small></p>
+      <div class="bz-kpi"><p><b data-o="time">5 h</b>tyle czasu możesz odzyskać w miesiącu</p><p><b data-o="tval">380 zł</b>tyle jest wart ten czas, przed odjęciem abonamentu</p></div>
+      <div class="bz-bars"><p>Teraz <span data-o="nowH">3,7 h / tydz.</span></p><div class="bz-bar now"><i style="width:100%"></i></div><p>Z asystentem AI <span data-o="aftH">2,6 h / tydz.</span></p><div class="bz-bar aft"><i style="width:70%"></i></div></div>
+      <p class="bz-pay" data-o="payback">Koszt startu (od 990 zł) może się zwrócić po ok. 4 mies.</p>
+      <a class="btn bz-cta" href="#kontakt">Chcę odzyskać ten czas</a>
+      <p class="bz-note">To ostrożny szacunek, nie obietnica. Liczę tylko asystenta AI na stronie. Zakładam 6 dni pracy w tygodniu, 3 min na wiadomość lub telefon i 4 min na umówienie wizyty. Asystent przejmuje 30% tego czasu, resztą dalej zajmujesz się Ty. Od zysku odjąłem abonament 79 zł/mies.</p>
+    </div>
+  </div>
+</div></section>
+<script>
+/* Kalkulator asystenta AI. Godziny/tydz. = wiadomości × 6 dni × 3 min + wizyty × 4 min; asystent przejmuje 30%;
+   zysk/mies. = godziny × 4,33 tyg. × stawka − 79 zł abonamentu; pierwszy rok = 12 × zysk − 990 zł startu */
+(function(){
+  var root=document.getElementById('kalkulator');if(!root)return;
+  var F=['msgs','book','rate'],inp={},START=990,ABO=79,CZESC=.3;
+  var fmt=function(n,d){return n.toLocaleString('pl-PL',{maximumFractionDigits:d||0,useGrouping:'always'})},out=function(n){return root.querySelector('[data-o="'+n+'"]')};
+  F.forEach(function(f){inp[f]=root.querySelector('[name="bz-'+f+'"]');inp[f].addEventListener('input',calc)});
+  function calc(){var g=function(f){var x=parseFloat(inp[f].value);return isFinite(x)&&x>0?x:0},r10=function(x){return Math.max(0,Math.round(x/10)*10)};
+    F.forEach(function(f){var v=fmt(g(f))+(f==='rate'?' zł':'');root.querySelector('[data-v="'+f+'"]').textContent=v;inp[f].setAttribute('aria-valuetext',v)});
+    var now=g('msgs')*6*3/60+g('book')*4/60,sm=now*CZESC*4.33,tv=sm*g('rate'),net=tv-ABO,year=net*12-START;
+    out('time').textContent=fmt(sm)+' h';out('tval').textContent=fmt(r10(tv))+' zł';
+    out('total').textContent=fmt(r10(net))+' zł / mies.';
+    out('year').textContent=fmt(Math.max(0,Math.round(year/100)*100))+' zł';
+    out('nowH').textContent=fmt(now,1)+' h / tydz.';out('aftH').textContent=fmt(now*(1-CZESC),1)+' h / tydz.';
+    root.querySelector('.bz-bar.now i').style.width=now>0?'100%':'0';root.querySelector('.bz-bar.aft i').style.width=now>0?((1-CZESC)*100)+'%':'0';
+    /* zwrot kosztu startu w pełnych miesiącach, zaokrąglony w górę; powyżej roku mówimy wprost, że się nie zwróci */
+    var m=net>0?Math.ceil(START/net):99;
+    out('payback').textContent=m>12?'Przy takich liczbach asystent raczej się nie zwróci. Powiem Ci to też na rozmowie.':m<2?'Koszt startu (od 990 zł) może się zwrócić w ok. miesiąc.':'Koszt startu (od 990 zł) może się zwrócić po ok. '+m+' mies.'}
+  calc();
+})();
+</script>
+<!-- kalkulator:end -->
 
 <section id="faq"><div class="wrap">
   <p class="kicker">Pytania i odpowiedzi</p>
@@ -1092,9 +1162,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script>
-/* komputer: światło za kursorem rysowane wewnątrz kafelka (kroki, branże, FAQ, kalkulator) zamiast nad sąsiadami */
+/* komputer: światło za kursorem rysowane wewnątrz kafelka (kroki, FAQ, kalkulator) zamiast nad sąsiadami */
 (function(){if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.steps li,.bz-row,.faq details,.bz-in-col');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
+ document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.steps li,.faq details,.bz-in-col');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
 </script>
 <script>
 /* 2026-12-19: odświeżenie strony zawsze od góry (bez przywracania przewinięcia i bez #kotwicy); linki z menu nie zostawiają #kotwicy w adresie */

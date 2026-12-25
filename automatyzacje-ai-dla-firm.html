@@ -666,6 +666,7 @@ footer a{padding:11px 0}
  body:not(.past-hero) .fab{opacity:0!important;visibility:hidden;pointer-events:none!important}
  header nav.tabs{display:none}
  header.menu-open nav.tabs#menu-mob{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 16px;max-height:calc(100vh - 110px);overflow:auto}
+ header nav.tabs#menu-mob a:last-child:nth-child(odd){grid-column:1/-1}
  header nav.tabs#menu-mob a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 10px;font-size:15px}
  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none;width:46px;height:46px;margin-left:8px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
@@ -700,8 +701,6 @@ header nav a.btn.sm{padding:9px 21px;font-size:14px}
 @media (max-width:860px){
  header{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px)}
  header+main{padding-top:var(--hh,85px)}
- /* pływające WhatsApp/telefon nie zasłaniają przycisków branż przy prawej krawędzi */
- #branze .bz-pills{padding-right:60px}
 }
 </style>
 <style>
@@ -713,7 +712,6 @@ header nav a.btn.sm{padding:9px 21px;font-size:14px}
  /* tytuł sekcji bez przesunięcia o 24 px przy pojawianiu się (było widać pustkę pod nagłówkiem) – zostaje samo rozjaśnienie */
  section h2.fx-h{transform:none}
  .fab{display:none!important}
- #branze .bz-pills{padding-right:0}
  .cmenu{position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:0;padding:0;list-style:none}
  .cmenu[hidden]{display:none}
  .cmenu a,.cmenu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid #2f2f33;background:var(--surface);color:var(--ink);font:700 15px Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,.8);animation:cmIn .18s ease-out}
@@ -726,11 +724,11 @@ header nav a.btn.sm{padding:9px 21px;font-size:14px}
 }
 /* komputer: poświata za kursorem (#fx-glow) gaśnie nad kafelkiem – kafelek ma własne światło wewnątrz (::after), więc nic nie przelewa się na sąsiadów */
 #fx-glow{transition:opacity .35s}
-body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hover,.bz-in-col:hover,.bz-out:hover) #fx-glow{opacity:0}
+body:has(.card:hover,.phone:hover,.steps li:hover,.faq details:hover) #fx-glow{opacity:0}
 .card:hover,.phone:hover{z-index:2}
 /* kroki współpracy: srebrna poświata po animacji była zewnętrznym cieniem (0 0 26px) i wchodziła na sąsiednie kafelki – teraz świeci do środka karty */
 @keyframes done{to{border-color:rgba(232,237,244,.45);box-shadow:inset 0 0 26px -6px rgba(232,237,244,.35)}}
-.steps li:hover,.bz-row:not([aria-pressed="true"]):hover,.faq details:hover,.bz-in-col:hover{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(62,139,255,.085),rgba(62,139,255,.03) 35%,transparent 65%)}
+.steps li:hover,.faq details:hover{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(62,139,255,.085),rgba(62,139,255,.03) 35%,transparent 65%)}
 /* 2026-12-19 (4): menu od 861 px zawsze widoczne, 5 pozycji, normalna czcionka 15 px.
    Srebrna obwódka linku (::before) wystaje 8 px na boki, odstęp >= 2×8 + zapas, więc nigdy nie dotyka sąsiada. */
 @media (min-width:861px){
@@ -764,13 +762,11 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
  section{padding:56px 0 72px;scroll-margin-top:calc(var(--hc,76px) - 29px)}
  section h2.fx-h{transform:none}
  #ai .demo{align-items:start}
- .bz-calc{scroll-margin-top:calc(var(--hc,76px) + 24px)}
 }
 /* bez poziomych linii między sekcjami i nad stopką – oddziela je sam odstęp (linia pod nagłówkiem zostaje) */
 section,footer{border-top:0!important}
 /* kafelki: większe odstępy, żeby poświata/obwódka/pochylenie karty pod kursorem nigdy nie sięgały sąsiada */
-.grid,.works,.prices,.bz-calc{gap:32px}
-.bz-rows{gap:20px}
+.grid,.works,.prices{gap:32px}
 .steps{gap:36px}
 .faq{gap:14px}
 @keyframes cmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -873,11 +869,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <body>
 <header><div class="wrap">
   <a class="logo" href="/" aria-label="JDStudio.pl, web and AI automation"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="Logo JDStudio.pl"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Pierścień wokół logo JD"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Automation</small></div></a>
-  <nav><a href="/#automatyzacje">Automatyzacje</a><a href="/#o-mnie">O mnie</a><a href="/#branze">Twoja branża</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#faq">FAQ</a><a class="btn sm" href="/#kontakt">Umów rozmowę</a></nav>
+  <nav><a href="/#automatyzacje">Automatyzacje</a><a href="/#o-mnie">O mnie</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#faq">FAQ</a><a class="btn sm" href="/#kontakt">Umów rozmowę</a></nav>
   <div class="lang" aria-label="Język"><a href="/automatyzacje-ai-dla-firm" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
-<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="/#automatyzacje">Automatyzacje</a><a href="/#o-mnie">O mnie</a><a href="/#branze">Twoja branża</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#faq">FAQ</a></nav></header>
+<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="/#automatyzacje">Automatyzacje</a><a href="/#o-mnie">O mnie</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#faq">FAQ</a></nav></header>
 
 <main id="top">
 <p class="wrap crumbs"><a href="/">JDStudio.pl</a> › <span aria-current="page">Automatyzacje AI dla firm</span></p>
@@ -1124,9 +1120,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script>
-/* komputer: światło za kursorem rysowane wewnątrz kafelka (kroki, branże, FAQ, kalkulator) zamiast nad sąsiadami */
+/* komputer: światło za kursorem rysowane wewnątrz kafelka (kroki, FAQ) zamiast nad sąsiadami */
 (function(){if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.steps li,.bz-row,.faq details,.bz-in-col');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
+ document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.steps li,.faq details');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
 </script>
 <script>
 /* 2026-12-19: odświeżenie strony zawsze od góry (bez przywracania przewinięcia i bez #kotwicy); linki z menu nie zostawiają #kotwicy w adresie */

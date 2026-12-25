@@ -741,6 +741,7 @@ footer a{padding:11px 0}
  body:not(.past-hero) .fab{opacity:0!important;visibility:hidden;pointer-events:none!important}
  header nav.tabs{display:none}
  header.menu-open nav.tabs#menu-mob{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 16px;max-height:calc(100vh - 110px);overflow:auto}
+ header nav.tabs#menu-mob a:last-child:nth-child(odd){grid-column:1/-1}
  header nav.tabs#menu-mob a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 10px;font-size:15px}
  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none;width:46px;height:46px;margin-left:8px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
@@ -775,8 +776,6 @@ header nav a.btn.sm{padding:9px 21px;font-size:14px}
 @media (max-width:860px){
  header{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px)}
  header+main{padding-top:var(--hh,85px)}
- /* pływające WhatsApp/telefon nie zasłaniają przycisków branż przy prawej krawędzi */
- #branze .bz-pills{padding-right:60px}
 }
 </style>
 <style>
@@ -788,7 +787,6 @@ header nav a.btn.sm{padding:9px 21px;font-size:14px}
  /* tytuł sekcji bez przesunięcia o 24 px przy pojawianiu się (było widać pustkę pod nagłówkiem) – zostaje samo rozjaśnienie */
  section h2.fx-h{transform:none}
  .fab{display:none!important}
- #branze .bz-pills{padding-right:0}
  .cmenu{position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:0;padding:0;list-style:none}
  .cmenu[hidden]{display:none}
  .cmenu a,.cmenu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid #2f2f33;background:var(--surface);color:var(--ink);font:700 15px Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,.8);animation:cmIn .18s ease-out}
@@ -801,11 +799,11 @@ header nav a.btn.sm{padding:9px 21px;font-size:14px}
 }
 /* komputer: poświata za kursorem (#fx-glow) gaśnie nad kafelkiem – kafelek ma własne światło wewnątrz (::after), więc nic nie przelewa się na sąsiadów */
 #fx-glow{transition:opacity .35s}
-body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hover,.bz-in-col:hover,.bz-out:hover) #fx-glow{opacity:0}
+body:has(.card:hover,.phone:hover,.steps li:hover,.faq details:hover) #fx-glow{opacity:0}
 .card:hover,.phone:hover{z-index:2}
 /* kroki współpracy: srebrna poświata po animacji była zewnętrznym cieniem (0 0 26px) i wchodziła na sąsiednie kafelki – teraz świeci do środka karty */
 @keyframes done{to{border-color:rgba(232,237,244,.45);box-shadow:inset 0 0 26px -6px rgba(232,237,244,.35)}}
-.steps li:hover,.bz-row:not([aria-pressed="true"]):hover,.faq details:hover,.bz-in-col:hover{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(62,139,255,.085),rgba(62,139,255,.03) 35%,transparent 65%)}
+.steps li:hover,.faq details:hover{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(62,139,255,.085),rgba(62,139,255,.03) 35%,transparent 65%)}
 /* 2026-12-19 (4): menu od 861 px zawsze widoczne, 5 pozycji, normalna czcionka 15 px.
    Srebrna obwódka linku (::before) wystaje 8 px na boki, odstęp >= 2×8 + zapas, więc nigdy nie dotyka sąsiada. */
 @media (min-width:861px){
@@ -839,13 +837,11 @@ body:has(.card:hover,.phone:hover,.bz-row:hover,.steps li:hover,.faq details:hov
  section{padding:56px 0 72px;scroll-margin-top:calc(var(--hc,76px) - 29px)}
  section h2.fx-h{transform:none}
  #ai .demo{align-items:start}
- .bz-calc{scroll-margin-top:calc(var(--hc,76px) + 24px)}
 }
 /* bez poziomych linii między sekcjami i nad stopką – oddziela je sam odstęp (linia pod nagłówkiem zostaje) */
 section,footer{border-top:0!important}
 /* kafelki: większe odstępy, żeby poświata/obwódka/pochylenie karty pod kursorem nigdy nie sięgały sąsiada */
-.works,.prices,.bz-calc{gap:32px}
-.bz-rows{gap:20px}
+.works,.prices{gap:32px}
 .steps{gap:36px}
 .faq{gap:14px}
 @keyframes cmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -997,7 +993,7 @@ section,footer{border-top:0!important}
 </style>
 <style>
 /* 2026-12-23: komputer – nagłówki sekcji w jednej linii, pojedyncze słowo nie spada niżej */
-@media (min-width:1024px){#automatyzacje h2,#branze h2{max-width:none}}
+@media (min-width:1024px){#automatyzacje h2{max-width:none}}
 /* wąski komputer: trochę mniejsze litery, żeby przycisk czatu nie najeżdżał na nagłówek */
 @media (min-width:1024px) and (max-width:1279px){#automatyzacje h2{font-size:3.9vw}}
 </style>
@@ -1065,7 +1061,6 @@ section,footer{border-top:0!important}
  section{padding:6px 0 20px}
  section h2{margin-bottom:12px}
  .sub,#realizacje .sub{margin-bottom:16px}
- #branze .sub{margin-bottom:18px}
  #cennik .prices{gap:10px}
  #cennik .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:14px 18px;align-items:start}
  #cennik .card h3{margin:0;line-height:1.25}
@@ -1087,11 +1082,11 @@ section,footer{border-top:0!important}
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="JDStudio.pl, web and AI automation"><span class="mark"><img src="/img/logo-jd.bbc5cc2e.webp" width="320" height="320" alt="Logo JDStudio.pl"><img class="ring" src="/img/logo-pierscien.e6ea4f39.webp" width="320" height="320" alt="Pierścień wokół logo JD"></span><div class="lt"><div class="nm">JDSTUDIO</div><small>Web &amp; AI Automation</small></div></a>
-  <nav><a href="#automatyzacje">Automatyzacje</a><a href="#o-mnie">O mnie</a><a href="#branze">Twoja branża</a><a href="#realizacje">Realizacje</a><a href="#cennik">Cennik</a><a href="#faq">FAQ</a><a class="btn sm" href="#kontakt">Umów rozmowę</a></nav>
+  <nav><a href="#automatyzacje">Automatyzacje</a><a href="#o-mnie">O mnie</a><a href="#realizacje">Realizacje</a><a href="#cennik">Cennik</a><a href="#faq">FAQ</a><a class="btn sm" href="#kontakt">Umów rozmowę</a></nav>
   <div class="lang" aria-label="Język"><a href="/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
-<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="#automatyzacje">Automatyzacje</a><a href="#o-mnie">O mnie</a><a href="#branze">Twoja branża</a><a href="#realizacje">Realizacje</a><a href="#cennik">Cennik</a><a href="#faq">FAQ</a></nav></header>
+<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="#automatyzacje">Automatyzacje</a><a href="#o-mnie">O mnie</a><a href="#realizacje">Realizacje</a><a href="#cennik">Cennik</a><a href="#faq">FAQ</a></nav></header>
 
 <main id="top">
 <div class="herobg">
@@ -1159,466 +1154,6 @@ section,footer{border-top:0!important}
     <p>Działam z Leszna, a zdalnie w całej Polsce. Od pierwszej rozmowy do uruchomienia i później masz kontakt bezpośrednio ze mną. Na każdą wiadomość odpowiadam w ciągu 24 godzin.</p>
   </div>
 </div></section>
-
-<!-- branze:start (generuje _narzedzia/branze/wstaw.py) -->
-<style>#branze .bz-kicker{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi);margin:0 0 10px}
-#branze .sub{margin-bottom:28px}
-.bz-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0}
-.bz-pill{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:9px 20px;color:var(--muted);background:var(--surface);transition:border-color .2s,color .2s,background .2s}
-.bz-pill:hover{border-color:var(--gold-lo);color:var(--ink)}
-.bz-pill[aria-expanded="true"]{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));color:var(--gold-ink);border-color:transparent;font-weight:800}
-.bz-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.bz-row{font:inherit;text-align:left;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 22px;display:grid;gap:14px;transition:border-color .2s,background .2s,transform .2s}
-.bz-row:hover{border-color:var(--gold-lo);transform:translateY(-2px)}
-.bz-row[aria-pressed="true"]{border-color:var(--blue);background:linear-gradient(180deg,rgba(62,139,255,.09),rgba(62,139,255,.02)),var(--surface)}
-.bz-head{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px 12px}
-.bz-head strong{font-size:18px;line-height:1.3;grid-column:1/-1;grid-row:2}
-.bz-tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid}
-.bz-s{color:var(--gold-hi);border-color:var(--gold-lo)}.bz-a{color:var(--blue-hi);border-color:rgba(62,139,255,.55)}.bz-z{color:#9fe0c2;border-color:rgba(120,210,170,.45)}
-.bz-check{grid-column:4;width:24px;height:24px;border-radius:50%;border:1.5px solid #4A4A4E;display:grid;place-items:center;transition:all .2s}
-.bz-row[aria-pressed="true"] .bz-check{background:var(--blue);border-color:var(--blue)}
-.bz-row[aria-pressed="true"] .bz-check::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
-.bz-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:15px;line-height:1.5}
-.bz-cmp>span{border-radius:14px;padding:10px 12px;background:var(--bg)}
-.bz-cmp em{display:block;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
-.bz-now{color:var(--muted)}.bz-now em{color:#8a8780}
-.bz-aft{color:var(--ink);box-shadow:inset 0 0 0 1px rgba(62,139,255,.28)}.bz-aft em{color:var(--blue-hi)}
-.bz-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:22px 0 0;padding:18px 24px;border:1px solid var(--line);border-radius:22px;background:var(--raise)}
-.bz-hint{margin:0;color:#ffb4a8;font-size:14px;flex-basis:100%;order:3}
-.bz-calc{margin-top:56px;display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
-.bz-in-col,.bz-out{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px}
-.bz-calc h3{font-size:clamp(24px,2.6vw,32px);margin:0 0 6px}
-.bz-csub{color:var(--muted);margin:0 0 22px;font-size:15px}
-.bz-sl{display:grid;gap:8px;margin-bottom:18px;font-weight:600}
-.bz-sl>span{display:flex;justify-content:space-between;gap:14px;font-size:15px}
-.bz-sl output{font-weight:800;color:var(--blue-hi);white-space:nowrap}
-.bz-sl input{padding:0;border:0;background:transparent;accent-color:var(--blue);height:24px;cursor:pointer}
-.bz-out{display:flex;flex-direction:column;gap:18px;background:radial-gradient(120% 80% at 100% 0,rgba(62,139,255,.12),transparent 60%),var(--surface)}
-.bz-total{margin:0;display:grid}
-.bz-total span{font-size:clamp(34px,4.4vw,54px);font-weight:800;line-height:1.1;background:linear-gradient(95deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
-.bz-total small{color:var(--muted);font-size:15px}.bz-total small b{color:var(--ink)}
-.bz-kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.bz-kpi p{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--muted);line-height:1.35}
-.bz-kpi b{display:block;font-size:19px;color:var(--ink);margin-bottom:4px}
-.bz-bars p{display:flex;justify-content:space-between;margin:0 0 6px;font-size:14px;color:var(--muted)}.bz-bars span{color:var(--ink);font-weight:700}
-.bz-bar{height:10px;border-radius:999px;background:var(--bg);overflow:hidden;margin-bottom:14px}
-.bz-bar i{display:block;height:100%;border-radius:inherit;transition:width .4s}
-.bz-bar.now i{background:#4A4A4E}.bz-bar.aft i{background:linear-gradient(90deg,var(--blue),var(--blue-hi))}
-.bz-pay{margin:0;font-weight:700;color:#9fe0c2}
-.bz-cta{align-self:flex-start}
-.bz-note{margin:0;font-size:13px;color:#8a8780;line-height:1.5}
-/* nieparzysta liczba kart: ostatnia na całą szerokość, bez dziury w siatce */
-@media (min-width:1181px){.bz-pills{gap:8px}.bz-pill{padding:9px 15px}}
-@media (min-width:861px){.bz-rows>:last-child:nth-child(odd){grid-column:1/-1}}
-@media (max-width:1180px){.bz-calc{grid-template-columns:1fr}}
-@media (max-width:860px){.bz-rows{grid-template-columns:1fr}.bz-kpi{grid-template-columns:1fr}.bz-kpi p{display:flex;align-items:baseline;gap:10px}.bz-kpi b{margin:0;min-width:5.5em}}
-@media (max-width:640px){.bz-cmp{grid-template-columns:1fr}.bz-in-col,.bz-out{padding:22px}.bz-row{padding:18px}.bz-bottom .btn{width:100%;text-align:center}}
-@media (prefers-reduced-motion:reduce){.bz-row,.bz-bar i{transition:none}}
-@media (max-width:640px){.bz-pills{gap:8px}.bz-pill{font-size:14px;padding:8px 14px}}
-.bz-calc{scroll-margin-top:130px}
-header .wrap nav a:nth-child(7){animation-delay:.63s}header .wrap nav a:nth-child(8){animation-delay:.71s}header nav.tabs a:nth-child(6){animation-delay:.7s}header nav.tabs a:nth-child(7){animation-delay:.78s}
-@media (max-width:640px){header nav.tabs{gap:5px}header nav.tabs a{padding:5px 10px;font-size:13px}}
-@media (max-width:860px){.bz-calc{scroll-margin-top:90px}}
-/* 2026-12-19: treść branży rozwijana po kliknięciu przycisku */
-.bz-pick{margin:16px 0 0;color:var(--blue-hi);font-weight:700;font-size:15px}
-.bz-pills.nudge .bz-pill{animation:bznudge 1s 2}
-@keyframes bznudge{50%{border-color:var(--blue);color:var(--ink);box-shadow:0 0 0 3px rgba(62,139,255,.22)}}
-.bz-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1);scroll-margin-top:100px}
-.bz-body.open{grid-template-rows:1fr}
-.bz-inner{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .6s}
-.bz-body.open .bz-inner{visibility:visible;transition:none}
-.bz-body.open.done .bz-inner{overflow:visible}
-.bz-inner>.bz-rows{margin-top:26px}
-.bz-inner.swap .bz-rows,.bz-inner.swap .bz-bottom,.bz-inner.swap .bz-calc{animation:bzswap .45s cubic-bezier(.2,.7,.2,1)}
-@keyframes bzswap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (max-width:860px){.bz-body{scroll-margin-top:76px}}
-@media (prefers-reduced-motion:reduce){.bz-body,.bz-inner{transition:none}.bz-inner.swap .bz-rows,.bz-inner.swap .bz-bottom,.bz-inner.swap .bz-calc,.bz-pills.nudge .bz-pill{animation:none}}
-/* „Wkrótce” */
-.bz-soon{display:inline-block;font-size:11px;line-height:1.5;color:var(--gold-hi);border-color:var(--gold-lo);vertical-align:2px;white-space:nowrap}
-.bz-legend{margin:0;color:var(--muted)}
-/* wąskie telefony (320–389 px): mniejsza kwota, żeby nic nie wystawało w bok */
-.bz-body{grid-template-columns:minmax(0,1fr)}.bz-in-col,.bz-out{min-width:0}
-.bz-calc{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
-@media (max-width:1180px){.bz-calc{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:389px){.bz-total span{font-size:27px}.bz-in-col,.bz-out{padding:18px}.bz-bottom{padding:18px 16px}.bz-kpi b{min-width:4.6em}.bz-body .btn{padding-left:16px;padding-right:16px}}
-@media (max-width:420px){.bz-head{column-gap:6px}.bz-tag{font-size:11px;padding:3px 8px}}
-/* karta z linkiem „Zobacz przykład” */
-.bz-cell{position:relative;display:grid}.bz-cell .bz-row{padding-bottom:58px}
-.bz-more{position:absolute;left:22px;bottom:8px;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--blue-hi)}
-@media (max-width:640px){.bz-more{left:18px}}
-</style>
-<section id="branze"><div class="wrap">
-  <p class="bz-kicker">Twoja branża</p>
-  <h2>Zobacz, co <span class="blue">zyskasz</span> w swojej firmie</h2>
-  <p class="sub">Wybierz branżę i sprawdź, co mogą zrobić za Ciebie automatyzacje, asystent AI i strona.</p>
-  <div class="bz-pills" role="group" aria-label="Twoja branża"></div>
-  <p class="bz-pick" role="status" hidden></p>
-  <div class="bz-body" id="bz-body"><div class="bz-inner" inert>
-  <div class="bz-rows" aria-live="polite"></div>
-  <div class="bz-bottom"><p class="bz-legend">Zakres i cenę ustalamy na bezpłatnej rozmowie.</p><p class="bz-hint" hidden>Zaznacz przynajmniej jedną rzecz</p><button type="button" class="btn bz-ask">Chcę taką propozycję</button></div>
-  <div class="bz-calc" id="kalkulator">
-    <div class="bz-in-col">
-      <h3>Policz swój <span class="gold">zysk</span></h3><p class="bz-csub">Suwaki ustawiłem pod wybraną branżę. Popraw je tak, jak wygląda Twój zwykły tydzień.</p>
-      <label class="bz-sl"><span>Wiadomości i telefony dziennie<output data-v="msgs"></output></span><input type="range" name="bz-msgs" min="0" max="80" step="1"></label><label class="bz-sl"><span>Wizyty lub wyceny tygodniowo<output data-v="book"></output></span><input type="range" name="bz-book" min="0" max="150" step="1"></label><label class="bz-sl"><span>Wartość godziny Twojej pracy<output data-v="rate"></output></span><input type="range" name="bz-rate" min="0" max="300" step="5"></label>
-    </div>
-    <div class="bz-out" aria-live="polite">
-      <p class="bz-total"><small>Szacowany zysk z asystentem AI</small><span data-o="total"></span><small><b data-o="year"></b> w pierwszym roku, po odjęciu kosztu startu</small></p>
-      <div class="bz-kpi"><p><b data-o="time"></b>tyle czasu możesz odzyskać w miesiącu</p><p><b data-o="tval"></b>tyle jest wart ten czas, przed odjęciem abonamentu</p></div>
-      <div class="bz-bars"><p>Teraz <span data-o="nowH"></span></p><div class="bz-bar now"><i></i></div><p>Z asystentem AI <span data-o="aftH"></span></p><div class="bz-bar aft"><i></i></div></div>
-      <p class="bz-pay" data-o="payback"></p>
-      <button type="button" class="btn bz-cta">Chcę odzyskać ten czas</button>
-      <p class="bz-note">To ostrożny szacunek, nie obietnica. Liczę tylko asystenta AI na stronie, bez rozwiązań „Wkrótce”. Zakładam 6 dni pracy w tygodniu, 3 min na wiadomość lub telefon i 4 min na umówienie wizyty. Asystent przejmuje 30% tego czasu, resztą dalej zajmujesz się Ty. Od zysku odjąłem abonament 79 zł/mies.</p>
-    </div>
-  </div>
-  </div></div>
-</div></section>
-<script>/* Dane sekcji "Twoja branża" + kalkulatora. Edytuj tutaj, potem: python3 _narzedzia/branze/wstaw.py */
-window.JD_BRANZE = {
-pl: {
-  kicker: "Twoja branża",
-  h2: 'Zobacz, co <span class="blue">zyskasz</span> w swojej firmie',
-  sub: "Wybierz branżę i sprawdź, co mogą zrobić za Ciebie automatyzacje, asystent AI i strona.",
-  now: "Teraz", after: "Z JD Studio", perWeek: "h / tydz.",
-  pick: "Najpierw wybierz branżę powyżej – pokażę rozwiązania i kalkulator.", ask: "Chcę taką propozycję", none: "Zaznacz przynajmniej jedną rzecz",
-  tags: { s: "Strona", a: "Asystent AI", z: "Automatyzacja" },
-  soon: "Wkrótce",
-  legend: "Zakres i cenę ustalamy na bezpłatnej rozmowie.",
-  calc: {
-    h3: 'Policz swój <span class="gold">zysk</span>',
-    sub: "Suwaki ustawiłem pod wybraną branżę. Popraw je tak, jak wygląda Twój zwykły tydzień.",
-    msgs: "Wiadomości i telefony dziennie",
-    book: "Wizyty lub wyceny tygodniowo",
-    rate: "Wartość godziny Twojej pracy",
-    total: "Szacowany zysk z asystentem AI", rYear: "w pierwszym roku, po odjęciu kosztu startu",
-    rTime: "tyle czasu możesz odzyskać w miesiącu", rTimeVal: "tyle jest wart ten czas, przed odjęciem abonamentu",
-    barNow: "Teraz", barAfter: "Z asystentem AI",
-    payback: "Koszt startu (od 990 zł) może się zwrócić po ok. {d} mies.",
-    paybackFast: "Koszt startu (od 990 zł) może się zwrócić w ok. miesiąc.",
-    paybackNo: "Przy takich liczbach asystent raczej się nie zwróci. Powiem Ci to też na rozmowie.",
-    note: "To ostrożny szacunek, nie obietnica. Liczę tylko asystenta AI na stronie, bez rozwiązań „Wkrótce”. Zakładam 6 dni pracy w tygodniu, 3 min na wiadomość lub telefon i 4 min na umówienie wizyty. Asystent przejmuje 30% tego czasu, resztą dalej zajmujesz się Ty. Od zysku odjąłem abonament 79 zł/mies.",
-    cta: "Chcę odzyskać ten czas",
-    h: "h", zl: "zł", perMonth: "zł / mies."
-  },
-  form: { topic: "Agenci AI i automatyzacje", lead: "Branża: {b}. Interesuje mnie:", calc: "Z kalkulatora: ok. {h} h i {z} zł miesięcznie (szacunek)." },
-  list: [
-  { id: "fryzjer", name: "Fryzjer i kosmetyka", calc: [15, 40, 80], items: [
-    ["z", "Rezerwacje online 24/7", "Odbierasz telefon w trakcie strzyżenia lub zabiegu albo oddzwaniasz wieczorem.", "Klient sam wybiera usługę, osobę i godzinę, a wizyta trafia do kalendarza."],
-    ["z", "Przypomnienie dzień przed", "Puste miejsca w grafiku, bo ktoś zapomniał o wizycie.", "SMS z przyciskiem „potwierdzam” albo „zmieniam termin”.", "soon"],
-    ["a", "Odpowiedzi na pytania o ceny", "„Ile kosztuje koloryzacja?”, „Ile trwa zabieg?” po kilkanaście razy dziennie.", "Asystent na stronie odpowiada od razu, także o 23:00, i zapisuje chętnych."],
-    ["s", "Cennik i galeria efektów", "Klienci dzwonią tylko po to, żeby zapytać o ceny.", "Strona z cennikiem i zdjęciami efektów, przycisk „Zadzwoń” i mapa."],
-    ["z", "Zaproszenie na kolejną wizytę", "Stały klient „znika” na kilka miesięcy.", "Po kilku tygodniach sam dostaje wiadomość z linkiem do rezerwacji.", "soon"],
-    ["z", "Opinie w Google", "Zadowoleni klienci nie wystawiają opinii, bo nikt ich nie poprosił.", "Po wizycie przychodzi krótka prośba z linkiem do opinii.", "soon"],
-    ["z", "Osobisty asystent AI w telefonie", "Maile z hurtowni i od klientów czytasz dopiero po zamknięciu salonu.", "Rano dostajesz na Telegramie skrót nowych maili. W ciągu dnia nagrywasz notatkę, a asystent pamięta ustalenia."]]},
-  { id: "gabinet", name: "Gabinet", calc: [12, 30, 100], items: [
-    ["z", "Rejestracja online", "Telefon dzwoni w trakcie wizyty z pacjentem.", "Pacjent sam wybiera termin, a Ty widzisz go w kalendarzu."],
-    ["z", "Przypomnienia o wizytach", "Puste okienka, których nie da się już wypełnić.", "SMS dzień wcześniej z możliwością odwołania jednym kliknięciem.", "soon"],
-    ["z", "Lista rezerwowa", "Ktoś odwołuje rano i godzina przepada.", "Wolny termin od razu trafia do osób, które czekają na wcześniejszą wizytę."],
-    ["a", "Asystent: ceny, dojazd, przygotowanie", "Odpowiadasz wieczorami na te same wiadomości.", "Asystent odpowiada na pytania organizacyjne, bez porad medycznych."],
-    ["z", "Formularz przed pierwszą wizytą", "Wywiad zajmuje pierwsze 15 minut wizyty.", "Pacjent wypełnia go online, a Ty masz go przed spotkaniem."],
-    ["z", "Zalecenia po wizycie", "Drukowanie i tłumaczenie ćwiczeń za każdym razem.", "Po wizycie pacjent automatycznie dostaje zalecenia na maila."],
-    ["z", "Osobisty asystent AI w telefonie", "Maile od dostawców i księgowości czekają do wieczora.", "Rano dostajesz ich skrót na Telegramie. Asystent przygotowuje szkic odpowiedzi, a wysyłasz Ty. Bez danych o zdrowiu pacjentów."]]},
-  { id: "warsztat", name: "Warsztat samochodowy", calc: [10, 15, 80], items: [
-    ["z", "Zgłoszenia z opisem i zdjęciami", "Długie rozmowy, żeby ustalić, co się dzieje z autem.", "Formularz: marka, model, usterka, zdjęcia. Wszystko na telefonie, zanim auto przyjedzie."],
-    ["z", "SMS „auto gotowe do odbioru”", "Dzwonienie do każdego klienta z osobna.", "Jedno kliknięcie i klient dostaje wiadomość z kwotą do zapłaty."],
-    ["z", "Przypomnienia o przeglądach i oponach", "Klienci przypominają sobie o wymianie opon w ostatniej chwili.", "Sezonowe przypomnienia do Twoich klientów z linkiem do zapisu.", "soon"],
-    ["a", "Asystent: ceny i terminy", "„Ile kosztuje wymiana klocków?” w trakcie pracy pod autem.", "Asystent podaje ceny orientacyjne i zbiera dane do oddzwonienia."],
-    ["z", "Wyceny z gotowego szablonu", "Wieczorne pisanie wycen w zeszycie lub Wordzie.", "Wycena z szablonu wysyła się klientowi mailem w kilka minut."],
-    ["s", "Strona z usługami i opiniami", "Nowi klienci nie wiedzą, czym się zajmujesz.", "Strona z usługami, godzinami, mapą i opiniami z Google."],
-    ["z", "Osobisty asystent AI w telefonie", "Szukasz maila z hurtowni części, a ręce masz w smarze.", "Nagrywasz pytanie na Telegramie, a asystent znajduje maila i go streszcza. Pamięta też Twoje ustalenia."]]},
-  { id: "budowa", name: "Budowa i remonty", calc: [8, 6, 90], items: [
-    ["z", "Zapytania z metrażem i zdjęciami", "Każde zapytanie to kilka telefonów, żeby poznać szczegóły.", "Formularz zbiera metraż, zakres prac, zdjęcia i budżet od razu."],
-    ["a", "Asystent umawiający oględziny", "Odbierasz telefony na budowie i gubisz zapytania.", "Asystent zbiera szczegóły i proponuje termin oględzin."],
-    ["z", "Oferty z szablonu", "Pisanie oferty od zera zajmuje cały wieczór.", "Oferta z Twojego szablonu jest gotowa do wysłania w kilkanaście minut."],
-    ["z", "Przypomnienie o wysłanej ofercie", "Oferty wiszą bez odpowiedzi i nikt się nie odzywa.", "Po 3 dniach klient sam dostaje uprzejme przypomnienie.", "soon"],
-    ["s", "Galeria realizacji", "Zdjęcia prac są tylko w Twoim telefonie.", "Strona z realizacjami „przed i po”, która sprzedaje za Ciebie."],
-    ["z", "Informacja o przyjeździe ekipy", "Klienci dzwonią z pytaniem, kiedy przyjedziecie.", "Automatyczny SMS dzień wcześniej z godziną przyjazdu.", "soon"],
-    ["z", "Osobisty asystent AI w telefonie", "Ustalenia z budowy giną w mailach i na kartkach.", "Nagrywasz notatkę na Telegramie, a asystent ją zapamiętuje. Rano dostajesz też skrót nowych maili."]]},
-  { id: "silownia", name: "Siłownia i trener", calc: [15, 40, 90], items: [
-    ["z", "Zapisy na treningi i zajęcia online", "Ustalasz terminy w wiadomościach, w przerwach między treningami.", "Klient sam wybiera trening personalny albo zajęcia, a grafik uzupełnia się sam."],
-    ["a", "Asystent: cennik, karnety, godziny", "Wciąż te same pytania o ceny, karnety i godziny otwarcia.", "Asystent odpowiada od razu, także w nocy, i zaprasza na trening próbny."],
-    ["z", "Spersonalizowany plan treningowy", "Rozpisujesz plan ręcznie i wysyłasz zdjęcie kartki.", "Klient wypełnia krótką ankietę (cel, poziom, dni) i dostaje przykładowy plan. Ty tylko go poprawiasz."],
-    ["z", "Przypomnienia i karnety", "Klient zapomina o treningu, a karnet kończy się bez przedłużenia.", "SMS przed treningiem i przypomnienie o końcu karnetu z linkiem do przedłużenia.", "soon"],
-    ["s", "Strona z ofertą i przemianami", "Nowi klienci znają Cię tylko z Instagrama.", "Strona z ofertą, cennikiem, opiniami i zdjęciami przemian podopiecznych."],
-    ["z", "Powrót klientów i opinie", "Klient przestaje przychodzić i nikt tego nie zauważa.", "Po dwóch tygodniach przerwy wysyła się wiadomość z zaproszeniem, a zadowoleni dostają prośbę o opinię w Google.", "soon"],
-    ["z", "Osobisty asystent AI w telefonie", "Maile czytasz między treningami, a odpisujesz późno wieczorem.", "Rano masz skrót maili na Telegramie. Asystent pisze szkic odpowiedzi, a Ty go sprawdzasz i wysyłasz."]]},
-  { id: "gastro", name: "Restauracja i kawiarnia", calc: [25, 30, 70], items: [
-    ["z", "Rezerwacje stolików online", "Telefon dzwoni w samym środku obiadowego ruchu.", "Gość sam rezerwuje stolik, a Ty widzisz listę rezerwacji na dziś."],
-    ["z", "Potwierdzenie rezerwacji", "Zarezerwowane stoliki stoją puste.", "SMS z prośbą o potwierdzenie przyjścia kilka godzin wcześniej.", "soon"],
-    ["a", "Asystent: menu, alergeny, parking", "Te same pytania w wiadomościach przez cały dzień.", "Asystent odpowiada od razu, także po zamknięciu lokalu."],
-    ["z", "Zapytania o imprezy i catering", "Długa wymiana wiadomości, żeby ustalić szczegóły przyjęcia.", "Formularz zbiera datę, liczbę gości i budżet. Dostajesz gotowe zapytanie."],
-    ["s", "Menu na stronie", "Nieaktualne menu w PDF albo tylko na zdjęciu.", "Menu na stronie, które zmienisz w minutę, czytelne na telefonie."],
-    ["z", "Opinie po wizycie", "Opinie piszą głównie niezadowoleni goście.", "Zadowoleni goście dostają prośbę o opinię w Google.", "soon"],
-    ["z", "Osobisty asystent AI w telefonie", "Maile od dostawców i gości giną w ciągu dnia.", "Rano dostajesz ich skrót na Telegramie. Asystent znajdzie też starszego maila i przygotuje szkic odpowiedzi, a wysyłasz Ty."]]},
-  { id: "kancelaria", name: "Kancelaria prawna", calc: [6, 8, 120], items: [
-    ["z", "Zgłoszenie sprawy przez formularz", "Pierwszy telefon odbierasz między spotkaniami i zapisujesz dane na kartce.", "Klient podaje dziedzinę, pilność i kontakt, a zgłoszenie od razu trafia na Twój telefon. Formularz prosi, by nie wpisywać poufnych szczegółów."],
-    ["z", "Umawianie konsultacji online", "Ustalenie jednego terminu to kilka telefonów i maili.", "Klient sam wybiera wolną godzinę, a konsultacja trafia do Twojego kalendarza."],
-    ["z", "Pisma i pełnomocnictwa z szablonu", "Te same dane klienta przepisujesz do kilku dokumentów.", "Dane wpisujesz raz, a projekt dokumentu powstaje z Twojego szablonu. Prawnik go sprawdza i podpisuje."],
-    ["z", "Lista dokumentów przed spotkaniem", "Klient przychodzi bez potrzebnych dokumentów i trzeba spotkać się jeszcze raz.", "Po umówieniu spotkania klient dostaje maila z listą, co przygotować."],
-    ["a", "Asystent: godziny, dojazd, zakres spraw", "Te same pytania organizacyjne przez telefon i w mailach.", "Asystent na stronie odpowiada na nie od razu i mówi, jak umówić konsultację. Nie udziela porad prawnych."],
-    ["z", "Przypomnienia o spotkaniach i dokumentach", "Klient zapomina o spotkaniu albo o brakującym dokumencie.", "SMS dzień przed spotkaniem i krótkie przypomnienie o brakującym dokumencie. Nie obejmuje terminów procesowych.", "soon"],
-    ["z", "Osobisty asystent AI w telefonie", "Maile organizacyjne i notatki czekają do wieczora.", "Rano dostajesz na Telegramie skrót maili organizacyjnych, a w ciągu dnia nagrywasz notatki. Bez akt i treści spraw klientów.", "", "/przyklad-asystent-kancelaria"]]},
-  { id: "inna", name: "Inna firma", calc: [10, 10, 80], items: [
-    ["z", "Osobisty asystent AI w telefonie", "Maile, notatki i ustalenia masz w kilku miejscach.", "Rano skrót maili na Telegramie, w ciągu dnia notatki głosowe i szkice odpowiedzi. Do klientów wysyłasz Ty."],
-    ["z", "Zapytania z formularza na telefon", "Zapytania ze strony czekają, aż siądziesz do komputera.", "„Szybka odpowiedź”: zapytanie od razu trafia na Twój telefon, a klient dostaje maila, że wiadomość doszła."],
-    ["z", "Umawianie spotkań online", "Ustalenie jednego terminu to kilka wiadomości lub telefonów.", "Klient sam wybiera wolną godzinę, a spotkanie trafia do Twojego kalendarza."],
-    ["z", "Dane z maili i dokumentów do tabeli", "Przepisujesz dane z maili i faktur ręcznie.", "Dane trafiają do jednej tabeli, a Ty tylko je sprawdzasz."],
-    ["z", "Oferty z szablonu", "Każdą ofertę piszesz od nowa.", "Wpisujesz kilka danych, a oferta powstaje z Twojego szablonu. Sprawdzasz ją i wysyłasz."],
-    ["z", "Cotygodniowe podsumowanie", "Żeby wiedzieć, jak minął tydzień, zbierasz dane z kilku miejsc.", "Raz w tygodniu dostajesz krótkie podsumowanie, np. ile było zapytań, spotkań i ofert."]]}
-  ]
-},
-en: {
-  kicker: "Your industry",
-  h2: 'See what your business <span class="blue">gains</span>',
-  sub: "Pick your industry and see what automations, an AI assistant and a website can do for you.",
-  now: "Today", after: "With JD Studio", perWeek: "h / week",
-  pick: "First choose your industry above – I will show the solutions and the calculator.", ask: "I want this proposal", none: "Tick at least one item",
-  tags: { s: "Website", a: "AI assistant", z: "Automation" },
-  soon: "Coming soon",
-  legend: "We agree on the scope and price in a free conversation.",
-  calc: {
-    h3: 'Calculate your <span class="gold">gain</span>',
-    sub: "The sliders are set for the selected industry. Adjust them to match your usual week.",
-    msgs: "Messages and calls per day",
-    book: "Appointments or quotes per week",
-    rate: "What your working hour is worth",
-    total: "Estimated gain with an AI assistant", rYear: "in the first year, after the start-up cost",
-    rTime: "time you could save per month", rTimeVal: "what that time is worth, before the subscription",
-    barNow: "Today", barAfter: "With the AI assistant",
-    payback: "The start-up cost (from 990 zł) could pay for itself in about {d} months.",
-    paybackFast: "The start-up cost (from 990 zł) could pay for itself in about a month.",
-    paybackNo: "With these numbers the assistant probably won’t pay for itself. I will tell you that in our conversation too.",
-    note: "This is a cautious estimate, not a promise. I count only the website AI assistant, without the “Coming soon” solutions. I assume 6 working days a week, 3 min per message or call and 4 min to arrange an appointment. The assistant takes over 30% of that time; you still handle the rest. The 79 zł/month subscription is already deducted from the gain.",
-    cta: "I want this time back",
-    h: "h", zl: "zł", perMonth: "zł / month"
-  },
-  form: { topic: "AI agents and automation", lead: "Industry: {b}. I'm interested in:", calc: "From the calculator: about {h} h and {z} zł per month (estimate)." },
-  list: [
-  { id: "fryzjer", name: "Hair & beauty", items: [
-    ["Online booking 24/7", "You answer the phone during a haircut or treatment, or call back in the evening.", "Clients choose the service, person and time themselves, and the visit lands in your calendar."],
-    ["Reminder the day before", "Gaps in the schedule because someone forgot their appointment.", "A text with a “confirm” or “reschedule” button."],
-    ["Answers about prices", "“How much is colouring?”, “How long is the treatment?” a dozen times a day.", "The assistant on your website answers right away, even at 11 pm, and takes down interested clients."],
-    ["Price list and results gallery", "People call just to ask about prices.", "A website with prices, photos of your work, a “Call” button and a map."],
-    ["Invitation to the next visit", "A regular client “disappears” for months.", "After a few weeks they get a message with a booking link."],
-    ["Google reviews", "Happy clients don't leave reviews because nobody asked.", "After the visit they get a short request with a review link."],
-    ["A personal AI assistant on your phone", "You only read emails from suppliers and clients after closing the salon.", "In the morning you get a summary of new emails on Telegram. During the day you record a voice note and the assistant remembers what was agreed."]]},
-  { id: "gabinet", name: "Clinic", items: [
-    ["Online registration", "The phone rings during an appointment.", "Patients choose a date themselves and you see it in your calendar."],
-    ["Appointment reminders", "Empty slots that can no longer be filled.", "A text the day before with one-click cancellation."],
-    ["Waiting list", "Someone cancels in the morning and the hour is lost.", "The free slot goes straight to people waiting for an earlier visit."],
-    ["Assistant: prices, directions, preparation", "You answer the same messages in the evenings.", "The assistant answers organisational questions, with no medical advice."],
-    ["Form before the first visit", "The interview takes the first 15 minutes of the visit.", "The patient fills it in online and you have it before the meeting."],
-    ["Instructions after the visit", "Printing and explaining exercises every time.", "After the visit the patient automatically gets instructions by email."],
-    ["A personal AI assistant on your phone", "Emails from suppliers and your accountant wait until the evening.", "In the morning you get a summary of them on Telegram. The assistant drafts a reply and you send it. No patient health data."]]},
-  { id: "warsztat", name: "Car repair shop", items: [
-    ["Requests with description and photos", "Long calls to find out what's wrong with the car.", "A form: make, model, fault, photos. All on your phone before the car arrives."],
-    ["“Car ready for pickup” text", "Calling every customer one by one.", "One click and the customer gets a message with the amount to pay."],
-    ["Service and tyre reminders", "Customers remember the tyre change at the last minute.", "Seasonal reminders to your customers with a booking link."],
-    ["Assistant: prices and dates", "“How much are new brake pads?” while you're under a car.", "The assistant gives rough prices and collects details for a callback."],
-    ["Quotes from a template", "Writing quotes in the evening in a notebook or Word.", "A quote from a template is emailed to the customer in minutes."],
-    ["Website with services and reviews", "New customers don't know what you do.", "A website with services, hours, a map and Google reviews."],
-    ["A personal AI assistant on your phone", "You look for an email from the parts supplier with grease on your hands.", "You record a question on Telegram, and the assistant finds the email and sums it up. It also remembers what you agreed."]]},
-  { id: "budowa", name: "Construction", items: [
-    ["Requests with area and photos", "Every request means several calls to get the details.", "A form collects the area, scope of work, photos and budget at once."],
-    ["Assistant booking site visits", "You take calls on site and lose requests.", "The assistant collects details and proposes a date for a site visit."],
-    ["Offers from a template", "Writing an offer from scratch takes a whole evening.", "An offer from your template is ready to send in a few minutes."],
-    ["Follow-up on a sent offer", "Offers hang unanswered and nobody gets back to you.", "After 3 days the client gets a polite reminder."],
-    ["Portfolio gallery", "Photos of your work are only on your phone.", "A website with before/after projects that sells for you."],
-    ["Crew arrival notice", "Clients call to ask when you'll come.", "An automatic text the day before with the arrival time."],
-    ["A personal AI assistant on your phone", "What was agreed on site gets lost in emails and on scraps of paper.", "You record a note on Telegram and the assistant remembers it. In the morning you also get a summary of new emails."]]},
-  { id: "silownia", name: "Gym & personal trainer", items: [
-    ["Online booking for sessions and classes", "You arrange times in messages between sessions.", "Clients pick a personal session or class themselves and the schedule fills itself."],
-    ["Assistant: prices, passes, opening hours", "The same questions about prices, passes and opening hours again and again.", "The assistant answers right away, even at night, and invites people to a trial session."],
-    ["Personalised training plan", "You write plans by hand and send a photo of the paper.", "Clients fill in a short survey (goal, level, days) and get a sample plan. You just adjust it."],
-    ["Reminders and passes", "Clients forget sessions and passes run out without renewal.", "A text before each session and a reminder when the pass ends, with a renewal link."],
-    ["Website with offer and transformations", "New clients only know you from Instagram.", "A website with your offer, prices, reviews and clients' before-and-after photos."],
-    ["Bringing clients back, reviews", "A client stops coming and nobody notices.", "After two weeks away they get an invitation back, and happy clients get a Google review request."],
-    ["A personal AI assistant on your phone", "You read emails between sessions and reply late in the evening.", "In the morning you have an email summary on Telegram. The assistant writes a draft reply, and you check it and send it."]]},
-  { id: "gastro", name: "Restaurant or café", items: [
-    ["Online table booking", "The phone rings in the middle of the lunch rush.", "Guests book a table themselves and you see today's bookings."],
-    ["Booking confirmation", "Reserved tables stay empty.", "A text asking guests to confirm a few hours before."],
-    ["Assistant: menu, allergens, parking", "The same questions in messages all day.", "The assistant answers right away, even after closing time."],
-    ["Party and catering requests", "Long message threads to agree the details.", "A form collects the date, number of guests and budget. You get a ready request."],
-    ["Menu on the website", "An outdated PDF menu or just a photo.", "A menu on the website you can change in a minute, easy to read on a phone."],
-    ["Reviews after the visit", "Mostly unhappy guests write reviews.", "Happy guests get a request for a Google review."],
-    ["A personal AI assistant on your phone", "Emails from suppliers and guests get lost during the day.", "In the morning you get a summary of them on Telegram. The assistant also finds older emails and drafts replies, and you send them."]]},
-  { id: "kancelaria", name: "Law firm", items: [
-    ["New matter form", "You take the first call between meetings and write the details on paper.", "The client gives the area of law, urgency and contact details, and the request goes straight to your phone. The form asks them not to enter confidential details."],
-    ["Online consultation booking", "Agreeing on one date takes several calls and emails.", "The client picks a free time, and the consultation lands in your calendar."],
-    ["Documents and powers of attorney from a template", "You copy the same client details into several documents.", "You enter the details once and a draft is made from your template. A lawyer checks it and signs it."],
-    ["Document list before the meeting", "The client comes without the documents you need, so you have to meet again.", "After booking a meeting, the client gets an email listing what to prepare."],
-    ["Assistant: hours, directions, areas of law", "The same organisational questions by phone and email.", "The assistant on your website answers them right away and explains how to book a consultation. It gives no legal advice."],
-    ["Meeting and document reminders", "The client forgets a meeting or a missing document.", "A text the day before the meeting and a short reminder about a missing document. Court deadlines are not covered."],
-    ["A personal AI assistant on your phone", "Organisational emails and notes wait until the evening.", "In the morning you get a summary of organisational emails on Telegram, and during the day you record notes. No case files or client matters."]]},
-  { id: "inna", name: "Other business", items: [
-    ["A personal AI assistant on your phone", "Your emails, notes and agreements are in several places.", "An email summary on Telegram in the morning, voice notes and draft replies during the day. You send everything to customers yourself."],
-    ["Form enquiries on your phone", "Enquiries from your website wait until you sit down at a computer.", "“Quick reply”: the enquiry goes straight to your phone, and the customer gets an e-mail confirming it arrived."],
-    ["Online meeting booking", "Agreeing on one date takes several messages or calls.", "Customers pick a free time themselves, and the meeting lands in your calendar."],
-    ["Data from emails and documents into a table", "You copy data from emails and invoices by hand.", "The data goes into one table, and you just check it."],
-    ["Offers from a template", "You write every offer from scratch.", "You enter a few details and the offer is made from your template. You check it and send it."],
-    ["Weekly summary", "To see how the week went, you gather data from several places.", "Once a week you get a short summary, e.g. how many enquiries, meetings and offers there were."]]}
-  ]
-},
-es: {
-  kicker: "Tu sector",
-  h2: 'Mira lo que <span class="blue">gana</span> tu negocio',
-  sub: "Elige tu sector y mira qué pueden hacer por ti las automatizaciones, un asistente de IA y una web.",
-  now: "Ahora", after: "Con JD Studio", perWeek: "h / sem.",
-  pick: "Primero elige tu sector arriba: te mostraré las soluciones y la calculadora.", ask: "Quiero esta propuesta", none: "Marca al menos una opción",
-  tags: { s: "Web", a: "Asistente IA", z: "Automatización" },
-  soon: "Próximamente",
-  legend: "El alcance y el precio los acordamos en una conversación gratuita.",
-  calc: {
-    h3: 'Calcula tu <span class="gold">ahorro</span>',
-    sub: "He ajustado los controles al sector elegido. Cámbialos según tu semana habitual.",
-    msgs: "Mensajes y llamadas al día",
-    book: "Citas o presupuestos a la semana",
-    rate: "Valor de tu hora de trabajo",
-    total: "Ahorro estimado con el asistente de IA", rYear: "en el primer año, tras restar el coste inicial",
-    rTime: "de tiempo que puedes recuperar al mes", rTimeVal: "lo que vale ese tiempo, antes de restar la suscripción",
-    barNow: "Ahora", barAfter: "Con el asistente de IA",
-    payback: "El coste inicial (desde 990 zł) puede amortizarse en unos {d} meses.",
-    paybackFast: "El coste inicial (desde 990 zł) puede amortizarse en más o menos un mes.",
-    paybackNo: "Con estas cifras es probable que el asistente no se amortice. También te lo diré cuando hablemos.",
-    note: "Es una estimación prudente, no una promesa. Cuento solo el asistente de IA de la web, sin las soluciones «Próximamente». Supongo 6 días de trabajo a la semana, 3 min por mensaje o llamada y 4 min por cita. El asistente asume el 30% de ese tiempo; del resto te sigues ocupando tú. Ya he restado del ahorro la suscripción de 79 zł/mes.",
-    cta: "Quiero recuperar este tiempo",
-    h: "h", zl: "zł", perMonth: "zł / mes"
-  },
-  form: { topic: "Agentes de IA y automatizaciones", lead: "Sector: {b}. Me interesa:", calc: "Según la calculadora: unas {h} h y {z} zł al mes (estimación)." },
-  list: [
-  { id: "fryzjer", name: "Peluquería y estética", items: [
-    ["Reservas online 24/7", "Coges el teléfono en pleno corte o tratamiento, o devuelves llamadas por la noche.", "El cliente elige servicio, profesional y hora, y la cita entra en tu calendario."],
-    ["Recordatorio el día antes", "Huecos en la agenda porque alguien se olvidó de su cita.", "Un SMS con botón «confirmo» o «cambio la cita»."],
-    ["Respuestas sobre precios", "«¿Cuánto cuesta un tinte?», «¿Cuánto dura el tratamiento?» una docena de veces al día.", "El asistente de tu web responde al momento, también a las 23:00, y anota a los interesados."],
-    ["Precios y galería de resultados", "Te llaman solo para preguntar precios.", "Una web con precios, fotos de tus trabajos, botón «Llamar» y mapa."],
-    ["Invitación a la próxima cita", "Un cliente habitual «desaparece» durante meses.", "A las pocas semanas recibe un mensaje con enlace para reservar."],
-    ["Reseñas en Google", "Los clientes contentos no dejan reseña porque nadie se lo pidió.", "Después de la cita reciben una breve petición con el enlace."],
-    ["Asistente personal de IA en tu móvil", "Lees los correos de proveedores y clientes cuando ya has cerrado.", "Por la mañana recibes en Telegram un resumen de los correos nuevos. Durante el día grabas una nota de voz y el asistente recuerda lo acordado."]]},
-  { id: "gabinet", name: "Consulta", items: [
-    ["Citas online", "El teléfono suena en mitad de una consulta.", "El paciente elige la fecha y tú la ves en tu calendario."],
-    ["Recordatorios de citas", "Huecos vacíos que ya no se pueden llenar.", "Un SMS el día antes con cancelación en un clic."],
-    ["Lista de espera", "Alguien cancela por la mañana y la hora se pierde.", "El hueco libre llega al momento a quien espera una cita antes."],
-    ["Asistente: precios, cómo llegar, preparación", "Respondes por la noche a los mismos mensajes.", "El asistente responde a dudas de organización, sin consejos médicos."],
-    ["Formulario antes de la primera cita", "La entrevista ocupa los primeros 15 minutos.", "El paciente lo rellena online y lo tienes antes de la cita."],
-    ["Indicaciones después de la cita", "Imprimir y explicar ejercicios cada vez.", "Tras la cita el paciente recibe las indicaciones por correo."],
-    ["Asistente personal de IA en tu móvil", "Los correos de proveedores y de la gestoría esperan hasta la noche.", "Por la mañana recibes un resumen en Telegram. El asistente prepara un borrador y lo envías tú. Sin datos de salud de pacientes."]]},
-  { id: "warsztat", name: "Taller mecánico", items: [
-    ["Solicitudes con descripción y fotos", "Llamadas largas para saber qué le pasa al coche.", "Un formulario: marca, modelo, avería y fotos. Todo en tu móvil antes de que llegue el coche."],
-    ["SMS «coche listo para recoger»", "Llamar a cada cliente uno por uno.", "Un clic y el cliente recibe un mensaje con el importe."],
-    ["Recordatorios de revisión y neumáticos", "Los clientes se acuerdan del cambio de neumáticos en el último momento.", "Recordatorios de temporada con enlace para reservar."],
-    ["Asistente: precios y fechas", "«¿Cuánto cuestan las pastillas de freno?» mientras estás bajo un coche.", "El asistente da precios orientativos y recoge datos para devolver la llamada."],
-    ["Presupuestos con plantilla", "Escribir presupuestos por la noche en una libreta o en Word.", "El presupuesto con plantilla llega al cliente por correo en minutos."],
-    ["Web con servicios y reseñas", "Los clientes nuevos no saben qué haces.", "Una web con servicios, horario, mapa y reseñas de Google."],
-    ["Asistente personal de IA en tu móvil", "Buscas un correo del proveedor de recambios con las manos llenas de grasa.", "Grabas la pregunta en Telegram y el asistente encuentra el correo y lo resume. También recuerda lo que has acordado."]]},
-  { id: "budowa", name: "Reformas", items: [
-    ["Solicitudes con metros y fotos", "Cada consulta son varias llamadas para conocer los detalles.", "Un formulario recoge metros, trabajos, fotos y presupuesto de una vez."],
-    ["Asistente que agenda visitas", "Coges llamadas en obra y se te pierden consultas.", "El asistente recoge los detalles y propone una fecha de visita."],
-    ["Ofertas con plantilla", "Escribir una oferta desde cero te lleva toda la tarde.", "La oferta con tu plantilla está lista para enviar en pocos minutos."],
-    ["Seguimiento de la oferta", "Las ofertas quedan sin respuesta y nadie te contesta.", "A los 3 días el cliente recibe un recordatorio amable."],
-    ["Galería de trabajos", "Las fotos de tus obras solo están en tu móvil.", "Una web con trabajos de antes y después que vende por ti."],
-    ["Aviso de llegada del equipo", "Los clientes llaman para preguntar cuándo llegáis.", "Un SMS automático el día antes con la hora de llegada."],
-    ["Asistente personal de IA en tu móvil", "Lo acordado en la obra se pierde entre correos y papeles.", "Grabas una nota en Telegram y el asistente la recuerda. Por la mañana recibes también un resumen de los correos nuevos."]]},
-  { id: "silownia", name: "Gimnasio y entrenador", items: [
-    ["Reservas de entrenamientos y clases online", "Cuadras horarios por mensaje entre entrenamientos.", "El cliente elige solo su sesión personal o clase y la agenda se llena sola."],
-    ["Asistente: precios, bonos, horarios", "Siempre las mismas preguntas sobre precios, bonos y horarios.", "El asistente responde al momento, también de noche, e invita a una sesión de prueba."],
-    ["Plan de entrenamiento personalizado", "Escribes los planes a mano y envías una foto del papel.", "El cliente rellena una breve encuesta (objetivo, nivel, días) y recibe un plan de ejemplo. Tú solo lo ajustas."],
-    ["Recordatorios y bonos", "El cliente olvida el entrenamiento y el bono caduca sin renovarse.", "Un SMS antes de cada sesión y un aviso al terminar el bono, con enlace para renovarlo."],
-    ["Web con oferta y transformaciones", "Los clientes nuevos solo te conocen por Instagram.", "Una web con tu oferta, precios, opiniones y fotos de antes y después de tus clientes."],
-    ["Recuperar clientes y reseñas", "Un cliente deja de venir y nadie se da cuenta.", "Tras dos semanas sin venir recibe una invitación, y los clientes contentos una petición de reseña en Google."],
-    ["Asistente personal de IA en tu móvil", "Lees los correos entre entrenamientos y respondes tarde por la noche.", "Por la mañana tienes un resumen de los correos en Telegram. El asistente escribe un borrador y tú lo revisas y lo envías."]]},
-  { id: "gastro", name: "Restaurante o cafetería", items: [
-    ["Reservas de mesa online", "El teléfono suena en plena hora punta.", "El cliente reserva solo y tú ves las reservas del día."],
-    ["Confirmación de reserva", "Mesas reservadas que se quedan vacías.", "Un SMS unas horas antes pidiendo confirmar."],
-    ["Asistente: carta, alérgenos, aparcamiento", "Las mismas preguntas por mensaje todo el día.", "El asistente responde al momento, también con el local cerrado."],
-    ["Consultas de eventos y catering", "Largas conversaciones para cerrar los detalles.", "Un formulario recoge fecha, invitados y presupuesto. Te llega la consulta lista."],
-    ["Carta en la web", "Una carta en PDF desactualizada o solo en foto.", "Una carta en la web que cambias en un minuto, fácil de leer en el móvil."],
-    ["Reseñas tras la visita", "Las reseñas las escriben sobre todo los clientes descontentos.", "Los clientes contentos reciben una petición de reseña en Google."],
-    ["Asistente personal de IA en tu móvil", "Los correos de proveedores y clientes se pierden durante el día.", "Por la mañana recibes un resumen en Telegram. El asistente también encuentra correos antiguos y prepara borradores, y los envías tú."]]},
-  { id: "kancelaria", name: "Despacho de abogados", items: [
-    ["Formulario para nuevos asuntos", "Atiendes la primera llamada entre reuniones y apuntas los datos en un papel.", "El cliente indica la materia, la urgencia y su contacto, y la solicitud llega al instante a tu móvil. El formulario pide no escribir detalles confidenciales."],
-    ["Reserva de consultas online", "Acordar una sola fecha son varias llamadas y correos.", "El cliente elige una hora libre y la consulta entra en tu calendario."],
-    ["Escritos y poderes con plantilla", "Copias los mismos datos del cliente en varios documentos.", "Introduces los datos una vez y el borrador se crea con tu plantilla. Un abogado lo revisa y lo firma."],
-    ["Lista de documentos antes de la reunión", "El cliente viene sin los documentos necesarios y hay que volver a reunirse.", "Al reservar la reunión, el cliente recibe un correo con lo que debe preparar."],
-    ["Asistente: horario, cómo llegar, materias", "Las mismas preguntas de organización por teléfono y por correo.", "El asistente de tu web las responde al momento y explica cómo reservar una consulta. No da asesoramiento jurídico."],
-    ["Recordatorios de reuniones y documentos", "El cliente olvida una reunión o un documento pendiente.", "Un SMS el día antes de la reunión y un breve recordatorio del documento que falta. No incluye plazos procesales."],
-    ["Asistente personal de IA en tu móvil", "Los correos de organización y las notas esperan hasta la noche.", "Por la mañana recibes en Telegram un resumen de los correos de organización y durante el día grabas notas. Sin expedientes ni contenido de los asuntos."]]},
-  { id: "inna", name: "Otro negocio", items: [
-    ["Asistente personal de IA en tu móvil", "Tienes correos, notas y acuerdos en varios sitios.", "Por la mañana, un resumen de los correos en Telegram; durante el día, notas de voz y borradores. A los clientes les escribes tú."],
-    ["Consultas del formulario en tu móvil", "Las consultas de la web esperan a que te sientes al ordenador.", "«Respuesta rápida»: la consulta llega al instante a tu móvil y el cliente recibe un e-mail que confirma que ha llegado."],
-    ["Reserva de reuniones online", "Acordar una sola fecha son varios mensajes o llamadas.", "El cliente elige una hora libre y la reunión entra en tu calendario."],
-    ["Datos de correos y documentos a una tabla", "Copias a mano los datos de correos y facturas.", "Los datos van a una sola tabla y tú solo los revisas."],
-    ["Ofertas con plantilla", "Escribes cada oferta desde cero.", "Introduces unos datos y la oferta se crea con tu plantilla. La revisas y la envías."],
-    ["Resumen semanal", "Para saber cómo ha ido la semana, reúnes datos de varios sitios.", "Una vez a la semana recibes un breve resumen, p. ej. cuántas consultas, reuniones y ofertas hubo."]]}
-  ]
-}
-};
-
-/* Sekcja "Twoja branża" + kalkulator (jdstudio.pl). Dane: dane.js */
-(function(){
-  var root=document.getElementById('branze'); if(!root||!window.JD_BRANZE) return;
-  var lang=(document.documentElement.lang||'pl').slice(0,2), D=JD_BRANZE[lang]||JD_BRANZE.pl, P=JD_BRANZE.pl, C=D.calc;
-  var list=D.list.map(function(b,i){var pb=P.list[i];return {id:pb.id,name:b.name,calc:pb.calc,items:b.items.map(function(it,j){var p=pb.items[j];
-    return lang==='pl'?{tag:p[0],t:p[1],now:p[2],aft:p[3],soon:!!p[4],link:p[5]}:{tag:p[0],t:it[0],now:it[1],aft:it[2],soon:!!p[4]}})}});
-  var cur=-1, sel={}, fmt=function(n,d){return n.toLocaleString(lang==='en'?'en-GB':lang==='es'?'es-ES':'pl-PL',{maximumFractionDigits:d||0,useGrouping:'always'})};
-  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  var pills=root.querySelector('.bz-pills'), rows=root.querySelector('.bz-rows'), ask=root.querySelector('.bz-ask'), hint=root.querySelector('.bz-hint');
-  /* 2026-12-19: na start widać tylko przyciski branż; treść (karty + podsumowanie + kalkulator) rozwija się po kliknięciu.
-     Ponowne kliknięcie aktywnej branży zwija treść. */
-  var body=root.querySelector('.bz-body'), inner=root.querySelector('.bz-inner'), pickHint=root.querySelector('.bz-pick');
-  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  list.forEach(function(b,i){var x=document.createElement('button');x.type='button';x.className='bz-pill';x.textContent=b.name;x.setAttribute('aria-expanded','false');x.setAttribute('aria-controls','bz-body');
-    x.addEventListener('click',function(){if(cur===i&&body.classList.contains('open'))toggle(false);else{pick(i);toggle(true)}});pills.appendChild(x)});
-  function toggle(o){var was=body.classList.contains('open');body.classList.toggle('open',o);body.classList.remove('done');pickHint.hidden=true;pills.classList.remove('nudge');
-    if(o){inner.removeAttribute('inert');if(was&&!rm){inner.classList.remove('swap');void inner.offsetWidth;inner.classList.add('swap')}
-      if(rm||was)body.classList.add('done');
-      setTimeout(function(){body.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})},was?0:60)}
-    else{inner.setAttribute('inert','');cur=-1;var r=pills.getBoundingClientRect();if(r.top<0)pills.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}
-    [].forEach.call(pills.children,function(p,k){p.setAttribute('aria-expanded',o&&k===cur?'true':'false')})}
-  body.addEventListener('transitionend',function(e){if(e.target===body&&body.classList.contains('open'))body.classList.add('done')});
-  /* link "Kalkulator" z menu, gdy żadna branża nie jest wybrana: prowadzi do przycisków branż z podpowiedzią */
-  function needPick(){pickHint.textContent=D.pick;pickHint.hidden=false;pills.classList.remove('nudge');void pills.offsetWidth;pills.classList.add('nudge');
-    root.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#kalkulator"]');if(a&&!body.classList.contains('open')){e.preventDefault();needPick()}});
-  if(location.hash==='#kalkulator')setTimeout(needPick,300);
-  function pick(i){cur=i;sel={};
-    var b=list[i];/* link do przykładu leży obok przycisku karty (nie w nim), więc jego kliknięcie nie zaznacza karty */
-    rows.innerHTML=b.items.map(function(it,k){return (it.link?'<div class="bz-cell">':'')+'<button type="button" class="bz-row" aria-pressed="false" data-k="'+k+'">'+
-      '<span class="bz-head"><span class="bz-tag bz-'+it.tag+'">'+esc(D.tags[it.tag])+'</span><strong>'+esc(it.t)+(it.soon?' <span class="bz-tag bz-soon">'+esc(D.soon)+'</span>':'')+'</strong><span class="bz-check" aria-hidden="true"></span></span>'+
-      '<span class="bz-cmp"><span class="bz-now"><em>'+esc(D.now)+'</em>'+esc(it.now)+'</span><span class="bz-aft"><em>'+esc(D.after)+'</em>'+esc(it.aft)+'</span></span></button>'+(it.link?'<a class="bz-more" href="'+esc(it.link)+'" aria-label="Zobacz przykład: '+esc(it.t)+'">Zobacz przykład</a></div>':'')}).join('');
-    /* na start zaznaczone 3 pierwsze dostępne rozwiązania (bez „wkrótce”) */
-    var n=0;[].forEach.call(rows.querySelectorAll('.bz-row'),function(r){var k=+r.dataset.k;if(!b.items[k].soon&&n<3){n++;sel[k]=true;r.setAttribute('aria-pressed','true')}
-      r.addEventListener('click',function(){sel[k]=!sel[k];r.setAttribute('aria-pressed',sel[k]?'true':'false');hint.hidden=true})});
-    hint.hidden=true;setCalc(b.calc);}
-  /* kalkulator: liczy tylko asystenta AI na stronie (usługa w sprzedaży).
-     godziny/tydz. = wiadomości × 6 dni × 3 min + wizyty × 4 min; asystent przejmuje 30%;
-     zysk/mies. = godziny × 4,33 tyg. × stawka − 79 zł abonamentu; pierwszy rok = 12 × zysk − 990 zł startu */
-  var F=['msgs','book','rate'], inp={}, START=990, ABO=79, CZESC=.3;
-  F.forEach(function(f){inp[f]=root.querySelector('[name="bz-'+f+'"]');inp[f].addEventListener('input',calc)});
-  function setCalc(v){F.forEach(function(f,i){inp[f].value=v[i]});calc()}
-  var out=function(n){return root.querySelector('[data-o="'+n+'"]')}, last={h:0,z:0};
-  function calc(){var g=function(f){var x=parseFloat(inp[f].value);return isFinite(x)&&x>0?x:0}, r10=function(x){return Math.max(0,Math.round(x/10)*10)};
-    F.forEach(function(f){var o=root.querySelector('[data-v="'+f+'"]'),v=fmt(g(f))+(f==='rate'?' '+C.zl:'');o.textContent=v;inp[f].setAttribute('aria-valuetext',v)});
-    var now=g('msgs')*6*3/60+g('book')*4/60, sm=now*CZESC*4.33, tv=sm*g('rate'), net=tv-ABO, year=net*12-START;
-    out('time').textContent=fmt(sm)+' '+C.h; out('tval').textContent=fmt(r10(tv))+' '+C.zl;
-    out('total').textContent=fmt(r10(net))+' '+C.perMonth;
-    out('year').textContent=fmt(Math.max(0,Math.round(year/100)*100))+' '+C.zl;
-    out('nowH').textContent=fmt(now,1)+' '+D.perWeek; out('aftH').textContent=fmt(now*(1-CZESC),1)+' '+D.perWeek;
-    root.querySelector('.bz-bar.now i').style.width=now>0?'100%':'0';root.querySelector('.bz-bar.aft i').style.width=now>0?((1-CZESC)*100)+'%':'0';
-    /* zwrot kosztu startu w pełnych miesiącach, zaokrąglony w górę; powyżej roku mówimy wprost, że się nie zwróci */
-    var m=net>0?Math.ceil(START/net):99;out('payback').textContent=m>12?C.paybackNo:m<2?C.paybackFast:C.payback.replace('{d}',fmt(m));
-    last={h:Math.round(sm),z:r10(net)}}
-  /* przejście do formularza z gotowym opisem */
-  function toForm(withItems){var b=list[cur],picked=b.items.filter(function(it,k){return sel[k]}).map(function(it){return '- '+it.t+(it.soon?' ('+D.soon.toLowerCase()+')':'')});
-    if(withItems&&!picked.length){hint.hidden=false;return}
-    var t=document.getElementById('t'),m=document.getElementById('m');
-    if(t)[].forEach.call(t.options,function(o){if(o.text===D.form.topic)t.value=o.value});
-    if(m){var txt=D.form.lead.replace('{b}',b.name.toLowerCase())+(picked.length?'\n'+picked.join('\n'):'')+'\n'+D.form.calc.replace('{h}',fmt(last.h)).replace('{z}',fmt(last.z));
-      if(!m.value||m.dataset.bz)m.value=txt,m.dataset.bz='1'}
-    var k=document.getElementById('kontakt');if(k)k.scrollIntoView({behavior:'smooth'});var n=document.getElementById('n');if(n)setTimeout(function(){n.focus({preventScroll:true})},600)}
-  ask.addEventListener('click',function(){toForm(true)});root.querySelector('.bz-cta').addEventListener('click',function(){toForm(false)});
-  calc();
-})();
-</script>
-<!-- branze:end -->
 
 <section id="realizacje"><div class="wrap">
   <h2>Przykłady i&nbsp;<span class="gold">realizacje</span></h2>
@@ -1878,7 +1413,7 @@ document.getElementById('f').addEventListener('submit',function(ev){
   });
 })();
 (function(){
-  var ids=['automatyzacje','ai','o-mnie','branze','realizacje','cennik','wspolpraca','faq','kontakt'],links=document.querySelectorAll('header nav a[href^="#"]:not(.btn)'),tabs=document.querySelector('.tabs');
+  var ids=['automatyzacje','ai','o-mnie','realizacje','cennik','wspolpraca','faq','kontakt'],links=document.querySelectorAll('header nav a[href^="#"]:not(.btn)'),tabs=document.querySelector('.tabs');
   if(!('IntersectionObserver' in window))return;
   function setActive(id){
     links.forEach(function(a){
@@ -1962,9 +1497,9 @@ document.getElementById('f').addEventListener('submit',function(ev){
 })();
 </script>
 <script>
-/* komputer: światło za kursorem rysowane wewnątrz kafelka (kroki, branże, FAQ, kalkulator) zamiast nad sąsiadami */
+/* komputer: światło za kursorem rysowane wewnątrz kafelka (kroki, FAQ) zamiast nad sąsiadami */
 (function(){if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.steps li,.bz-row,.faq details,.bz-in-col');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
+ document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.steps li,.faq details');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})();
 </script>
 <script>
 /* 2026-12-19: odświeżenie strony zawsze od góry (bez przywracania przewinięcia i bez #kotwicy); linki z menu nie zostawiają #kotwicy w adresie */
