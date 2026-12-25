@@ -1045,6 +1045,35 @@ section,footer{border-top:0!important}
  header .menu-btn{margin-left:6px}
 }
 </style>
+<style>
+/* 2026-12-25: realizacje – duży ekran z telefonem w rogu, na zmianę lewo/prawo; mniejsze karty obok siebie */
+.rl{display:grid;gap:36px;margin-bottom:36px}
+.rl-item{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.rl-media{position:relative;padding:0 18px 22px 0}
+.rl-ekran{display:block;width:100%;height:auto;aspect-ratio:16/10;border:7px solid #1f2024;border-radius:18px;background:var(--raise);box-shadow:0 0 0 1px #3a3b40,0 30px 60px -34px rgba(62,139,255,.5)}
+.rl-tel{position:absolute;right:0;bottom:0;width:21%;height:auto;aspect-ratio:39/75;border:4px solid #1f2024;border-radius:18px;background:var(--raise);box-shadow:0 0 0 1px #4a4b51,0 18px 34px -12px rgba(0,0,0,.9)}
+.rl-txt{display:flex;flex-direction:column;align-items:flex-start}
+.rl-txt h3{font-size:clamp(24px,2.4vw,34px);margin:0 0 12px}
+.rl-txt p{margin:0 0 16px;color:#C9C5BA}
+.rl-txt .rl-tag{font-size:12px;line-height:1.5;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink);background:linear-gradient(180deg,var(--gold-hi),var(--gold));border-radius:999px;padding:4px 13px;margin-bottom:14px}
+.rl-et{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rl-et li{border:1px solid #3a3b40;border-radius:999px;padding:4px 13px;font-size:14px;line-height:1.5;color:var(--ink)}
+.rl-txt .rl-autor{font-size:12px;line-height:1.5;color:var(--muted);margin:16px 0 0}.rl-autor a{color:inherit}
+.work .rl-et{margin-bottom:18px}
+@media (min-width:861px){.rl-item:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.rl-item:nth-child(even) .rl-media{order:2;padding:0 0 22px 18px}.rl-item:nth-child(even) .rl-tel{right:auto;left:0}}
+@media (min-width:861px) and (max-width:1100px){.rl-item{gap:36px}}
+@media (min-width:1101px){#realizacje .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:22px;padding:18px}#realizacje .work-img{border:1px solid var(--line);border-radius:12px;overflow:hidden}#realizacje .work-body{padding:0}#realizacje .work h3{margin-bottom:6px}#realizacje .work .work-body p{font-size:16px;line-height:1.45}#realizacje .work .work-tag{font-size:12px;margin-bottom:4px}#realizacje .work .rl-et{margin:0 0 14px}#realizacje .work .rl-et li{font-size:13px;padding:3px 11px}#realizacje .work .work-body p.work-soon{font-size:14px;padding:5px 14px}}
+@media (max-width:860px){.rl{gap:28px;margin-bottom:26px}.rl-item,.rl-item:nth-child(even){grid-template-columns:minmax(0,1fr);gap:16px}.rl-media{padding:0 8px 14px 0}.rl-ekran{border-width:5px;border-radius:14px}.rl-tel{width:23%;border-width:3px;border-radius:12px}
+.rl-txt h3{margin-bottom:8px}.rl-txt p{margin-bottom:12px;font-size:16px;line-height:1.5}.rl-txt .rl-tag{font-size:11.5px;padding:3px 11px;margin-bottom:10px}.rl-et{gap:6px;margin-bottom:16px}.rl-et li{font-size:13px;padding:3px 11px}.rl-txt .rl-autor{font-size:11px;line-height:1.4;margin-top:12px}}
+@media (max-width:640px){.rl-txt .btn{padding:12px 22px;font-size:15px}
+#realizacje .sub{margin-bottom:20px}
+#realizacje .works{gap:12px}#realizacje .work{display:grid;grid-template-columns:minmax(96px,34%) minmax(0,1fr);gap:0 14px;padding:14px}#realizacje .work-img{grid-row:1/3;aspect-ratio:16/10;border:1px solid var(--line);border-radius:9px;overflow:hidden}#realizacje .work-body{display:contents}#realizacje .work .work-tag{font-size:11.5px;line-height:1.4;margin:0;align-self:end}#realizacje .work h3{font-size:19px;margin:0;align-self:start}#realizacje .work .work-body p:not(.work-tag),#realizacje .work .rl-et{grid-column:1/-1}#realizacje .work .work-body p:not(.work-tag){font-size:15px;line-height:1.45;margin:10px 0 0}#realizacje .work .rl-et{margin:9px 0 0}#realizacje .work .rl-et li{font-size:12.5px;padding:2px 9px}#realizacje .work .work-body p.work-soon:not(.work-tag){font-size:12.5px;white-space:nowrap;grid-column:1/-1;padding:4px 12px;margin-top:10px;justify-self:start}}
+/* hero: zielona kropka */
+.wolne{display:inline-flex;align-items:center;gap:9px;margin:0;font-size:14px;font-weight:600;line-height:1.4;color:#C9C5BA}
+.wolne::before{content:"";width:9px;height:9px;border-radius:50%;background:#5CF09A;box-shadow:0 0 0 4px rgba(92,240,154,.2);margin-left:4px}
+.herobg .hero .wolne+h1{margin-top:14px}
+@media (min-width:861px){.wolne{margin-top:18px}}
+</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -1058,6 +1087,7 @@ section,footer{border-top:0!important}
 <main id="top">
 <div class="herobg">
   <div class="hero">
+    <p class="wolne">Acepto nuevos proyectos</p>
     <h1><span class="blue">Automatización con&nbsp;IA</span> y páginas web <span class="l2"><span class="gold">para tu negocio.</span></span></h1>
     <p class="lead">El cliente escribe a cualquier hora y recibe una confirmación al instante, y tú tienes su consulta en el móvil.</p>
     <div class="cta"><a class="btn" href="#kontakt">Reserva 30 min de llamada gratuita</a><a class="btn line" href="#automatyzacje">Ver automatizaciones</a></div>
@@ -1601,16 +1631,26 @@ es: {
 
 <section id="realizacje"><div class="wrap">
   <h2>Mis <span class="gold">proyectos</span></h2>
-  <p class="sub">Páginas que he preparado para negocios locales.</p>
+  <p class="sub">Dos ejemplos para abrir y dos páginas de negocios locales que se lanzan pronto.</p>
+  <div class="rl">
+    <article class="rl-item">
+      <div class="rl-media"><img class="rl-ekran" src="/img/przyklad-warsztat-ekran.48f261c3.webp" width="1280" height="800" alt="Página del taller de ejemplo en el ordenador: un coche rojo en el taller y un botón para reservar" loading="lazy" decoding="async"><img class="rl-tel" src="/img/przyklad-warsztat-telefon.3fb75a05.webp" width="390" height="750" alt="La misma página en el móvil: elección del día y la hora de la cita" loading="lazy" decoding="async"></div>
+      <div class="rl-txt"><p class="rl-tag">Empresa de ejemplo</p><h3>Taller mecánico</h3><p>El cliente reserva la cita, el dueño la acepta con un toque y el correo de confirmación se crea solo. El ejemplo está en polaco.</p><ul class="rl-et"><li>Reserva online</li><li>Panel del dueño</li><li>Estado de la reparación por enlace</li><li>Coche en 3D</li></ul><a class="btn" href="https://warsztat.jdstudio.pl/" target="_blank" rel="noopener" aria-label="Abrir el ejemplo: Taller mecánico (se abre en una pestaña nueva, en polaco)">Abrir el ejemplo</a><p class="rl-autor">Coche: <a href="https://sketchfab.com/3d-models/volvo-s90-recharge-free-9462b07c10244fd4a28d86846dc9e3a9" rel="noopener">modelo 3D</a>, lazercar; chasis: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" rel="noopener">Car Concept</a>, Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH; <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener license">CC BY 4.0</a>, modificado.</p></div>
+    </article>
+    <article class="rl-item">
+      <div class="rl-media"><img class="rl-ekran" src="/img/przyklad-kancelaria-ekran.a93ebde8.webp" width="1280" height="800" alt="Ejemplo de asistente de IA para un despacho en el ordenador: cuatro escenas y una conversación con un borrador" loading="lazy" decoding="async"><img class="rl-tel" src="/img/przyklad-kancelaria-telefon.f594e1c6.webp" width="390" height="750" alt="Conversación en el móvil: resumen matinal de cinco correos inventados" loading="lazy" decoding="async"></div>
+      <div class="rl-txt"><p class="rl-tag">Empresa de ejemplo</p><h3>Asistente de IA para un despacho</h3><p>Una conversación en el móvil muestra cómo el asistente lleva correos y notas. Es un guion en polaco, no una IA en funcionamiento.</p><ul class="rl-et"><li>Resumen matinal de correos</li><li>Notas de voz</li><li>Búsqueda de correos</li><li>Borradores de respuesta</li></ul><a class="btn" href="/przyklad-asystent-kancelaria" aria-label="Abrir el ejemplo: Asistente de IA para un despacho (en polaco)">Abrir el ejemplo</a></div>
+    </article>
+  </div>
   <div class="works">
     <!-- Nowa realizacja: skopiuj cały blok <article class="card work">…</article> i podmień obraz i teksty. Gdy strona działa, zamiast <p class="work-soon"> wstaw <a class="work-link" href="adres" target="_blank" rel="noopener">Zobacz stronę →</a> -->
     <article class="card work">
       <div class="work-img"><img src="/img/realizacja-prosport-leszno.d2b9d22c.webp" width="960" height="600" alt="Página de ProSport Leszno: entrenamiento funcional y motor, vista de escritorio" loading="lazy" decoding="async"></div>
-      <div class="work-body"><p class="work-tag">Deporte · entrenamiento funcional y motor</p><h3>ProSport Leszno</h3><p>Un centro de entrenamiento necesitaba una web que muestre sus pruebas VALD e invite a un primer entrenamiento. La hice con servicios, galería, vídeos y reserva del entrenamiento INTRO.</p><p class="work-soon">La página se lanza pronto</p></div>
+      <div class="work-body"><p class="work-tag">Deporte</p><h3>ProSport Leszno</h3><p>Página de un centro de entrenamiento.</p><ul class="rl-et"><li>Servicios</li><li>Galería y vídeos</li><li>Reserva de sesión</li></ul><p class="work-soon">La página se lanza pronto</p></div>
     </article>
     <article class="card work">
       <div class="work-img"><img src="/img/realizacja-lemon-pizza.411bdc09.webp" width="960" height="600" alt="Página de Lemon Pizza: pizzería móvil de Leszno, vista de escritorio" loading="lazy" decoding="async"></div>
-      <div class="work-body"><p class="work-tag">Gastronomía · pizzería móvil</p><h3>Lemon Pizza</h3><p>Una pizzería que va a eventos necesitaba una web donde el cliente pida fecha al momento. La hice en 3 idiomas: paquetes, carta, galería y formulario de consulta.</p><p class="work-soon">La página se lanza pronto</p></div>
+      <div class="work-body"><p class="work-tag">Gastronomía</p><h3>Lemon Pizza</h3><p>Página de una pizzería que va a eventos.</p><ul class="rl-et"><li>3 idiomas</li><li>Paquetes y carta</li><li>Formulario de consulta</li></ul><p class="work-soon">La página se lanza pronto</p></div>
     </article>
   </div>
 </div></section>
