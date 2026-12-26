@@ -666,7 +666,6 @@ footer a{padding:11px 0}
  body:not(.past-hero) .fab{opacity:0!important;visibility:hidden;pointer-events:none!important}
  header nav.tabs{display:none}
  header.menu-open nav.tabs#menu-mob{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 16px 16px;max-height:calc(100vh - 110px);overflow:auto}
- header nav.tabs#menu-mob a:last-child:nth-child(odd){grid-column:1/-1}
  header nav.tabs#menu-mob a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 10px;font-size:15px}
  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none;width:46px;height:46px;margin-left:8px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
@@ -742,7 +741,6 @@ body:has(.card:hover,.phone:hover,.steps li:hover,.faq details:hover) #fx-glow{o
  header nav.tabs,header.menu-open nav.tabs{display:none!important}
  header .wrap nav{flex-wrap:wrap;justify-content:flex-end}
 }
-@media (max-width:860px){header nav.tabs#menu-mob a:last-child:nth-child(odd){grid-column:1/-1}}
 /* napis JDSTUDIO / WEB & AI AUTOMATION obok logo widoczny na każdej szerokości od 861 px (wcześniej ukryty 861–1360 px) */
 @media (min-width:861px){header .logo .lt{display:flex}}
 /* „Automation” jest dłuższe niż „Designer”: ciaśniejsze litery, żeby napis zajmował tyle miejsca co wcześniej */
@@ -865,6 +863,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  header .menu-btn{margin-left:6px}
 }
 </style>
+<style>
+/* 2026-12-26: telefon – logo, „Umów rozmowę” i ☰ w jednej linii z tymi samymi krawędziami co menu; języki w otwartym menu.
+   Pola co najmniej 16 px, bo przy mniejszych iPhone sam powiększa stronę po dotknięciu pola */
+.lang-m{display:none}
+@media (max-width:860px){
+ header .wrap{gap:10px;min-height:72px;padding:8px 16px}
+ header .logo{margin-right:auto}
+ header .wrap nav,header:not(.scrolled) .wrap nav{margin:0}
+ header .wrap nav a.btn.sm{height:44px}
+ header .menu-btn,header:not(.scrolled) .menu-btn{width:44px;height:44px;margin:0}
+ header .wrap .lang{display:none}
+ header.menu-open nav.tabs#menu-mob{padding:4px 16px 16px;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px)}
+ header nav.tabs#menu-mob>a:nth-last-child(2):nth-child(odd){grid-column:1/-1}
+ .lang-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;grid-column:1/-1;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+ header nav.tabs#menu-mob .lang-m a{grid-column:auto;font-weight:700;letter-spacing:.06em}
+ /* na samym dole strony przycisk czatu nie zasłania linków w stopce */
+ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+ header nav.tabs#menu-mob .lang-m a[aria-current]{color:var(--gold-ink);background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));border-color:transparent}
+}
+@media (max-width:480px){header .wrap{justify-content:space-between}header .logo{margin-right:0}}
+@media (max-width:374px){header .wrap{gap:6px}}
+@media (min-width:400px) and (max-width:480px){header .logo small{letter-spacing:.05em}}
+@media (max-width:860px),(pointer:coarse){input,textarea,select,.ai-form input{font-size:16px}}
+</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -873,7 +895,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="lang" aria-label="Język"><a href="/automatyzacje-ai-dla-firm" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
-<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="/#automatyzacje">Automatyzacje</a><a href="/#o-mnie">O mnie</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#faq">FAQ</a></nav></header>
+<nav class="tabs" id="menu-mob" aria-label="Menu"><a href="/#automatyzacje">Automatyzacje</a><a href="/#o-mnie">O mnie</a><a href="/#realizacje">Realizacje</a><a href="/#cennik">Cennik</a><a href="/#faq">FAQ</a><div class="lang-m" role="group" aria-label="Język"><a href="/automatyzacje-ai-dla-firm" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es" lang="es">ES</a></div></nav></header>
 
 <main id="top">
 <p class="wrap crumbs"><a href="/">JDStudio.pl</a> › <span aria-current="page">Automatyzacje AI dla firm</span></p>
@@ -991,6 +1013,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var btn=document.getElementById('aiBtn'),panel=document.getElementById('aiPanel'),log=document.getElementById('aiLog'),
       form=document.getElementById('aiForm'),inp=document.getElementById('aiIn'),send=document.getElementById('aiSend'),quick=document.getElementById('aiQuick');
   var hist=[],busy=false,started=false;
+  /* ekran dotykowy: kursor w polu dopiero po jego dotknięciu (inaczej wyskakuje klawiatura) */
+  var dotyk=window.matchMedia&&matchMedia('(pointer:coarse)').matches;panel.tabIndex=-1;panel.style.outline='none';
+  function kursor(){if(!dotyk)inp.focus();else if(document.activeElement!==inp)panel.focus({preventScroll:true})}
   var CONTACT='Najprościej: zadzwoń lub napisz na WhatsAppie (+48 669 947 339), wyślij e-mail na kontakt@jdstudio.pl albo użyj formularza na stronie głównej. Pierwsza rozmowa jest bezpłatna.';
   var TIME='Wizytówkę robię do 7 dni, a stronę firmową do 14 dni (podstawowy zakres, liczone od otrzymania tekstów i zdjęć). Bezpłatną próbkę strony przygotowuję zwykle szybko, po krótkiej rozmowie.';
   var FAQ=[
@@ -1016,7 +1041,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(role==='user')d.textContent=text;else d.innerHTML=linkify(text);log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
   function open(){panel.classList.add('open');btn.style.display='none';btn.setAttribute('aria-expanded','true');
     if(!started){started=true;add('assistant','Cześć! Tu znajdziesz gotowe odpowiedzi na najczęstsze pytania: o ceny, czas realizacji i współpracę. Wybierz pytanie poniżej albo wpisz własne. Na nietypowe pytania odpowiem osobiście (Jakub).');}
-    setTimeout(function(){inp.focus()},50);}
+    setTimeout(kursor,50);}
   function close(){panel.classList.remove('open');btn.style.display='';btn.setAttribute('aria-expanded','false');btn.focus();}
   btn.addEventListener('click',open);
   document.getElementById('aiX').addEventListener('click',close);
@@ -1028,7 +1053,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     quick.style.display='none';inp.value='';add('user',q);hist.push({role:'user',content:q});
     busy=true;send.disabled=true;
     var t=document.createElement('div');t.className='ai-m bot';t.innerHTML='<span class="ai-typing"><i></i><i></i><i></i></span>';log.appendChild(t);log.scrollTop=log.scrollHeight;
-    var done=function(ans){t.remove();add('assistant',ans);hist.push({role:'assistant',content:ans});busy=false;send.disabled=false;inp.focus();};
+    var done=function(ans){t.remove();add('assistant',ans);hist.push({role:'assistant',content:ans});busy=false;send.disabled=false;kursor();};
     setTimeout(function(){done(local(q))},600);
   }
 })();
